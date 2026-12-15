@@ -4,6 +4,7 @@
 function installCoreChat({call,unlocked,unlock,reconnect,record,inspect,allowed,logout}){
   const remote=document.documentElement.dataset.remote==='1';
   const sync=document.documentElement.dataset.sync==='1';
+  const pub=document.documentElement.dataset.public==='1';
   function node(tag,label='',cls=''){
     const el=document.createElement(tag);el.className=cls;el.textContent=label;return el;
   }
@@ -18,7 +19,7 @@ function installCoreChat({call,unlocked,unlock,reconnect,record,inspect,allowed,
       if(preview)form.append(node('pre',preview));
       const field=node('input');
       if(password){
-        field.type='password';field.placeholder=remote?'One-time pairing code':'Temporary terminal code';field.autocomplete='off';
+        field.type='password';field.placeholder=pub?'Access code':remote?'One-time pairing code':'Temporary terminal code';field.autocomplete='off';
         field.required=true;field.setAttribute('aria-label',field.placeholder);form.append(field);
       }
       const actions=node('footer'),cancel=node('button','Cancel'),submit=node('button',action);
@@ -42,7 +43,7 @@ function installCoreChat({call,unlocked,unlock,reconnect,record,inspect,allowed,
   async function connectOnce(){
     if(unlocked())return true;
     if(reconnect&&await reconnect())return true;
-    const code=await ask(remote?'Pair this device':'Unlock Aqua Core',sync?'Enter a code from your computer. All paired owner devices can read and delete encrypted-at-rest shared saved runs. Temporary chats are unavailable. Use synthetic data only.':remote?'Enter a fresh one-time code from the computer. This private Wi-Fi pilot keeps separate temporary server runs and supports local tasks only. Reloading requires a new pairing. Use synthetic data.':'Use the code printed by the launcher. Normal Chat saves runs and checkpoints on this computer separately from chat history. Delete saved runs in Execution. Temporary chats use memory only.',remote?'Pair device':'Unlock','',true);
+    const code=await ask(remote?'Pair this device':'Unlock Aqua Core',sync?'Enter a code from your computer. All paired owner devices can read and delete encrypted-at-rest shared saved runs. Temporary chats are unavailable. Use synthetic data only.':remote?'Enter a fresh one-time code from the computer. This private Wi-Fi pilot keeps separate temporary server runs and supports local tasks only. Reloading requires a new pairing. Use synthetic data.':pub?'Enter your access code. Aqua is invite-only: ask Morgan for a code. After 10 wrong tries, unlocking pauses for 15 minutes.':'Use the code printed by the launcher. Normal Chat saves runs and checkpoints on this computer separately from chat history. Delete saved runs in Execution. Temporary chats use memory only.',remote?'Pair device':'Unlock','',true);
     if(!code)return false;
     await unlock(code);
     return true;

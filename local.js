@@ -4,21 +4,34 @@ function localWorkspace({stage,text,button,go,allowed,refreshLog}){
   const enabled=document.documentElement.dataset.local==='1';
   const remote=document.documentElement.dataset.remote==='1';
   const sync=document.documentElement.dataset.sync==='1';
+  // Public (GitHub Pages) build: the signed session token is kept in this browser so a reload stays unlocked.
+  const pub=document.documentElement.dataset.public==='1';
+  const SESSION='aqua.session',ROLE='aqua.role';
+  const saved=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
+  const keep=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}};
+  let role=pub?saved(ROLE):'';
+  const forget=()=>{if(pub){keep(SESSION,'');keep(ROLE,'');role=''}};
+  async function publicUnlock(code){
+    const s=await exchangeAccessCode(code);
+    keep(SESSION,s.token);keep(ROLE,s.role);role=s.role;
+    return s.token;
+  }
   const status=document.querySelector('.lab-top .offline');
-  let token=sync?{tag:''}:'',authenticated=false,selected='',timer,epoch=0,events=[],pending=null,latest=null;
+  let token=sync?{tag:''}:pub?saved(SESSION):'',authenticated=false,selected='',timer,epoch=0,events=[],pending=null,latest=null;
   let changingSession=false;
   const ready=()=>enabled&&allowed();
   // every health reply carries the saved-run storage level; refresh it after each saved start too
   const call=async(op,extra)=>{
     const data=await transport(op,extra);
     if(op==='health'&&data&&data.storage&&typeof AquaRunLimit!=='undefined')AquaRunLimit.update(data.storage);
+    if(pub&&op==='health'&&data&&data.access&&['admin','guest'].includes(data.access.role)){role=data.access.role;keep(ROLE,role)}
     if(op==='start'&&!extra?.temporary&&typeof AquaRunLimit!=='undefined')transport('health').then(h=>h&&AquaRunLimit.update(h.storage)).catch(()=>{});
     return data;
   };
   const transport=createCoreTransport({
     cookieAuth:sync,
     getToken:()=>enabled?token:'',
-    onLocked:rejected=>{if(token===rejected){token='';authenticated=false;status.textContent='Local runtime locked'}},
+    onLocked:rejected=>{if(token===rejected){token='';authenticated=false;forget();status.textContent='Local runtime locked'}},
     onStatus:label=>{authenticated=label==='Local Core · unlocked';status.textContent=label}
   });
   if(enabled)window.aquaCoreChat=installCoreChat({
@@ -28,7 +41,7 @@ function localWorkspace({stage,text,button,go,allowed,refreshLog}){
       if(changingSession)throw Error('A session change is already in progress.');
       changingSession=true;
       try{
-        const next=remote?await pairCoreDevice(code,{cookieAuth:sync}):code;
+        const next=pub?await publicUnlock(code):remote?await pairCoreDevice(code,{cookieAuth:sync}):code;
         token=next;authenticated=false;
         await call('health');status.textContent='Local Core · unlocked';
       }finally{changingSession=false;}
@@ -36,7 +49,7 @@ function localWorkspace({stage,text,button,go,allowed,refreshLog}){
     logout:async()=>{
       if(changingSession)throw Error('A session change is already in progress.');
       changingSession=true;
-      try{await call("logout");token="";authenticated=false;status.textContent='Local runtime locked';}
+      try{if(!pub)await call("logout");token="";forget();authenticated=false;status.textContent='Local runtime locked';}
       finally{changingSession=false;}
     },
     record:run=>{
@@ -83,7 +96,54 @@ function localWorkspace({stage,text,button,go,allowed,refreshLog}){
       if(!active())return;
       notice.textContent=e.message;
       if(!token)status.textContent='Local runtime locked';
-      bar.replaceChildren(button('Reconnect',open,'reset'),button('Re-enter terminal code',()=>{token='';authenticated=false;open()},'shield'));
+      bar.replaceChildren(button('Reconnect',open,'reset'),button(pub?'Re-enter access code':'Re-enter terminal code',()=>{token='';authenticated=false;forget();open()},'shield'));
+    }
+    // Admin only (public site): one guest code per friend. A code is shown once; only its hash is stored.
+    async function guestRoom(){
+      leave();
+      const roomEpoch=epoch;
+      const alive=()=>roomEpoch===epoch&&page.isConnected;
+      head.replaceChildren(text('h1','Guest codes'),text('p','Give each friend their own code. Turn a code off any time; that friend is signed out at once.'));
+      bar.replaceChildren(button('Execution monitor',open,'back'));
+      notice.textContent='';
+      const panel=text('div','','cc-split'),make=text('section','','cc-info'),list=text('section','','cc-info');
+      panel.append(make,list);body.replaceChildren(panel);
+      const name=text('input','','cc-input');name.placeholder="Friend's name";name.maxLength=40;name.setAttribute('aria-label',"Friend's name");
+      const shown=text('div','');
+      const create=button('Create code',async()=>{
+        const label=name.value.trim();if(!label){notice.textContent='Type a name first.';return}
+        create.disabled=true;
+        try{
+          const g=await call('guest_issue',{label});
+          if(!alive())return;
+          name.value='';
+          const code=text('pre',g.code,'guest-code');
+          shown.replaceChildren(text('h3','Code for '+g.label),code,text('p','Copy it now and send it to '+g.label+'. It will not be shown again.'));
+          await refresh();
+        }catch(e){notice.textContent=e.message}finally{create.disabled=false}
+      },'shield');
+      name.onkeydown=e=>{if(e.key==='Enter')create.click()};
+      name.style.width='100%';create.style.marginTop='10px';
+      make.append(text('h2','New guest code'),name,create,shown);
+      async function refresh(){
+        try{
+          const rows=await call('guest_list');
+          if(!alive())return;
+          list.replaceChildren(text('h2','Guests'));
+          if(!rows.length)list.append(text('p','No guest codes yet.'));
+          for(const g of rows){
+            const card=text('div','','sync-run');
+            const when=t=>t?new Date(t*1000).toLocaleString():'never';
+            card.append(text('strong',g.label+(g.revoked?' · off':' · active')),text('p','Created '+when(g.created)+' · last used '+when(g.used)+' · '+g.runs+' runs'));
+            if(!g.revoked)card.append(button('Turn off',async()=>{
+              if(!confirm('Turn off '+g.label+"'s code? They will be signed out."))return;
+              try{await call('guest_revoke',{guest:g.id});await refresh()}catch(e){notice.textContent=e.message}
+            },'shield'));
+            list.append(card);
+          }
+        }catch(e){if(alive())notice.textContent=e.message}
+      }
+      await refresh();
     }
     async function vaultRoom(){
       leave();
@@ -196,9 +256,13 @@ function localWorkspace({stage,text,button,go,allowed,refreshLog}){
     if(!token){
       status.textContent='Local runtime locked';
       const field=text('input','','cc-input');
-      field.type='password';field.placeholder='Temporary terminal code';field.autocomplete='off';
+      field.type='password';field.placeholder=pub?'Access code':'Temporary terminal code';field.autocomplete='off';
       field.setAttribute('aria-label',field.placeholder);
-      const unlock=button('Unlock',()=>{token=field.value.trim();authenticated=false;field.value='';if(token)load()},'shield');
+      const unlock=button('Unlock',async()=>{
+        const value=field.value.trim();field.value='';if(!value)return;
+        if(pub){try{token=await publicUnlock(value)}catch(e){notice.textContent=e.message;return}}else token=value;
+        authenticated=false;load();
+      },'shield');
       field.onkeydown=e=>{if(e.key==='Enter')unlock.click()};
       bar.append(field,unlock);
       body.append(help());
@@ -248,8 +312,9 @@ function localWorkspace({stage,text,button,go,allowed,refreshLog}){
           return;
         }
         if(runs.length)bar.append(select);
-        bar.append(button('Research vault',vaultRoom,'research'),button('Open Chat',()=>go('#chat'),'back'),button('Commands',()=>{leave();bar.replaceChildren(button('Return',open,'back'));body.replaceChildren(help())},'list'),
-          button('Lock',()=>{token='';authenticated=false;record(null);open()},'shield'));
+        bar.append(...(pub&&role!=='admin'?[]:[button('Research vault',vaultRoom,'research')]),button('Open Chat',()=>go('#chat'),'back'),button('Commands',()=>{leave();bar.replaceChildren(button('Return',open,'back'));body.replaceChildren(help())},'list'),
+          ...(pub&&role==='admin'?[button('Guest codes',guestRoom,'shield')]:[]),
+          button('Lock',()=>{token='';authenticated=false;forget();record(null);open()},'shield'));
         if(!selected){record(null);body.replaceChildren(help());return}
         let previous='';
         async function poll(){

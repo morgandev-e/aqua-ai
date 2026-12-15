@@ -1,0 +1,36 @@
+# Render Blueprint for Aqua Core's API ("her brain"). Free plan only.
+# Secrets are NOT in this file: every sync:false value is typed into Render's dashboard/API as an env var.
+services:
+  - type: web
+    name: aqua-ai
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install -r requirements-space.txt
+    startCommand: bash scripts/render_entrypoint.sh
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      # --- secrets (set in Render only, never committed) ---
+      - key: AQUA_ADMIN_CODE
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      # --- plain settings ---
+      - key: AQUA_ALLOWED_ORIGIN
+        value: https://morgandev-e.github.io
+      - key: AQUA_TRUST_PROXY
+        value: render
+      - key: AQUA_UI_URL
+        value: https://morgandev-e.github.io/aqua-ai/
+      - key: AQUA_GUEST_DAILY_RUNS
+        value: "150"

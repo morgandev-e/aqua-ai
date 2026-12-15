@@ -1,4 +1,10 @@
 'use strict';
+// GitHub Pages build: config.js sets window.AQUA_CONFIG.apiBase (the Render API). Local launchers leave it unset.
+function aquaApi(path){
+  const c=typeof window!=='undefined'&&window.AQUA_CONFIG;
+  return (c&&typeof c.apiBase==='string'?c.apiBase.replace(/\/+$/,''):'')+path;
+}
+async function serverMessage(response){try{const d=await response.json();return typeof d?.error==='string'&&d.error.length<200?d.error:''}catch{return ''}}
 // Retry only non-mutating observations. Never retry a start, delete, approval,
 // or other command whose effect may already have committed.
 function createCoreTransport({fetcher=fetch, getToken, onLocked, onStatus=()=>{},
@@ -16,7 +22,7 @@ function createCoreTransport({fetcher=fetch, getToken, onLocked, onStatus=()=>{}
       const timer=setTimeout(()=>controller.abort(),timeout);
       let response,data;
       try{
-        response=await fetcher('/core',{method:'POST',redirect:'error',credentials:cookieAuth?'same-origin':'omit',cache:'no-store',
+        response=await fetcher(aquaApi('/core'),{method:'POST',redirect:'error',credentials:cookieAuth?'same-origin':'omit',cache:'no-store',
           signal:controller.signal,headers:cookieAuth?{'Content-Type':'application/json',...(token.tag?{'X-Aqua-Session':token.tag}:{})}:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
           body:JSON.stringify({...extra,op})});
         if(response.ok)data=await response.json();
@@ -30,10 +36,15 @@ function createCoreTransport({fetcher=fetch, getToken, onLocked, onStatus=()=>{}
       if(getToken()!==token)throw Error('Local session changed. Reconnect with the current terminal code.');
       if(response.status===403){
         onLocked(token);
-        throw Error('Unlock with the current terminal code.');
+        throw Error(typeof document!=='undefined'&&document.documentElement.dataset.public==='1'?'Your access code was turned off or your session ended. Enter an access code to continue.':'Unlock with the current terminal code.');
       }
       // A server or gateway error can follow a committed mutation. Only
       // observations may be automatically retried; writes remain ambiguous.
+      // The public API explains its own 429s (rate limit or lockout, checked before anything runs).
+      if(response.status===429){
+        const message=await serverMessage(response);
+        if(message){onStatus('Aqua Core · busy');throw Error(message);}
+      }
       if(response.status>=500||response.status===429){
         onStatus('Local Core · connection interrupted');
         if(read&&i+1<attempts){await wait(250*2**i);continue;}
@@ -70,4 +81,19 @@ async function pairCoreDevice(code,{fetcher=fetch,timeout=8000,cookieAuth=false}
     return data.token;
   }finally{clearTimeout(timer)}
 }
-if(typeof module!=='undefined')module.exports={createCoreTransport,pairCoreDevice};
+// Public site: trade an access code (admin or a friend's guest code) for a signed session token.
+async function exchangeAccessCode(code,{fetcher=fetch,timeout=15000}={}){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
+  try{
+    let response;
+    try{
+      response=await fetcher(aquaApi('/unlock'),{method:'POST',redirect:'error',credentials:'omit',cache:'no-store',
+        signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});
+    }catch(e){throw Error('Aqua Core is not reachable right now. If it was asleep, wait 30 to 60 seconds and try again.')}
+    if(!response.ok)throw Error(await serverMessage(response)||'That code didn\'t work.');
+    const data=await response.json();
+    if(typeof data.token!=='string'||! /^[A-Za-z0-9_-]{20,300}\.[A-Za-z0-9_-]{20,100}$/.test(data.token)||!['admin','guest'].includes(data.role))throw Error('Invalid unlock response.');
+    return {token:data.token,role:data.role,label:typeof data.label==='string'?data.label:''};
+  }finally{clearTimeout(timer)}
+}
+if(typeof module!=='undefined')module.exports={createCoreTransport,pairCoreDevice,exchangeAccessCode,aquaApi};

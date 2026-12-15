@@ -73,75 +73,82 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(length))
             if not isinstance(data, dict):
                 raise ValueError
-            key = data.get("id")
-            op = data["op"]
-            if op not in ("start", "list", "health", "activity", "preview", "vault_preview", "vault_save", "vault_list", "vault_delete") and (
-                not isinstance(key, str) or len(key) != 32
-            ):
-                raise ValueError
-            if op in ("vault_preview", "vault_save", "vault_list", "vault_delete"):
-                with rt.lock:
-                    vault = rt.store.vault
-                    if op == "vault_preview":
-                        result = vault.preview(data["note"])
-                    elif op == "vault_save":
-                        result = vault.save(data["ticket"], data.get("approve"))
-                    elif op == "vault_list":
-                        result = vault.list(data.get("query", ""), data.get("includeExpired") is True)
-                    else:
-                        result = vault.remove(data["id"], data["revision"], data.get("approve"))
-            elif op in ("start", "preview"):
-                request, mode = data["request"], data["mode"]
-                if (
-                    mode not in ("Surge", "Deep", "Aqua")
-                    or not isinstance(request, str)
-                    or not 0 < len(request.strip()) <= 8000
-                ):
-                    raise ValueError
-                if op == "preview":
-                    result = rt.preview(request, mode, data.get("external") is True)
-                else:
-                    ticket = data.get("ticket")
-                    if ticket and (
-                        not isinstance(ticket, str) or data.get("approveNetwork") is not True
-                    ):
-                        raise ValueError
-                    if (
-                        plan(request.strip(), mode)[0] in ("answer", "coding")
-                        and not ticket
-                        and (data.get("approveModel") is not True or not rt.model.engine)
-                    ):
-                        raise ValueError
-                    result = rt.start(
-                        request, mode, ticket=ticket, temporary=data.get("temporary") is True
-                    )
-            elif op == "source_preview":
-                result = rt.source_preview(key)
-            elif op == "source_approve":
-                result = rt.source_approve(key,data["ticket"],data["choices"],data["metadata"],data.get("approve"))
-            elif op == "resume":
-                result = rt.start("", resume=key)
-            elif op == "cancel":
-                result = rt.cancel(key)
-            elif op == "delete":
-                result = rt.remove(key)
-            elif op == "health":
-                result = rt.health()
-            elif op == "activity":
-                result = rt.activity.since(data.get("since", 0), data.get("limit", 500))
-                result["active"] = len(rt.active)
-            elif op == "list":
-                result = rt.snapshot()
-            elif op == "get":
-                result = rt.snapshot(key)
-            else:
-                raise ValueError
+            result = dispatch(rt, data)
         except RunLimitError as error:
             # a full store is never silent: the UI shows this exact, key-free message
             return self.reply(409, json.dumps({"error": str(error), "code": "run_limit", "storage": storage(rt.store.count())}).encode())
         except (ValueError, KeyError, TypeError, RecursionError, OverflowError):
             return self.reply(400)
         self.reply(200, json.dumps(result).encode())
+
+
+def dispatch(rt, data):
+    """Run one validated /core command. Raises ValueError/KeyError/TypeError on bad input,
+    RunLimitError when the run store is full. Shared by the local and public launchers."""
+    key = data.get("id")
+    op = data["op"]
+    if op not in ("start", "list", "health", "activity", "preview", "vault_preview", "vault_save", "vault_list", "vault_delete") and (
+        not isinstance(key, str) or len(key) != 32
+    ):
+        raise ValueError
+    if op in ("vault_preview", "vault_save", "vault_list", "vault_delete"):
+        with rt.lock:
+            vault = rt.store.vault
+            if op == "vault_preview":
+                result = vault.preview(data["note"])
+            elif op == "vault_save":
+                result = vault.save(data["ticket"], data.get("approve"))
+            elif op == "vault_list":
+                result = vault.list(data.get("query", ""), data.get("includeExpired") is True)
+            else:
+                result = vault.remove(data["id"], data["revision"], data.get("approve"))
+    elif op in ("start", "preview"):
+        request, mode = data["request"], data["mode"]
+        if (
+            mode not in ("Surge", "Deep", "Aqua")
+            or not isinstance(request, str)
+            or not 0 < len(request.strip()) <= 8000
+        ):
+            raise ValueError
+        if op == "preview":
+            result = rt.preview(request, mode, data.get("external") is True)
+        else:
+            ticket = data.get("ticket")
+            if ticket and (
+                not isinstance(ticket, str) or data.get("approveNetwork") is not True
+            ):
+                raise ValueError
+            if (
+                plan(request.strip(), mode)[0] in ("answer", "coding")
+                and not ticket
+                and (data.get("approveModel") is not True or not rt.model.engine)
+            ):
+                raise ValueError
+            result = rt.start(
+                request, mode, ticket=ticket, temporary=data.get("temporary") is True
+            )
+    elif op == "source_preview":
+        result = rt.source_preview(key)
+    elif op == "source_approve":
+        result = rt.source_approve(key,data["ticket"],data["choices"],data["metadata"],data.get("approve"))
+    elif op == "resume":
+        result = rt.start("", resume=key)
+    elif op == "cancel":
+        result = rt.cancel(key)
+    elif op == "delete":
+        result = rt.remove(key)
+    elif op == "health":
+        result = rt.health()
+    elif op == "activity":
+        result = rt.activity.since(data.get("since", 0), data.get("limit", 500))
+        result["active"] = len(rt.active)
+    elif op == "list":
+        result = rt.snapshot()
+    elif op == "get":
+        result = rt.snapshot(key)
+    else:
+        raise ValueError
+    return result
 
 
 KEY_NAMES = ("GEMINI", "GROQ", "OPENROUTER", "TAVILY", "FINNHUB", "ALPHAVANTAGE", "ODDS")
