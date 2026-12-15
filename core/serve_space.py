@@ -60,7 +60,7 @@ def build(args, env=os.environ, store=None):
     store = store or make_store(env)
     http = server(
         None, args.port, args.model, args.web, configured(args.provider),
-        store=store, bind=args.bind, token=code, host=host, origin="https://" + host, handler=SpaceHandler,
+        store=store, bind=args.bind, token=code, host=host, origin=("http://" if host.startswith(("127.0.0.1", "localhost")) else "https://") + host, handler=SpaceHandler,
     )
     return http, store
 

@@ -18,4 +18,5 @@ for v in AQUA_ADMIN_CODE FIREBASE_SERVICE_ACCOUNT_JSON AQUA_GEMINI_KEY AQUA_GROQ
   if [ -n "${!v:-}" ]; then present="$present $v"; fi
 done
 echo "Secrets present:$present"
-exec python core/serve_space.py --bind 0.0.0.0 --port "${PORT:-7860}" ${ARGS[@]+"${ARGS[@]}"}
+PY="$(command -v python || command -v python3)"
+exec "$PY" core/serve_space.py --bind 0.0.0.0 --port "${PORT:-7860}" ${ARGS[@]+"${ARGS[@]}"}
