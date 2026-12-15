@@ -58,7 +58,7 @@ class Handler(BaseHTTPRequestHandler):
         if (
             not self.allowed()
             or self.path != "/core"
-            or self.headers.get("Origin") != "http://" + self.server.host
+            or self.headers.get("Origin") != self.server.origin
             or not secrets.compare_digest(
                 self.headers.get("Authorization", "").encode(),
                 ("Bearer " + self.server.token).encode(),
@@ -141,11 +141,13 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(200, json.dumps(result).encode())
 
 
-def server(path, port, model=None, web=False, adapters=()):
-    http = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    http.host = "127.0.0.1:" + str(http.server_port)
-    http.token = secrets.token_urlsafe(32)
-    http.runtime = Runtime(Store(path), LocalModel(model), web=web, adapters=adapters)
+def server(path, port, model=None, web=False, adapters=(), *, store=None, bind="127.0.0.1", token=None, host=None, origin=None, handler=Handler):
+    """Defaults are the private local pilot. serve_space.py passes its own store, bind address, public host and admin code."""
+    http = ThreadingHTTPServer((bind, port), handler)
+    http.host = host or "127.0.0.1:" + str(http.server_port)
+    http.origin = origin or "http://" + http.host
+    http.token = token or secrets.token_urlsafe(32)
+    http.runtime = Runtime(store or Store(path), LocalModel(model), web=web, adapters=adapters)
     return http
 
 
