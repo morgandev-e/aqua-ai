@@ -1,0 +1,16 @@
+test_coding (advanced.Advanced.test_coding) ... ok
+test_deny (advanced.Advanced.test_deny) ... ok
+test_doc (advanced.Advanced.test_doc) ... ok
+test_independent (advanced.Advanced.test_independent) ... ok
+test_intents (advanced.Advanced.test_intents) ... ok
+test_manifest (advanced.Advanced.test_manifest) ... ok
+test_math (advanced.Advanced.test_math) ... ok
+test_offline_coding (advanced.Advanced.test_offline_coding) ... ok
+test_plan (advanced.Advanced.test_plan) ... ok
+test_providers (advanced.Advanced.test_providers) ... ok
+test_research (advanced.Advanced.test_research) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.363s
+
+OK

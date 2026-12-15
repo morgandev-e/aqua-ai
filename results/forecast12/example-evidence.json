@@ -1,0 +1,257 @@
+{
+  "assumptions": {
+    "source_sha256": "4691a611ca1d6f1649a80ce3932e3fa68d643758896ab76bbfaf756904786f37",
+    "input": {
+      "currency": "USD",
+      "scale": "millions",
+      "opening_revenue": "100",
+      "opening_cash": "15",
+      "opening_debt": "30",
+      "opening_nwc": "15",
+      "minimum_cash": "5",
+      "scenarios": [
+        {
+          "name": "Bear",
+          "years": [
+            {
+              "growth_pct": "-10",
+              "ebitda_margin_pct": "8",
+              "depreciation_pct": "4",
+              "capex_pct": "6",
+              "nwc_pct": "15",
+              "tax_pct": "25",
+              "interest_pct": "6",
+              "principal": "5"
+            },
+            {
+              "growth_pct": "0",
+              "ebitda_margin_pct": "10",
+              "depreciation_pct": "4",
+              "capex_pct": "6",
+              "nwc_pct": "15",
+              "tax_pct": "25",
+              "interest_pct": "6",
+              "principal": "5"
+            }
+          ]
+        },
+        {
+          "name": "Base",
+          "years": [
+            {
+              "growth_pct": "10",
+              "ebitda_margin_pct": "20",
+              "depreciation_pct": "4",
+              "capex_pct": "6",
+              "nwc_pct": "15",
+              "tax_pct": "25",
+              "interest_pct": "6",
+              "principal": "5"
+            },
+            {
+              "growth_pct": "8",
+              "ebitda_margin_pct": "21",
+              "depreciation_pct": "4",
+              "capex_pct": "6",
+              "nwc_pct": "15",
+              "tax_pct": "25",
+              "interest_pct": "6",
+              "principal": "5"
+            }
+          ]
+        },
+        {
+          "name": "Bull",
+          "years": [
+            {
+              "growth_pct": "20",
+              "ebitda_margin_pct": "25",
+              "depreciation_pct": "4",
+              "capex_pct": "6",
+              "nwc_pct": "15",
+              "tax_pct": "25",
+              "interest_pct": "6",
+              "principal": "5"
+            },
+            {
+              "growth_pct": "15",
+              "ebitda_margin_pct": "27",
+              "depreciation_pct": "4",
+              "capex_pct": "6",
+              "nwc_pct": "15",
+              "tax_pct": "25",
+              "interest_pct": "6",
+              "principal": "5"
+            }
+          ]
+        }
+      ]
+    },
+    "method": "annual operating drivers / scheduled debt / no new funding"
+  },
+  "analysis": {
+    "scenarios": [
+      {
+        "name": "Bear",
+        "years": [
+          {
+            "year": 1,
+            "revenue": "90.000000",
+            "ebitda": "7.200000",
+            "depreciation": "3.600000",
+            "ebit": "3.600000",
+            "interest": "1.800000",
+            "pretax": "1.800000",
+            "tax": "0.450000",
+            "net_income": "1.350000",
+            "nwc": "13.500000",
+            "change_nwc": "-1.500000",
+            "capex": "5.400000",
+            "cfo": "6.450000",
+            "fcff": "2.400000",
+            "principal": "5.000000",
+            "cash_change": "-3.950000",
+            "closing_cash": "11.050000",
+            "closing_debt": "25.000000",
+            "buffer_shortfall": "0.000000",
+            "interest_coverage": "2.000000"
+          },
+          {
+            "year": 2,
+            "revenue": "90.000000",
+            "ebitda": "9.000000",
+            "depreciation": "3.600000",
+            "ebit": "5.400000",
+            "interest": "1.500000",
+            "pretax": "3.900000",
+            "tax": "0.975000",
+            "net_income": "2.925000",
+            "nwc": "13.500000",
+            "change_nwc": "0.000000",
+            "capex": "5.400000",
+            "cfo": "6.525000",
+            "fcff": "2.250000",
+            "principal": "5.000000",
+            "cash_change": "-3.875000",
+            "closing_cash": "7.175000",
+            "closing_debt": "20.000000",
+            "buffer_shortfall": "0.000000",
+            "interest_coverage": "3.600000"
+          }
+        ],
+        "peak_buffer_shortfall": "0.000000",
+        "first_buffer_breach": null
+      },
+      {
+        "name": "Base",
+        "years": [
+          {
+            "year": 1,
+            "revenue": "110.000000",
+            "ebitda": "22.000000",
+            "depreciation": "4.400000",
+            "ebit": "17.600000",
+            "interest": "1.800000",
+            "pretax": "15.800000",
+            "tax": "3.950000",
+            "net_income": "11.850000",
+            "nwc": "16.500000",
+            "change_nwc": "1.500000",
+            "capex": "6.600000",
+            "cfo": "14.750000",
+            "fcff": "9.500000",
+            "principal": "5.000000",
+            "cash_change": "3.150000",
+            "closing_cash": "18.150000",
+            "closing_debt": "25.000000",
+            "buffer_shortfall": "0.000000",
+            "interest_coverage": "9.777778"
+          },
+          {
+            "year": 2,
+            "revenue": "118.800000",
+            "ebitda": "24.948000",
+            "depreciation": "4.752000",
+            "ebit": "20.196000",
+            "interest": "1.500000",
+            "pretax": "18.696000",
+            "tax": "4.674000",
+            "net_income": "14.022000",
+            "nwc": "17.820000",
+            "change_nwc": "1.320000",
+            "capex": "7.128000",
+            "cfo": "17.454000",
+            "fcff": "11.451000",
+            "principal": "5.000000",
+            "cash_change": "5.326000",
+            "closing_cash": "23.476000",
+            "closing_debt": "20.000000",
+            "buffer_shortfall": "0.000000",
+            "interest_coverage": "13.464000"
+          }
+        ],
+        "peak_buffer_shortfall": "0.000000",
+        "first_buffer_breach": null
+      },
+      {
+        "name": "Bull",
+        "years": [
+          {
+            "year": 1,
+            "revenue": "120.000000",
+            "ebitda": "30.000000",
+            "depreciation": "4.800000",
+            "ebit": "25.200000",
+            "interest": "1.800000",
+            "pretax": "23.400000",
+            "tax": "5.850000",
+            "net_income": "17.550000",
+            "nwc": "18.000000",
+            "change_nwc": "3.000000",
+            "capex": "7.200000",
+            "cfo": "19.350000",
+            "fcff": "13.500000",
+            "principal": "5.000000",
+            "cash_change": "7.150000",
+            "closing_cash": "22.150000",
+            "closing_debt": "25.000000",
+            "buffer_shortfall": "0.000000",
+            "interest_coverage": "14.000000"
+          },
+          {
+            "year": 2,
+            "revenue": "138.000000",
+            "ebitda": "37.260000",
+            "depreciation": "5.520000",
+            "ebit": "31.740000",
+            "interest": "1.500000",
+            "pretax": "30.240000",
+            "tax": "7.560000",
+            "net_income": "22.680000",
+            "nwc": "20.700000",
+            "change_nwc": "2.700000",
+            "capex": "8.280000",
+            "cfo": "25.500000",
+            "fcff": "18.345000",
+            "principal": "5.000000",
+            "cash_change": "12.220000",
+            "closing_cash": "34.370000",
+            "closing_debt": "20.000000",
+            "buffer_shortfall": "0.000000",
+            "interest_coverage": "21.160000"
+          }
+        ],
+        "peak_buffer_shortfall": "0.000000",
+        "first_buffer_breach": null
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "source_sha256": "4691a611ca1d6f1649a80ce3932e3fa68d643758896ab76bbfaf756904786f37",
+    "analysis_sha256": "312737b86c3680ae431c3b7798a46bf038339c1d77a2e7546a7846fc2ec9b687",
+    "verification_sha256": "221f58dbd6eb62dbdc65d4b2f09b893df49860919af1f5bb92fa2bf3763ce7ec",
+    "precision": "0.000001 displayed units",
+    "method_reference": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/littlebook/cashflows.htm"
+  }
+}

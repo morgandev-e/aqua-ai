@@ -1,0 +1,154 @@
+{
+  "compose": [
+    "engineering.backend",
+    "Arithmetic function writer"
+  ],
+  "check_formula": [
+    "quality.code",
+    "Example verifier"
+  ],
+  "contract": [
+    "engineering.system",
+    "Function contract designer"
+  ],
+  "examples": [
+    "quality.code",
+    "Example collector"
+  ],
+  "implement": [
+    "engineering.backend",
+    "Python function writer"
+  ],
+  "evaluate": [
+    "quality.code",
+    "Arithmetic contract checker"
+  ],
+  "repair": [
+    "debug.patch",
+    "Function repair"
+  ],
+  "retest": [
+    "quality.integration",
+    "Regression verifier"
+  ],
+  "logic": [
+    "intelligence.dependencies",
+    "Deduction analyst"
+  ],
+  "table": [
+    "documents.tables",
+    "Table reconciler"
+  ],
+  "brief": [
+    "intelligence.plan",
+    "Requirements planner"
+  ],
+  "design": [
+    "design.systems",
+    "Interface designer"
+  ],
+  "patterns": [
+    "research.ui",
+    "Design reference researcher"
+  ],
+  "build": [
+    "engineering.frontend",
+    "Calculator builder"
+  ],
+  "tests": [
+    "quality.integration",
+    "Artifact contract tester"
+  ],
+  "package": [
+    "creation.export",
+    "Offline HTML packager"
+  ],
+  "recheck": [
+    "quality.code",
+    "Syntax regression checker"
+  ],
+  "web": [
+    "research.academic",
+    "Crossref researcher"
+  ],
+  "citations": [
+    "research.validation",
+    "DOI metadata checker"
+  ],
+  "evidence": [
+    "research.citations",
+    "Citation editor"
+  ],
+  "plan": [
+    "intelligence.plan",
+    "Bounded planner"
+  ],
+  "search": [
+    "research.sources",
+    "Source locator"
+  ],
+  "access": [
+    "design.access",
+    "Accessibility reviewer"
+  ],
+  "syntax": [
+    "engineering.backend",
+    "Python analyst"
+  ],
+  "diagnose": [
+    "debug.reproduce",
+    "Reproduction triage"
+  ],
+  "verify": [
+    "quality.evidence",
+    "Independent checker"
+  ],
+  "lookup": [
+    "knowledge.index",
+    "Catalog researcher"
+  ],
+  "document": [
+    "documents.intake",
+    "Document analyst"
+  ],
+  "math": [
+    "documents.math",
+    "Calculator"
+  ],
+  "graph": [
+    "creation.charts",
+    "Chart editor"
+  ],
+  "report": [
+    "creation.reports",
+    "Report composer"
+  ],
+  "map": [
+    "tools.registry",
+    "Coordinate plotter"
+  ],
+  "policy": [
+    "security.permissions",
+    "Scope reviewer"
+  ],
+  "manifest": [
+    "operations.projects",
+    "Architecture guide"
+  ],
+  "source": [
+    "engineering.system",
+    "Source reader"
+  ],
+  "answer": [
+    "intelligence.synthesis",
+    "Local responder"
+  ],
+  "review": [
+    "quality.baseline",
+    "Local critic"
+  ],
+  "revise": [
+    "intelligence.synthesis",
+    "Revision editor"
+  ]
+}

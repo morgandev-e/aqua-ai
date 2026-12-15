@@ -1,0 +1,140 @@
+{
+  "inputs": {
+    "backtest": {
+      "frequency": "monthly",
+      "assets": [
+        "Growth",
+        "Defensive",
+        "Cash"
+      ],
+      "returns_pct": [
+        [
+          "4",
+          "1",
+          "0.2"
+        ],
+        [
+          "-6",
+          "2",
+          "0.2"
+        ],
+        [
+          "3",
+          "-1",
+          "0.2"
+        ],
+        [
+          "-8",
+          "-3",
+          "0.2"
+        ],
+        [
+          "5",
+          "2",
+          "0.2"
+        ],
+        [
+          "2",
+          "0.5",
+          "0.2"
+        ],
+        [
+          "-2",
+          "1",
+          "0.2"
+        ],
+        [
+          "6",
+          "-0.5",
+          "0.2"
+        ],
+        [
+          "1",
+          "1",
+          "0.2"
+        ],
+        [
+          "-3",
+          "-1",
+          "0.2"
+        ],
+        [
+          "2",
+          "1",
+          "0.2"
+        ],
+        [
+          "4",
+          "0.5",
+          "0.2"
+        ]
+      ],
+      "target_period_pct": "0.2",
+      "grid_pct": 10,
+      "lookback": 6,
+      "capital": "100000",
+      "currency": "USD",
+      "cost_bps": "10",
+      "benchmark_weights_pct": [
+        "50",
+        "35",
+        "15"
+      ]
+    },
+    "shrinkage_pct": "25"
+  },
+  "analysis": {
+    "assets": [
+      "Growth",
+      "Defensive",
+      "Cash"
+    ],
+    "observations": 6,
+    "mean_pct": [
+      0.0,
+      0.25,
+      0.20000000000000004
+    ],
+    "sample_covariance_pct_squared": [
+      [
+        30.8,
+        4.8,
+        0.0
+      ],
+      [
+        4.8,
+        3.775,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        9.244463733058732e-34
+      ]
+    ],
+    "shrunk_covariance_pct_squared": [
+      [
+        30.8,
+        3.5999999999999996,
+        0.0
+      ],
+      [
+        3.5999999999999996,
+        3.775,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        9.244463733058732e-34
+      ]
+    ],
+    "benchmark_sample_variance": 9.8424375,
+    "benchmark_shrunk_variance": 9.4224375
+  },
+  "verification": {
+    "status": "verified",
+    "input_sha256": "ba6ee73301c1f2656e6da9ec35d15e2dba297df7e746467383c99e544955a71d",
+    "analysis_sha256": "cac264099116f3f945a68ba377f120f6cde5641f437d371c09e9e2813efaefbf"
+  }
+}

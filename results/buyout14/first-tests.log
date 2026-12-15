@@ -1,0 +1,13 @@
+test_300_random_independent_oracles (buyout_test.BuyoutTests.test_300_random_independent_oracles) ... ok
+test_authenticated_workflow (buyout_test.BuyoutTests.test_authenticated_workflow) ... ok
+test_bad_inputs (buyout_test.BuyoutTests.test_bad_inputs) ... ok
+test_debt_cap_and_total_loss (buyout_test.BuyoutTests.test_debt_cap_and_total_loss) ... ok
+test_extreme_bounds_tamper (buyout_test.BuyoutTests.test_extreme_bounds_tamper) ... ok
+test_golden_and_sources (buyout_test.BuyoutTests.test_golden_and_sources) ... ok
+test_help (buyout_test.BuyoutTests.test_help) ... ok
+test_shortfall_and_opening_floor (buyout_test.BuyoutTests.test_shortfall_and_opening_floor) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.204s
+
+OK

@@ -1,0 +1,13 @@
+test_300_independent_oracle_cases (forecast_test.ForecastTests.test_300_independent_oracle_cases) ... ok
+test_bad_inputs (forecast_test.ForecastTests.test_bad_inputs) ... ok
+test_deficit_opening_and_no_tax_benefit (forecast_test.ForecastTests.test_deficit_opening_and_no_tax_benefit) ... ok
+test_end_to_end_local_and_dcf_handoff (forecast_test.ForecastTests.test_end_to_end_local_and_dcf_handoff) ... ok
+test_golden_base (forecast_test.ForecastTests.test_golden_base) ... ok
+test_help (forecast_test.ForecastTests.test_help) ... ok
+test_max_size_and_tamper (forecast_test.ForecastTests.test_max_size_and_tamper) ... ok
+test_zero_revenue_and_working_capital_release (forecast_test.ForecastTests.test_zero_revenue_and_working_capital_release) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.890s
+
+OK

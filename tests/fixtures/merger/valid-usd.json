@@ -1,0 +1,60 @@
+{
+  "acquirer": {
+    "name": "Acquirer",
+    "currency": "USD",
+    "scale": "millions",
+    "period_end": "2025-12-31",
+    "basis": "US GAAP",
+    "net_income": "100",
+    "diluted_shares": "50",
+    "share_price": "20"
+  },
+  "target": {
+    "name": "Target",
+    "currency": "USD",
+    "scale": "millions",
+    "period_end": "2025-12-31",
+    "basis": "US GAAP",
+    "net_income": "20",
+    "diluted_shares": "10",
+    "share_price": "12"
+  },
+  "offer_price": "15",
+  "cash_pct": "30",
+  "debt_pct": "30",
+  "stock_pct": "40",
+  "available_cash": "60",
+  "transaction_fees": "3",
+  "new_debt_rate_pct": "6",
+  "cash_yield_pct": "3",
+  "incremental_tax_pct": "25",
+  "scenarios": [
+    {
+      "name": "Bear",
+      "cost_savings": "2",
+      "incremental_revenue": "4",
+      "contribution_margin_pct": "25",
+      "dis_synergies": "3",
+      "incremental_amortization": "4",
+      "integration_cost": "10"
+    },
+    {
+      "name": "Base",
+      "cost_savings": "8",
+      "incremental_revenue": "10",
+      "contribution_margin_pct": "30",
+      "dis_synergies": "1",
+      "incremental_amortization": "4",
+      "integration_cost": "5"
+    },
+    {
+      "name": "Bull",
+      "cost_savings": "12",
+      "incremental_revenue": "20",
+      "contribution_margin_pct": "35",
+      "dis_synergies": "0",
+      "incremental_amortization": "4",
+      "integration_cost": "3"
+    }
+  ]
+}

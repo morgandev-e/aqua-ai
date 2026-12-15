@@ -1,0 +1,13 @@
+test_300_random_independent_oracle_cases (peers_test.PeerTests.test_300_random_independent_oracle_cases) ... ok
+test_comparability_fail_closed (peers_test.PeerTests.test_comparability_fail_closed) ... ok
+test_golden_and_medians (peers_test.PeerTests.test_golden_and_medians) ... ok
+test_help (peers_test.PeerTests.test_help) ... ok
+test_invalid_denominators_and_missing_market (peers_test.PeerTests.test_invalid_denominators_and_missing_market) ... ok
+test_local_http (peers_test.PeerTests.test_local_http) ... ok
+test_max_bounds_and_tamper (peers_test.PeerTests.test_max_bounds_and_tamper) ... ok
+test_negative_ev_and_net_cash (peers_test.PeerTests.test_negative_ev_and_net_cash) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.159s
+
+OK

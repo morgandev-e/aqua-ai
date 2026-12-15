@@ -1,0 +1,155 @@
+{
+  "inputs": {
+    "backtest": {
+      "frequency": "monthly",
+      "assets": [
+        "Growth",
+        "Defensive",
+        "Cash"
+      ],
+      "returns_pct": [
+        [
+          "4",
+          "1",
+          "0.2"
+        ],
+        [
+          "-6",
+          "2",
+          "0.2"
+        ],
+        [
+          "3",
+          "-1",
+          "0.2"
+        ],
+        [
+          "-8",
+          "-3",
+          "0.2"
+        ],
+        [
+          "5",
+          "2",
+          "0.2"
+        ],
+        [
+          "2",
+          "0.5",
+          "0.2"
+        ],
+        [
+          "-2",
+          "1",
+          "0.2"
+        ],
+        [
+          "6",
+          "-0.5",
+          "0.2"
+        ],
+        [
+          "1",
+          "1",
+          "0.2"
+        ],
+        [
+          "-3",
+          "-1",
+          "0.2"
+        ],
+        [
+          "2",
+          "1",
+          "0.2"
+        ],
+        [
+          "4",
+          "0.5",
+          "0.2"
+        ]
+      ],
+      "target_period_pct": "0.2",
+      "grid_pct": 10,
+      "lookback": 6,
+      "capital": "100000",
+      "currency": "USD",
+      "cost_bps": "10",
+      "benchmark_weights_pct": [
+        "50",
+        "35",
+        "15"
+      ]
+    },
+    "vol_threshold_pct": "2"
+  },
+  "analysis": {
+    "labels": [
+      {
+        "test_row": 7,
+        "prior_mean_pct": 0.11750000000000005,
+        "prior_vol_pct": 3.1372659275235177,
+        "label": "positive_high_vol",
+        "realized_benchmark_pct": -0.62
+      },
+      {
+        "test_row": 8,
+        "prior_mean_pct": -0.3824999999999999,
+        "prior_vol_pct": 2.9372499893607964,
+        "label": "nonpositive_high_vol",
+        "realized_benchmark_pct": 2.855
+      },
+      {
+        "test_row": 9,
+        "prior_mean_pct": 0.47166666666666673,
+        "prior_vol_pct": 3.022526536966494,
+        "label": "positive_high_vol",
+        "realized_benchmark_pct": 0.88
+      },
+      {
+        "test_row": 10,
+        "prior_mean_pct": 0.4216666666666667,
+        "prior_vol_pct": 3.010924553466371,
+        "label": "positive_high_vol",
+        "realized_benchmark_pct": -1.82
+      },
+      {
+        "test_row": 11,
+        "prior_mean_pct": 0.9550000000000001,
+        "prior_vol_pct": 1.951153504981092,
+        "label": "positive_low_vol",
+        "realized_benchmark_pct": 1.38
+      },
+      {
+        "test_row": 12,
+        "prior_mean_pct": 0.6466666666666666,
+        "prior_vol_pct": 1.641315529283345,
+        "label": "positive_low_vol",
+        "realized_benchmark_pct": 2.205
+      }
+    ],
+    "groups": {
+      "positive_low_vol": {
+        "count": 2,
+        "mean_realized_pct": 1.7925
+      },
+      "positive_high_vol": {
+        "count": 3,
+        "mean_realized_pct": -0.52
+      },
+      "nonpositive_low_vol": {
+        "count": 0,
+        "mean_realized_pct": null
+      },
+      "nonpositive_high_vol": {
+        "count": 1,
+        "mean_realized_pct": 2.855
+      }
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "input_sha256": "e68ba65ab04d2e8c038d7e22d5835fe6c41773eac0a9b2c605e0fadf9abd7d96",
+    "analysis_sha256": "82886a652812d9cbf0ad649490dc883192d6a57274418ba89276e68013e9e48b"
+  }
+}

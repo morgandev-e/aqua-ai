@@ -1,0 +1,254 @@
+{
+  "assumptions": {
+    "source_sha256": "b65eda3810e5c6467d47d2d448518dc5197d3a45ff59c13be76a3a0e7aabbd3c",
+    "input": {
+      "peers": [
+        {
+          "name": "Alpha",
+          "period_end": "2025-12-31",
+          "valuation_date": "2025-12-31",
+          "industry": "Example manufacturing",
+          "basis": "US GAAP",
+          "currency": "USD",
+          "scale": "millions",
+          "revenue": "100",
+          "prior_revenue": "90",
+          "cogs": "60",
+          "ebit": "15",
+          "depreciation": "5",
+          "net_income": "10",
+          "assets": "100",
+          "prior_assets": "90",
+          "liabilities": "60",
+          "equity": "40",
+          "prior_equity": "35",
+          "current_assets": "50",
+          "current_liabilities": "25",
+          "cash": "10",
+          "debt": "30",
+          "interest": "3",
+          "cfo": "16",
+          "capex": "6",
+          "market_cap": "120",
+          "preferred_market_value": "0",
+          "minority_market_value": "0",
+          "nonoperating_cash": "10"
+        },
+        {
+          "name": "Beta",
+          "period_end": "2025-12-31",
+          "valuation_date": "2025-12-31",
+          "industry": "Example manufacturing",
+          "basis": "US GAAP",
+          "currency": "USD",
+          "scale": "millions",
+          "revenue": "120",
+          "prior_revenue": "90",
+          "cogs": "60",
+          "ebit": "15",
+          "depreciation": "5",
+          "net_income": "14",
+          "assets": "100",
+          "prior_assets": "90",
+          "liabilities": "60",
+          "equity": "40",
+          "prior_equity": "35",
+          "current_assets": "50",
+          "current_liabilities": "25",
+          "cash": "10",
+          "debt": "30",
+          "interest": "3",
+          "cfo": "16",
+          "capex": "6",
+          "market_cap": "160",
+          "preferred_market_value": "0",
+          "minority_market_value": "0",
+          "nonoperating_cash": "10"
+        },
+        {
+          "name": "Gamma",
+          "period_end": "2025-12-31",
+          "valuation_date": "2025-12-31",
+          "industry": "Example manufacturing",
+          "basis": "US GAAP",
+          "currency": "USD",
+          "scale": "millions",
+          "revenue": "80",
+          "prior_revenue": "90",
+          "cogs": "60",
+          "ebit": "15",
+          "depreciation": "5",
+          "net_income": "-5",
+          "assets": "100",
+          "prior_assets": "90",
+          "liabilities": "60",
+          "equity": "40",
+          "prior_equity": "35",
+          "current_assets": "50",
+          "current_liabilities": "25",
+          "cash": "10",
+          "debt": "30",
+          "interest": "3",
+          "cfo": "16",
+          "capex": "6",
+          "market_cap": "90",
+          "preferred_market_value": "0",
+          "minority_market_value": "0",
+          "nonoperating_cash": "10"
+        }
+      ]
+    },
+    "method": "same-basis peer ratios, exact unweighted group median"
+  },
+  "analysis": {
+    "companies": [
+      {
+        "name": "Alpha",
+        "enterprise_value": "140.000000",
+        "metrics": {
+          "revenue_growth_pct": "11.111111",
+          "gross_margin_pct": "40.000000",
+          "ebit_margin_pct": "15.000000",
+          "ebitda_margin_pct": "20.000000",
+          "net_margin_pct": "10.000000",
+          "return_average_assets_pct": "10.526316",
+          "return_average_equity_pct": "26.666667",
+          "current_ratio": "2.000000",
+          "debt_equity": "0.750000",
+          "interest_coverage": "5.000000",
+          "cfo_margin_pct": "16.000000",
+          "fcf_margin_pct": "10.000000",
+          "net_debt_ebitda": "1.000000",
+          "ev_revenue": "1.400000",
+          "ev_ebitda": "7.000000",
+          "price_earnings": "12.000000",
+          "price_book": "3.000000"
+        }
+      },
+      {
+        "name": "Beta",
+        "enterprise_value": "180.000000",
+        "metrics": {
+          "revenue_growth_pct": "33.333333",
+          "gross_margin_pct": "50.000000",
+          "ebit_margin_pct": "12.500000",
+          "ebitda_margin_pct": "16.666667",
+          "net_margin_pct": "11.666667",
+          "return_average_assets_pct": "14.736842",
+          "return_average_equity_pct": "37.333333",
+          "current_ratio": "2.000000",
+          "debt_equity": "0.750000",
+          "interest_coverage": "5.000000",
+          "cfo_margin_pct": "13.333333",
+          "fcf_margin_pct": "8.333333",
+          "net_debt_ebitda": "1.000000",
+          "ev_revenue": "1.500000",
+          "ev_ebitda": "9.000000",
+          "price_earnings": "11.428571",
+          "price_book": "4.000000"
+        }
+      },
+      {
+        "name": "Gamma",
+        "enterprise_value": "110.000000",
+        "metrics": {
+          "revenue_growth_pct": "-11.111111",
+          "gross_margin_pct": "25.000000",
+          "ebit_margin_pct": "18.750000",
+          "ebitda_margin_pct": "25.000000",
+          "net_margin_pct": "-6.250000",
+          "return_average_assets_pct": "-5.263158",
+          "return_average_equity_pct": "-13.333333",
+          "current_ratio": "2.000000",
+          "debt_equity": "0.750000",
+          "interest_coverage": "5.000000",
+          "cfo_margin_pct": "20.000000",
+          "fcf_margin_pct": "12.500000",
+          "net_debt_ebitda": "1.000000",
+          "ev_revenue": "1.375000",
+          "ev_ebitda": "5.500000",
+          "price_earnings": null,
+          "price_book": "2.250000"
+        }
+      }
+    ],
+    "group": {
+      "revenue_growth_pct": {
+        "valid": 3,
+        "median": "11.111111"
+      },
+      "gross_margin_pct": {
+        "valid": 3,
+        "median": "40.000000"
+      },
+      "ebit_margin_pct": {
+        "valid": 3,
+        "median": "15.000000"
+      },
+      "ebitda_margin_pct": {
+        "valid": 3,
+        "median": "20.000000"
+      },
+      "net_margin_pct": {
+        "valid": 3,
+        "median": "10.000000"
+      },
+      "return_average_assets_pct": {
+        "valid": 3,
+        "median": "10.526316"
+      },
+      "return_average_equity_pct": {
+        "valid": 3,
+        "median": "26.666667"
+      },
+      "current_ratio": {
+        "valid": 3,
+        "median": "2.000000"
+      },
+      "debt_equity": {
+        "valid": 3,
+        "median": "0.750000"
+      },
+      "interest_coverage": {
+        "valid": 3,
+        "median": "5.000000"
+      },
+      "cfo_margin_pct": {
+        "valid": 3,
+        "median": "16.000000"
+      },
+      "fcf_margin_pct": {
+        "valid": 3,
+        "median": "10.000000"
+      },
+      "net_debt_ebitda": {
+        "valid": 3,
+        "median": "1.000000"
+      },
+      "ev_revenue": {
+        "valid": 3,
+        "median": "1.400000"
+      },
+      "ev_ebitda": {
+        "valid": 3,
+        "median": "7.000000"
+      },
+      "price_earnings": {
+        "valid": 2,
+        "median": "11.714286"
+      },
+      "price_book": {
+        "valid": 3,
+        "median": "3.000000"
+      }
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "source_sha256": "b65eda3810e5c6467d47d2d448518dc5197d3a45ff59c13be76a3a0e7aabbd3c",
+    "analysis_sha256": "cb8e57b610c3ff3697c4bd278ee8d6a924b1dd8290e79ee1043fefb31cc6b9bb",
+    "verification_sha256": "25c167c7ee74f3ba0c42cda597c38cdae65411bc717d76f29fb325514d6d677b",
+    "precision": "0.000001 displayed units",
+    "method_reference": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/definitions.html"
+  }
+}

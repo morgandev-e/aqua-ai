@@ -1,0 +1,1 @@
+Connection: transient recovery, six no-replay commands, offline exhaustion, rejected/stale tokens, 400, timeout, truncated response, stale cookie epochs and temporary server errors passed.

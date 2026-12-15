@@ -1,0 +1,47 @@
+{
+  "claim": {
+    "entity": "Example Co",
+    "metric": "Revenue",
+    "date": "2025-12-31",
+    "unit": "USD",
+    "value": "125",
+    "context": {
+      "period_start": "2025-01-01",
+      "scope": "Consolidated",
+      "basis": "GAAP",
+      "status": "actual"
+    }
+  },
+  "sources": [
+    {
+      "id": "source-1",
+      "publisher": "Synthetic publisher",
+      "quote": "Example Co | Revenue | 2025-12-31 | USD_thousand | 0.125 | 2025-01-01 | Consolidated | GAAP | actual",
+      "text": "Synthetic context fixture\nExample Co | Revenue | 2025-12-31 | USD_thousand | 0.125 | 2025-01-01 | Consolidated | GAAP | actual"
+    },
+    {
+      "id": "source-2",
+      "publisher": "Synthetic publisher",
+      "quote": "Example Co | Revenue | 2025-12-31 | USD | 125 | 2025-01-01 | Consolidated | GAAP | forecast",
+      "text": "Synthetic context fixture\nExample Co | Revenue | 2025-12-31 | USD | 125 | 2025-01-01 | Consolidated | GAAP | forecast"
+    },
+    {
+      "id": "source-3",
+      "publisher": "Synthetic publisher",
+      "quote": "Example Co | Revenue | 2025-12-31 | USD | 125 | 2025-10-01 | Consolidated | GAAP | actual",
+      "text": "Synthetic context fixture\nExample Co | Revenue | 2025-12-31 | USD | 125 | 2025-10-01 | Consolidated | GAAP | actual"
+    },
+    {
+      "id": "source-4",
+      "publisher": "Synthetic publisher",
+      "quote": "Example Co | Revenue | 2025-12-31 | USD | 125 | 2025-01-01 | Consolidated | Adjusted | actual",
+      "text": "Synthetic context fixture\nExample Co | Revenue | 2025-12-31 | USD | 125 | 2025-01-01 | Consolidated | Adjusted | actual"
+    },
+    {
+      "id": "source-5",
+      "publisher": "Synthetic publisher",
+      "quote": "Example Co | Revenue | 2025-12-31 | USD | 125",
+      "text": "Synthetic context fixture\nExample Co | Revenue | 2025-12-31 | USD | 125"
+    }
+  ]
+}

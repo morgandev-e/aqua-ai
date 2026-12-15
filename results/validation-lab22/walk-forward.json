@@ -1,0 +1,300 @@
+{
+  "inputs": {
+    "backtest": {
+      "frequency": "monthly",
+      "assets": [
+        "Growth",
+        "Defensive",
+        "Cash"
+      ],
+      "returns_pct": [
+        [
+          "4",
+          "1",
+          "0.2"
+        ],
+        [
+          "-6",
+          "2",
+          "0.2"
+        ],
+        [
+          "3",
+          "-1",
+          "0.2"
+        ],
+        [
+          "-8",
+          "-3",
+          "0.2"
+        ],
+        [
+          "5",
+          "2",
+          "0.2"
+        ],
+        [
+          "2",
+          "0.5",
+          "0.2"
+        ],
+        [
+          "-2",
+          "1",
+          "0.2"
+        ],
+        [
+          "6",
+          "-0.5",
+          "0.2"
+        ],
+        [
+          "1",
+          "1",
+          "0.2"
+        ],
+        [
+          "-3",
+          "-1",
+          "0.2"
+        ],
+        [
+          "2",
+          "1",
+          "0.2"
+        ],
+        [
+          "4",
+          "0.5",
+          "0.2"
+        ]
+      ],
+      "target_period_pct": "0.2",
+      "grid_pct": 10,
+      "lookback": 6,
+      "capital": "100000",
+      "currency": "USD",
+      "cost_bps": "10",
+      "benchmark_weights_pct": [
+        "50",
+        "35",
+        "15"
+      ]
+    },
+    "lookbacks": [
+      4,
+      6
+    ],
+    "inner_periods": 2
+  },
+  "analysis": {
+    "outer_observations": 4,
+    "folds": [
+      {
+        "test_row": 9,
+        "inner_first_row": 7,
+        "inner_last_row": 8,
+        "chosen": {
+          "lookback": 6,
+          "objective": "sharpe",
+          "inner_return_pct": 0.41029190640000657
+        },
+        "weights_pct": [
+          10,
+          0,
+          90
+        ],
+        "candidates": [
+          {
+            "lookback": 4,
+            "objective": "sharpe",
+            "inner_return_pct": 0.0999630026000009
+          },
+          {
+            "lookback": 4,
+            "objective": "sortino",
+            "inner_return_pct": 0.0999630026000009
+          },
+          {
+            "lookback": 6,
+            "objective": "sharpe",
+            "inner_return_pct": 0.41029190640000657
+          },
+          {
+            "lookback": 6,
+            "objective": "sortino",
+            "inner_return_pct": 0.41029190640000657
+          }
+        ],
+        "adaptive_wealth": 100280.00000000001,
+        "benchmark_wealth": 100879.99999999999
+      },
+      {
+        "test_row": 10,
+        "inner_first_row": 8,
+        "inner_last_row": 9,
+        "chosen": {
+          "lookback": 4,
+          "objective": "sortino",
+          "inner_return_pct": 0.8303899284000327
+        },
+        "weights_pct": [
+          20,
+          50,
+          30
+        ],
+        "candidates": [
+          {
+            "lookback": 4,
+            "objective": "sharpe",
+            "inner_return_pct": 0.6204174695999987
+          },
+          {
+            "lookback": 4,
+            "objective": "sortino",
+            "inner_return_pct": 0.8303899284000327
+          },
+          {
+            "lookback": 6,
+            "objective": "sharpe",
+            "inner_return_pct": 0.4003229636000194
+          },
+          {
+            "lookback": 6,
+            "objective": "sortino",
+            "inner_return_pct": 0.4003229636000194
+          }
+        ],
+        "adaptive_wealth": 99177.61699840002,
+        "benchmark_wealth": 99043.88385639999
+      },
+      {
+        "test_row": 11,
+        "inner_first_row": 9,
+        "inner_last_row": 10,
+        "chosen": {
+          "lookback": 6,
+          "objective": "sharpe",
+          "inner_return_pct": 0.15959208640001776
+        },
+        "weights_pct": [
+          10,
+          20,
+          70
+        ],
+        "candidates": [
+          {
+            "lookback": 4,
+            "objective": "sharpe",
+            "inner_return_pct": -0.22356028800002425
+          },
+          {
+            "lookback": 4,
+            "objective": "sortino",
+            "inner_return_pct": -0.288070252799999
+          },
+          {
+            "lookback": 6,
+            "objective": "sharpe",
+            "inner_return_pct": 0.15959208640001776
+          },
+          {
+            "lookback": 6,
+            "objective": "sortino",
+            "inner_return_pct": 0.15959208640001776
+          }
+        ],
+        "adaptive_wealth": 99673.6656909996,
+        "benchmark_wealth": 100410.08604857881
+      },
+      {
+        "test_row": 12,
+        "inner_first_row": 10,
+        "inner_last_row": 11,
+        "chosen": {
+          "lookback": 6,
+          "objective": "sortino",
+          "inner_return_pct": 1.2169652736000014
+        },
+        "weights_pct": [
+          40,
+          10,
+          50
+        ],
+        "candidates": [
+          {
+            "lookback": 4,
+            "objective": "sharpe",
+            "inner_return_pct": -0.3924240999999995
+          },
+          {
+            "lookback": 4,
+            "objective": "sortino",
+            "inner_return_pct": -0.7231802152000033
+          },
+          {
+            "lookback": 6,
+            "objective": "sharpe",
+            "inner_return_pct": 0.3989785743999885
+          },
+          {
+            "lookback": 6,
+            "objective": "sortino",
+            "inner_return_pct": 1.2169652736000014
+          }
+        ],
+        "adaptive_wealth": 101387.67672906937,
+        "benchmark_wealth": 102623.81464165112
+      }
+    ],
+    "strategies": {
+      "adaptive": {
+        "ending_capital": 101387.67672906937,
+        "total_return_pct": 1.3876767290693648,
+        "max_drawdown_pct": 1.0993049477463046,
+        "total_cost": 129.15158651837623,
+        "total_turnover_pct": 129.40707574423539,
+        "metrics": {
+          "mean_period_pct": 0.3501199371836905,
+          "vol_period_pct": 1.155248873454752,
+          "downside_period_pct": 0.6496524738731523,
+          "sharpe": 0.4501460497487936,
+          "sortino": 0.8004752352623826
+        },
+        "wealth": [
+          100000.0,
+          100280.00000000001,
+          99177.61699840002,
+          99673.6656909996,
+          101387.67672906937
+        ]
+      },
+      "benchmark": {
+        "ending_capital": 102623.81464165112,
+        "total_return_pct": 2.623814641651112,
+        "max_drawdown_pct": 1.8200992700237895,
+        "total_cost": 1.00422559306151,
+        "total_turnover_pct": 1.0078275171536422,
+        "metrics": {
+          "mean_period_pct": 0.6609947443258851,
+          "vol_period_pct": 1.7419214404077847,
+          "downside_period_pct": 1.0100496350118948,
+          "sharpe": 0.9167650166906908,
+          "sortino": 1.5810437260051171
+        },
+        "wealth": [
+          100000.0,
+          100879.99999999999,
+          99043.88385639999,
+          100410.08604857881,
+          102623.81464165112
+        ]
+      }
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "input_sha256": "32798db203f7f21fb9e88b0d1cb622c38fedd0c07f35f20507f8e06883274a94",
+    "analysis_sha256": "ea0d3d01a13dfc3d3cda2d007664ded87a2fc20405f3c20e561f9fdd27ce1acb"
+  }
+}

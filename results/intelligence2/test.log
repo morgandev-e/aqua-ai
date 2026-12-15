@@ -1,0 +1,37 @@
+testNoNetwork (knowledge_test.KnowledgeTests.testNoNetwork) ... ok
+test_broad_curriculum_and_finance (knowledge_test.KnowledgeTests.test_broad_curriculum_and_finance) ... ok
+test_do_not_capture_complex_or_live_requests (knowledge_test.KnowledgeTests.test_do_not_capture_complex_or_live_requests) ... ok
+test_every_knowledge_card_retrievable (knowledge_test.KnowledgeTests.test_every_knowledge_card_retrievable) ... ok
+test_finance_known_answers_randomized (knowledge_test.KnowledgeTests.test_finance_known_answers_randomized) ... ok
+test_finance_tool (knowledge_test.KnowledgeTests.test_finance_tool) ... ok
+test_identity (knowledge_test.KnowledgeTests.test_identity) ... ok
+test_invalid_finance_input (knowledge_test.KnowledgeTests.test_invalid_finance_input) ... ok
+test_model_persona_no_owner (knowledge_test.KnowledgeTests.test_model_persona_no_owner) ... ok
+test_chat_contract (knowledge_http.KnowledgeHTTP.test_chat_contract) ... ok
+test_denial (runtime_test.Pilot.test_denial) ... ok
+test_departments (runtime_test.Pilot.test_departments) ... ok
+test_http (runtime_test.Pilot.test_http) ... ok
+test_parallel_cancel_recover (runtime_test.Pilot.test_parallel_cancel_recover) ... ok
+test_coding (advanced.Advanced.test_coding) ... ok
+test_deny (advanced.Advanced.test_deny) ... ok
+test_doc (advanced.Advanced.test_doc) ... ok
+test_independent (advanced.Advanced.test_independent) ... ok
+test_intents (advanced.Advanced.test_intents) ... ok
+test_manifest (advanced.Advanced.test_manifest) ... ok
+test_math (advanced.Advanced.test_math) ... ok
+test_offline_coding (advanced.Advanced.test_offline_coding) ... ok
+test_plan (advanced.Advanced.test_plan) ... ok
+test_providers (advanced.Advanced.test_providers) ... ok
+test_research (advanced.Advanced.test_research) ... ok
+test_250_exact_scenario_cases (intelligence2_test.CapabilityTests.test_250_exact_scenario_cases) ... ok
+test_every_operation_has_unique_contract (intelligence2_test.CapabilityTests.test_every_operation_has_unique_contract) ... ok
+test_expanded_finance (intelligence2_test.CapabilityTests.test_expanded_finance) ... ok
+test_grants (intelligence2_test.CapabilityTests.test_grants) ... ok
+test_preview_and_events (intelligence2_test.CapabilityTests.test_preview_and_events) ... ok
+test_registry_preview_enforces_effects (intelligence2_test.CapabilityTests.test_registry_preview_enforces_effects) ... ok
+test_resume_rejects_mismatched_registered_operation (intelligence2_test.CapabilityTests.test_resume_rejects_mismatched_registered_operation) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 2.955s
+
+OK

@@ -1,0 +1,35 @@
+{
+  "claim": {
+    "entity": "Example Co",
+    "metric": "Revenue",
+    "date": "2025-12-31",
+    "unit": "USD_million",
+    "value": "1.2"
+  },
+  "sources": [
+    {
+      "id": "source-1",
+      "publisher": "Synthetic publisher 1",
+      "text": "Synthetic source\nExample Co | Revenue | 2025-12-31 | USD | 1200000",
+      "quote": "Example Co | Revenue | 2025-12-31 | USD | 1200000"
+    },
+    {
+      "id": "source-2",
+      "publisher": "Synthetic publisher 2",
+      "text": "Synthetic source\nExample Co | Revenue | 2025-12-31 | USD_thousand | 1200",
+      "quote": "Example Co | Revenue | 2025-12-31 | USD_thousand | 1200"
+    },
+    {
+      "id": "source-3",
+      "publisher": "Synthetic publisher 3",
+      "text": "Synthetic source\nExample Co | Revenue | 2025-12-31 | USD_million | 1.25",
+      "quote": "Example Co | Revenue | 2025-12-31 | USD_million | 1.25"
+    },
+    {
+      "id": "source-4",
+      "publisher": "Synthetic publisher 4",
+      "text": "Synthetic source\nExample Co | Revenue | 2025-12-31 | EUR_million | 1.2",
+      "quote": "Example Co | Revenue | 2025-12-31 | EUR_million | 1.2"
+    }
+  ]
+}

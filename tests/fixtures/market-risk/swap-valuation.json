@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "notional": "1000000",
+  "fixed_pct": "4",
+  "payments_per_year": 2,
+  "discount_factors": [
+    "0.98",
+    "0.96",
+    "0.94",
+    "0.92"
+  ]
+}

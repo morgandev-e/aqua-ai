@@ -1,0 +1,48 @@
+{
+  "inputs": {
+    "returns_pct": [
+      "10",
+      "-20",
+      "10",
+      "15",
+      "-10",
+      "-5",
+      "2"
+    ]
+  },
+  "analysis": {
+    "wealth": [
+      100.0,
+      110.0,
+      88.0,
+      96.8,
+      111.32,
+      100.188,
+      95.1786,
+      97.082172
+    ],
+    "episodes": [
+      {
+        "peak_row": 1,
+        "trough_row": 2,
+        "recovery_row": 4,
+        "observed_duration": 3,
+        "depth_pct": 20.0
+      },
+      {
+        "peak_row": 4,
+        "trough_row": 6,
+        "recovery_row": null,
+        "observed_duration": 3,
+        "depth_pct": 14.5
+      }
+    ],
+    "max_drawdown_pct": 20.0,
+    "unrecovered": true
+  },
+  "verification": {
+    "status": "verified",
+    "input_sha256": "11523c820249a61aaea7eaafb77cdce0521d640ae63bec820b84a55e7eb873f3",
+    "analysis_sha256": "1c3a6115449f86e09571a40536afebd5ec56d0362b9d0c1b2e5d140cf5793b01"
+  }
+}

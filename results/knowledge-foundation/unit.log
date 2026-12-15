@@ -1,0 +1,14 @@
+testNoNetwork (knowledge_test.KnowledgeTests.testNoNetwork) ... ok
+test_broad_curriculum_and_finance (knowledge_test.KnowledgeTests.test_broad_curriculum_and_finance) ... ok
+test_do_not_capture_complex_or_live_requests (knowledge_test.KnowledgeTests.test_do_not_capture_complex_or_live_requests) ... ok
+test_every_knowledge_card_retrievable (knowledge_test.KnowledgeTests.test_every_knowledge_card_retrievable) ... ok
+test_finance_known_answers_randomized (knowledge_test.KnowledgeTests.test_finance_known_answers_randomized) ... ok
+test_finance_tool (knowledge_test.KnowledgeTests.test_finance_tool) ... ok
+test_identity (knowledge_test.KnowledgeTests.test_identity) ... ok
+test_invalid_finance_input (knowledge_test.KnowledgeTests.test_invalid_finance_input) ... ok
+test_model_persona_no_owner (knowledge_test.KnowledgeTests.test_model_persona_no_owner) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.197s
+
+OK

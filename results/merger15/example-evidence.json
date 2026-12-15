@@ -1,0 +1,159 @@
+{
+  "assumptions": {
+    "source_sha256": "d8e64d8a7e7fb3e07256c99eaed73b047d614f3e5ec37bc261a6047d8a4fd670",
+    "input": {
+      "acquirer": {
+        "name": "Acquirer",
+        "currency": "USD",
+        "scale": "millions",
+        "period_end": "2025-12-31",
+        "basis": "US GAAP",
+        "net_income": "100",
+        "diluted_shares": "50",
+        "share_price": "20"
+      },
+      "target": {
+        "name": "Target",
+        "currency": "USD",
+        "scale": "millions",
+        "period_end": "2025-12-31",
+        "basis": "US GAAP",
+        "net_income": "20",
+        "diluted_shares": "10",
+        "share_price": "12"
+      },
+      "offer_price": "15",
+      "cash_pct": "30",
+      "debt_pct": "30",
+      "stock_pct": "40",
+      "available_cash": "60",
+      "transaction_fees": "3",
+      "new_debt_rate_pct": "6",
+      "cash_yield_pct": "3",
+      "incremental_tax_pct": "25",
+      "scenarios": [
+        {
+          "name": "Bear",
+          "cost_savings": "2",
+          "incremental_revenue": "4",
+          "contribution_margin_pct": "25",
+          "dis_synergies": "3",
+          "incremental_amortization": "4",
+          "integration_cost": "10"
+        },
+        {
+          "name": "Base",
+          "cost_savings": "8",
+          "incremental_revenue": "10",
+          "contribution_margin_pct": "30",
+          "dis_synergies": "1",
+          "incremental_amortization": "4",
+          "integration_cost": "5"
+        },
+        {
+          "name": "Bull",
+          "cost_savings": "12",
+          "incremental_revenue": "20",
+          "contribution_margin_pct": "35",
+          "dis_synergies": "0",
+          "incremental_amortization": "4",
+          "integration_cost": "3"
+        }
+      ]
+    },
+    "method": "full-year common EPS bridge with recurring and first-year transaction adjustments"
+  },
+  "analysis": {
+    "deal": {
+      "purchase_equity_value": "150.000000",
+      "cash_consideration": "45.000000",
+      "new_debt": "45.000000",
+      "stock_consideration": "60.000000",
+      "transaction_fees": "3.000000",
+      "closing_cash_use": "48.000000",
+      "remaining_available_cash": "12.000000",
+      "new_shares": "3.000000",
+      "combined_shares": "53.000000",
+      "offer_premium_pct": "25.000000",
+      "standalone_eps": "2.000000",
+      "incremental_interest": "2.700000",
+      "foregone_interest": "1.440000"
+    },
+    "scenarios": [
+      {
+        "name": "Bear",
+        "revenue_profit": "1.000000",
+        "net_operating_synergy": "0.000000",
+        "recurring_after_tax_adjustment": "-6.105000",
+        "break_even_net_synergy": "-10.526667",
+        "synergy_surplus_vs_break_even": "10.526667",
+        "recurring": {
+          "net_income": "113.895000",
+          "eps": "2.148962",
+          "eps_change": "0.148962",
+          "accretion_pct": "7.448113",
+          "direction": "increase"
+        },
+        "first_year": {
+          "net_income": "103.395000",
+          "eps": "1.950849",
+          "eps_change": "-0.049151",
+          "accretion_pct": "-2.457547",
+          "direction": "decrease"
+        }
+      },
+      {
+        "name": "Base",
+        "revenue_profit": "3.000000",
+        "net_operating_synergy": "10.000000",
+        "recurring_after_tax_adjustment": "1.395000",
+        "break_even_net_synergy": "-10.526667",
+        "synergy_surplus_vs_break_even": "20.526667",
+        "recurring": {
+          "net_income": "121.395000",
+          "eps": "2.290472",
+          "eps_change": "0.290472",
+          "accretion_pct": "14.523585",
+          "direction": "increase"
+        },
+        "first_year": {
+          "net_income": "114.645000",
+          "eps": "2.163113",
+          "eps_change": "0.163113",
+          "accretion_pct": "8.155660",
+          "direction": "increase"
+        }
+      },
+      {
+        "name": "Bull",
+        "revenue_profit": "7.000000",
+        "net_operating_synergy": "19.000000",
+        "recurring_after_tax_adjustment": "8.145000",
+        "break_even_net_synergy": "-10.526667",
+        "synergy_surplus_vs_break_even": "29.526667",
+        "recurring": {
+          "net_income": "128.145000",
+          "eps": "2.417830",
+          "eps_change": "0.417830",
+          "accretion_pct": "20.891509",
+          "direction": "increase"
+        },
+        "first_year": {
+          "net_income": "122.895000",
+          "eps": "2.318774",
+          "eps_change": "0.318774",
+          "accretion_pct": "15.938679",
+          "direction": "increase"
+        }
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "source_sha256": "d8e64d8a7e7fb3e07256c99eaed73b047d614f3e5ec37bc261a6047d8a4fd670",
+    "analysis_sha256": "11394349734af9b6cc6632c624fd2c7c948cbe0b09baca21d295ad8f88a601ed",
+    "verification_sha256": "73b487771c317d647ec876ad73e69d6820902f0ef7d15d5ad3a5ddfc618ff000",
+    "precision": "0.000001 displayed units",
+    "method_reference": "https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/synergy.pdf"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "currency": "USD",
+  "scale": "millions",
+  "entry_ev": "100",
+  "entry_fees": "3",
+  "initial_cash": "5",
+  "minimum_cash": "5",
+  "initial_debt": "60",
+  "interest_pct": "8",
+  "tax_pct": "25",
+  "sweep_pct": "100",
+  "exit_fee_pct": "2",
+  "base": "Base",
+  "exit_multiples": [
+    "5",
+    "7",
+    "9"
+  ],
+  "scenarios": [
+    {
+      "name": "Bear",
+      "exit_multiple": "5",
+      "years": [
+        {
+          "ebitda": "18",
+          "depreciation": "5",
+          "capex": "7",
+          "change_nwc": "2",
+          "mandatory_principal": "5"
+        },
+        {
+          "ebitda": "17",
+          "depreciation": "5",
+          "capex": "7",
+          "change_nwc": "2",
+          "mandatory_principal": "5"
+        },
+        {
+          "ebitda": "16",
+          "depreciation": "5",
+          "capex": "7",
+          "change_nwc": "2",
+          "mandatory_principal": "5"
+        }
+      ]
+    },
+    {
+      "name": "Base",
+      "exit_multiple": "7",
+      "years": [
+        {
+          "ebitda": "22",
+          "depreciation": "5",
+          "capex": "7",
+          "change_nwc": "2",
+          "mandatory_principal": "5"
+        },
+        {
+          "ebitda": "25",
+          "depreciation": "5",
+          "capex": "7",
+          "change_nwc": "2",
+          "mandatory_principal": "5"
+        },
+        {
+          "ebitda": "28",
+          "depreciation": "5",
+          "capex": "7",
+          "change_nwc": "2",
+          "mandatory_principal": "5"
+        }
+      ]
+    },
+    {
+      "name": "Bull",
+      "exit_multiple": "9",
+      "years": [
+        {
+          "ebitda": "26",
+          "depreciation": "5",
+          "capex": "7",
+          "change_nwc": "2",
+          "mandatory_principal": "5"
+        },
+        {
+          "ebitda": "31",
+          "depreciation": "5",
+          "capex": "7",
+          "change_nwc": "2",
+          "mandatory_principal": "5"
+        },
+        {
+          "ebitda": "36",
+          "depreciation": "5",
+          "capex": "7",
+          "change_nwc": "2",
+          "mandatory_principal": "5"
+        }
+      ]
+    }
+  ]
+}

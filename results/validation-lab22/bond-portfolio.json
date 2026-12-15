@@ -1,0 +1,41 @@
+{
+  "inputs": {
+    "bonds": [
+      {
+        "currency": "USD",
+        "face": "1000",
+        "coupon_pct": "5",
+        "yield_pct": "4",
+        "periods": 10,
+        "payments_per_year": 2,
+        "market_price": null
+      },
+      {
+        "currency": "USD",
+        "face": "1000",
+        "coupon_pct": "0",
+        "yield_pct": "4",
+        "periods": 4,
+        "payments_per_year": 2,
+        "market_price": null
+      }
+    ],
+    "shock_bps": "100"
+  },
+  "analysis": {
+    "currency": "USD",
+    "price": 1968.7583510577256,
+    "modified_duration": 3.2610647448150787,
+    "convexity": 14.42155053817039,
+    "dv01": 0.6420248449694618,
+    "up_exact": 1905.9506447997549,
+    "down_exact": 2034.4060758052683,
+    "up_second_order": 1905.9754939636407,
+    "down_second_order": 2034.3804629575325
+  },
+  "verification": {
+    "status": "verified",
+    "input_sha256": "68ea9260d446b28ead9b7f9b9bca744d0f67e6f50538aa397ec136296d375f35",
+    "analysis_sha256": "af6d3bd07d6fd9096bf8a05ff88063ed4ddc97a63a153ea9de46a2d14aa02339"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "inputs": {
+    "backtest": {
+      "frequency": "monthly",
+      "assets": [
+        "Growth",
+        "Defensive",
+        "Cash"
+      ],
+      "returns_pct": [
+        [
+          "4",
+          "1",
+          "0.2"
+        ],
+        [
+          "-6",
+          "2",
+          "0.2"
+        ],
+        [
+          "3",
+          "-1",
+          "0.2"
+        ],
+        [
+          "-8",
+          "-3",
+          "0.2"
+        ],
+        [
+          "5",
+          "2",
+          "0.2"
+        ],
+        [
+          "2",
+          "0.5",
+          "0.2"
+        ],
+        [
+          "-2",
+          "1",
+          "0.2"
+        ],
+        [
+          "6",
+          "-0.5",
+          "0.2"
+        ],
+        [
+          "1",
+          "1",
+          "0.2"
+        ],
+        [
+          "-3",
+          "-1",
+          "0.2"
+        ],
+        [
+          "2",
+          "1",
+          "0.2"
+        ],
+        [
+          "4",
+          "0.5",
+          "0.2"
+        ]
+      ],
+      "target_period_pct": "0.2",
+      "grid_pct": 10,
+      "lookback": 6,
+      "capital": "100000",
+      "currency": "USD",
+      "cost_bps": "10",
+      "benchmark_weights_pct": [
+        "50",
+        "35",
+        "15"
+      ]
+    },
+    "current_weights_pct": [
+      "50",
+      "35",
+      "15"
+    ],
+    "risk_aversion": "0.15",
+    "shrinkage_pct": "25"
+  },
+  "analysis": {
+    "weights_pct": [
+      0.0,
+      10.0,
+      90.0
+    ],
+    "objective_pp": 0.12433750000000005,
+    "mean_pct": 0.20500000000000004,
+    "variance_pct_squared": 0.037750000000000006,
+    "turnover_pct": 75.0,
+    "estimated_fee_pct": 0.07500000000000001,
+    "candidates": 67
+  },
+  "verification": {
+    "status": "verified",
+    "input_sha256": "658be06b0788bfebf9892852da4f69ee56d9220b43c714cb892e93405f2c4bd5",
+    "analysis_sha256": "45df1d4b13c816ebbb6b8558f2db5932af66f9732dd16ce47558fbee2807c203"
+  }
+}

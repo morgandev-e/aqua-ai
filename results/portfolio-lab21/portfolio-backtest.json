@@ -1,0 +1,421 @@
+{
+  "input": {
+    "frequency": "monthly",
+    "assets": [
+      "Growth",
+      "Defensive",
+      "Cash"
+    ],
+    "returns_pct": [
+      [
+        "4",
+        "1",
+        "0.2"
+      ],
+      [
+        "-6",
+        "2",
+        "0.2"
+      ],
+      [
+        "3",
+        "-1",
+        "0.2"
+      ],
+      [
+        "-8",
+        "-3",
+        "0.2"
+      ],
+      [
+        "5",
+        "2",
+        "0.2"
+      ],
+      [
+        "2",
+        "0.5",
+        "0.2"
+      ],
+      [
+        "-2",
+        "1",
+        "0.2"
+      ],
+      [
+        "6",
+        "-0.5",
+        "0.2"
+      ],
+      [
+        "1",
+        "1",
+        "0.2"
+      ],
+      [
+        "-3",
+        "-1",
+        "0.2"
+      ],
+      [
+        "2",
+        "1",
+        "0.2"
+      ],
+      [
+        "4",
+        "0.5",
+        "0.2"
+      ]
+    ],
+    "target_period_pct": "0.2",
+    "grid_pct": 10,
+    "lookback": 6,
+    "capital": "100000",
+    "currency": "USD",
+    "cost_bps": "10",
+    "benchmark_weights_pct": [
+      "50",
+      "35",
+      "15"
+    ]
+  },
+  "analysis": {
+    "training_rows": 6,
+    "test_rows": 6,
+    "strategies": {
+      "sharpe": {
+        "ending_capital": 102578.17069023137,
+        "total_return_pct": 2.578170690231385,
+        "max_drawdown_pct": 0.12007171280414841,
+        "total_cost": 101.1061877429342,
+        "total_turnover_pct": 100.19522223822115,
+        "metrics": {
+          "mean_period_pct": 0.4264309804499655,
+          "vol_period_pct": 0.5566704829899032,
+          "downside_period_pct": 0.13376345504166492,
+          "sharpe": 1.4090560736775724,
+          "sortino": 5.863932901924748
+        },
+        "wealth": [
+          100000.0,
+          100280.00000000001,
+          100410.29190640002,
+          100681.37157966557,
+          100560.48173233516,
+          101082.99610408548,
+          102578.17069023137
+        ],
+        "periods": [
+          {
+            "test_row": 7,
+            "training_first_row": 1,
+            "training_last_row": 6,
+            "target_weights_pct": [
+              0.0,
+              10.0,
+              90.0
+            ],
+            "fee": 0.0,
+            "turnover_pct": 0,
+            "ending_capital": 100280.00000000001,
+            "fallback": false
+          },
+          {
+            "test_row": 8,
+            "training_first_row": 2,
+            "training_last_row": 7,
+            "target_weights_pct": [
+              0.0,
+              10.0,
+              90.0
+            ],
+            "fee": 0.07200000000000487,
+            "turnover_pct": 0.071798962903874,
+            "ending_capital": 100410.29190640002,
+            "fallback": false
+          },
+          {
+            "test_row": 9,
+            "training_first_row": 3,
+            "training_last_row": 8,
+            "target_weights_pct": [
+              10.0,
+              0.0,
+              90.0
+            ],
+            "fee": 10.04102919064,
+            "turnover_pct": 9.999999999999998,
+            "ending_capital": 100681.37157966557,
+            "fallback": false
+          },
+          {
+            "test_row": 10,
+            "training_first_row": 4,
+            "training_last_row": 9,
+            "target_weights_pct": [
+              10.0,
+              0.0,
+              90.0
+            ],
+            "fee": 0.07228818063159563,
+            "turnover_pct": 0.071798962903874,
+            "ending_capital": 100560.48173233516,
+            "fallback": false
+          },
+          {
+            "test_row": 11,
+            "training_first_row": 5,
+            "training_last_row": 10,
+            "target_weights_pct": [
+              10.0,
+              20.0,
+              70.0
+            ],
+            "fee": 20.402058488426515,
+            "turnover_pct": 20.288346015218266,
+            "ending_capital": 101082.99610408548,
+            "fallback": false
+          },
+          {
+            "test_row": 12,
+            "training_first_row": 6,
+            "training_last_row": 11,
+            "target_weights_pct": [
+              30.0,
+              70.0,
+              0.0
+            ],
+            "fee": 70.51881188323608,
+            "turnover_pct": 69.76327829719514,
+            "ending_capital": 102578.17069023137,
+            "fallback": false
+          }
+        ]
+      },
+      "sortino": {
+        "ending_capital": 103648.31976762085,
+        "total_return_pct": 3.6483197676208556,
+        "max_drawdown_pct": 0.12007171280414841,
+        "total_cost": 131.8088724823773,
+        "total_turnover_pct": 130.55223579667577,
+        "metrics": {
+          "mean_period_pct": 0.6012629262337588,
+          "vol_period_pct": 0.7384500890296098,
+          "downside_period_pct": 0.13376345504166492,
+          "sharpe": 1.882341909780079,
+          "sortino": 10.391594254412016
+        },
+        "wealth": [
+          100000.0,
+          100280.00000000001,
+          100410.29190640002,
+          100681.37157966557,
+          100560.48173233516,
+          101906.55574087158,
+          103648.31976762085
+        ],
+        "periods": [
+          {
+            "test_row": 7,
+            "training_first_row": 1,
+            "training_last_row": 6,
+            "target_weights_pct": [
+              0.0,
+              10.0,
+              90.0
+            ],
+            "fee": 0.0,
+            "turnover_pct": 0,
+            "ending_capital": 100280.00000000001,
+            "fallback": false
+          },
+          {
+            "test_row": 8,
+            "training_first_row": 2,
+            "training_last_row": 7,
+            "target_weights_pct": [
+              0.0,
+              10.0,
+              90.0
+            ],
+            "fee": 0.07200000000000487,
+            "turnover_pct": 0.071798962903874,
+            "ending_capital": 100410.29190640002,
+            "fallback": false
+          },
+          {
+            "test_row": 9,
+            "training_first_row": 3,
+            "training_last_row": 8,
+            "target_weights_pct": [
+              10.0,
+              0.0,
+              90.0
+            ],
+            "fee": 10.04102919064,
+            "turnover_pct": 9.999999999999998,
+            "ending_capital": 100681.37157966557,
+            "fallback": false
+          },
+          {
+            "test_row": 10,
+            "training_first_row": 4,
+            "training_last_row": 9,
+            "target_weights_pct": [
+              10.0,
+              0.0,
+              90.0
+            ],
+            "fee": 0.07228818063159563,
+            "turnover_pct": 0.071798962903874,
+            "ending_capital": 100560.48173233516,
+            "fallback": false
+          },
+          {
+            "test_row": 11,
+            "training_first_row": 5,
+            "training_last_row": 10,
+            "target_weights_pct": [
+              50.0,
+              40.0,
+              10.0
+            ],
+            "fee": 80.73834752782761,
+            "turnover_pct": 80.28834601521827,
+            "ending_capital": 101906.55574087158,
+            "fallback": false
+          },
+          {
+            "test_row": 12,
+            "training_first_row": 6,
+            "training_last_row": 11,
+            "target_weights_pct": [
+              40.0,
+              10.0,
+              50.0
+            ],
+            "fee": 40.885207583278095,
+            "turnover_pct": 40.12029185564977,
+            "ending_capital": 103648.31976762085,
+            "fallback": false
+          }
+        ]
+      },
+      "benchmark": {
+        "ending_capital": 104896.95939372142,
+        "total_return_pct": 4.896959393721434,
+        "max_drawdown_pct": 1.8200992700238006,
+        "total_cost": 3.2792091064286812,
+        "total_turnover_pct": 3.230983501738993,
+        "metrics": {
+          "mean_period_pct": 0.8127870908381111,
+          "vol_period_pct": 1.755871621585468,
+          "downside_period_pct": 0.8900562773172164,
+          "sharpe": 1.2089475819371798,
+          "sortino": 2.3849691364530594
+        },
+        "wealth": [
+          100000.0,
+          99380.0,
+          102216.58930050001,
+          103114.51879458575,
+          101237.73219071694,
+          102634.19612432744,
+          104896.95939372142
+        ],
+        "periods": [
+          {
+            "test_row": 7,
+            "training_first_row": 1,
+            "training_last_row": 6,
+            "target_weights_pct": [
+              50.0,
+              35.0,
+              15.0
+            ],
+            "fee": 0.0,
+            "turnover_pct": 0,
+            "ending_capital": 99380.0,
+            "fallback": false
+          },
+          {
+            "test_row": 8,
+            "training_first_row": 2,
+            "training_last_row": 7,
+            "target_weights_pct": [
+              50.0,
+              35.0,
+              15.0
+            ],
+            "fee": 0.6900000000000025,
+            "turnover_pct": 0.6943046890722504,
+            "ending_capital": 102216.58930050001,
+            "fallback": false
+          },
+          {
+            "test_row": 9,
+            "training_first_row": 3,
+            "training_last_row": 8,
+            "target_weights_pct": [
+              50.0,
+              35.0,
+              15.0
+            ],
+            "fee": 1.56273964975,
+            "turnover_pct": 1.5288512955131006,
+            "ending_capital": 103114.51879458575,
+            "fallback": false
+          },
+          {
+            "test_row": 10,
+            "training_first_row": 4,
+            "training_last_row": 9,
+            "target_weights_pct": [
+              50.0,
+              35.0,
+              15.0
+            ],
+            "fee": 0.10425932709206977,
+            "turnover_pct": 0.10111022997621177,
+            "ending_capital": 101237.73219071694,
+            "fallback": false
+          },
+          {
+            "test_row": 11,
+            "training_first_row": 5,
+            "training_last_row": 10,
+            "target_weights_pct": [
+              50.0,
+              35.0,
+              15.0
+            ],
+            "fee": 0.6083750457580267,
+            "turnover_pct": 0.6009370543898968,
+            "ending_capital": 102634.19612432744,
+            "fallback": false
+          },
+          {
+            "test_row": 12,
+            "training_first_row": 6,
+            "training_last_row": 11,
+            "target_weights_pct": [
+              50.0,
+              35.0,
+              15.0
+            ],
+            "fee": 0.31383508382858233,
+            "turnover_pct": 0.30578023278753363,
+            "ending_capital": 104896.95939372142,
+            "fallback": false
+          }
+        ]
+      }
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "input_sha256": "4473430d811b9afdd4a2c6281b6e999cdf7129c0779ecf374751140560ef4eec",
+    "analysis_sha256": "b2e1c848e63fb17c972f6aa3cf4f726830132b852c24e3f0b34fb9655c783c11"
+  }
+}

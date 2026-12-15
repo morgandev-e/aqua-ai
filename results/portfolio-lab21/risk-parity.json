@@ -1,0 +1,50 @@
+{
+  "input": {
+    "model": {
+      "assets": [
+        "A",
+        "B"
+      ],
+      "mean_pct": [
+        "6",
+        "12"
+      ],
+      "vol_pct": [
+        "10",
+        "20"
+      ],
+      "correlation": [
+        [
+          "1",
+          "0.25"
+        ],
+        [
+          "0.25",
+          "1"
+        ]
+      ]
+    },
+    "budget_pct": [
+      "50",
+      "50"
+    ]
+  },
+  "analysis": {
+    "weights_pct": [
+      66.6666666665744,
+      33.3333333334256
+    ],
+    "mean_pct": 8.000000000005535,
+    "vol_pct": 10.540925533901893,
+    "risk_share_pct": [
+      49.999999999833925,
+      50.000000000166075
+    ],
+    "iterations": 6
+  },
+  "verification": {
+    "status": "verified",
+    "input_sha256": "5706190ddd48785084a4eb3247e7230a80d3e32ee34bbf8c68f60f964aaaf48b",
+    "analysis_sha256": "5954fcdc12d85350be01f831e6eb42dd805a0cf8926be42cdb0ba40178c6571b"
+  }
+}

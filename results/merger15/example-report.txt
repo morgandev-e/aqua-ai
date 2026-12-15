@@ -1,0 +1,32 @@
+M&A accretion/dilution · hypothetical full-year model
+Acquirer acquiring Target · USD millions (EPS and prices per share)
+Independent arithmetic check: verified
+Source digest: d8e64d8a7e7fb3e07256c99eaed73b047d614f3e5ec37bc261a6047d8a4fd670
+Equity purchase value 150.000000 · offer premium 25.000000%
+Consideration: cash 45.000000 · new debt 45.000000 · stock 60.000000
+Transaction fees 3.000000 · remaining available cash 12.000000 · issued shares 3.000000 · combined shares 53.000000
+Standalone EPS 2.000000 · incremental interest 2.700000 · foregone interest 1.440000
+
+Bear
+Incremental revenue contribution 1.000000 · net pretax operating synergy 0.000000 · recurring after-tax adjustment -6.105000
+Recurring break-even pretax net synergy: -10.526667
+Period | Common net income | EPS | EPS change | Accretion/dilution (%) | Direction
+recurring | 113.895000 | 2.148962 | 0.148962 | 7.448113 | increase
+first_year | 103.395000 | 1.950849 | -0.049151 | -2.457547 | decrease
+
+Base
+Incremental revenue contribution 3.000000 · net pretax operating synergy 10.000000 · recurring after-tax adjustment 1.395000
+Recurring break-even pretax net synergy: -10.526667
+Period | Common net income | EPS | EPS change | Accretion/dilution (%) | Direction
+recurring | 121.395000 | 2.290472 | 0.290472 | 14.523585 | increase
+first_year | 114.645000 | 2.163113 | 0.163113 | 8.155660 | increase
+
+Bull
+Incremental revenue contribution 7.000000 · net pretax operating synergy 19.000000 · recurring after-tax adjustment 8.145000
+Recurring break-even pretax net synergy: -10.526667
+Period | Common net income | EPS | EPS change | Accretion/dilution (%) | Direction
+recurring | 128.145000 | 2.417830 | 0.417830 | 20.891509 | increase
+first_year | 122.895000 | 2.318774 | 0.318774 | 15.938679 | increase
+
+Assumptions: matched user-attested currency, scale, annual period and accounting basis. 100% common equity buyout, full-year share issuance, existing target financing remains in target standalone earnings, no refinancing. Simplified incremental tax effect assumes losses/deductions are usable; transaction fees treated as nondeductible and paid from existing cash. No time weighting, purchase price allocation, balance-sheet, legal/tax analysis, synergy cash-flow valuation or integration feasibility check. N/M = percentage change undefined for nonpositive standalone EPS; absolute EPS change is still reported. Negative break-even synergy means recurring EPS could tolerate modeled net dis-synergies. EPS accretion is not proof of value creation or investment quality.
+Method reference: https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/synergy.pdf

@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "style": "European",
+  "spot": "100",
+  "strike": "100",
+  "years": "1",
+  "rate_pct": "5",
+  "dividend_pct": "0",
+  "volatility_pct": "20",
+  "quoted_call": "10.45",
+  "quoted_put": "5.57"
+}

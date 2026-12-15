@@ -1,0 +1,11 @@
+test_200_seeded_independent_oracles (valuation_test.ValuationTests.test_200_seeded_independent_oracles) ... ok
+test_extreme_and_tamper (valuation_test.ValuationTests.test_extreme_and_tamper) ... ok
+test_golden (valuation_test.ValuationTests.test_golden) ... ok
+test_help (valuation_test.ValuationTests.test_help) ... ok
+test_invalid_inputs_and_deficit (valuation_test.ValuationTests.test_invalid_inputs_and_deficit) ... ok
+test_workflow_and_http_restart (valuation_test.ValuationTests.test_workflow_and_http_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.461s
+
+OK

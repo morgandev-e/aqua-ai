@@ -1,0 +1,44 @@
+DCF valuation · hypothetical inputs
+Currency: USD · amounts in millions · per-share in currency units
+Cash 20 · debt 50 · diluted shares 10 (millions)
+Independent arithmetic check: verified
+Source digest: 66de49dd8d015d66fad4a6628ec73f9a2cb8cb9740a24958a5276f20ac01b911
+
+Bear · WACC 12% · growth 1%
+Forecast FCFF: 8, 9, 10
+Discounted FCFF: 7.142857, 7.174745, 7.117802
+PV explicit cash flows: 21.435405
+Terminal value: 91.818182 · PV terminal: 65.354368
+Operating enterprise value: 86.789773
+Equity residual (EV + cash − debt): 56.789773
+Per-share estimate: 5.678977
+PV terminal / operating value: 75.301923%
+
+Base · WACC 10% · growth 2%
+Forecast FCFF: 10, 12, 14
+Discounted FCFF: 9.090909, 9.917355, 10.518407
+PV explicit cash flows: 29.526672
+Terminal value: 178.500000 · PV terminal: 134.109692
+Operating enterprise value: 163.636364
+Equity residual (EV + cash − debt): 133.636364
+Per-share estimate: 13.363636
+PV terminal / operating value: 81.955923%
+
+Bull · WACC 9% · growth 3%
+Forecast FCFF: 12, 15, 18
+Discounted FCFF: 11.009174, 12.625200, 13.899303
+PV explicit cash flows: 37.533677
+Terminal value: 309.000000 · PV terminal: 238.604695
+Operating enterprise value: 276.138372
+Equity residual (EV + cash − debt): 246.138372
+Per-share estimate: 24.613837
+PV terminal / operating value: 86.407656%
+
+Base sensitivity: Base · equity residual in USD millions
+WACC / growth: 1% | 2% | 3%
+8%: 161.015089 | 189.593050 | 229.602195
+10%: 117.566575 | 133.636364 | 154.297521
+12%: 89.955937 | 100.102041 | 112.502834
+
+Assumptions: annual end-of-year unlevered cash flows, same currency and nominal/real basis as WACC, perpetual constant growth, positive final cash flow, fixed cash/debt/share bridge. Excludes other nonoperating assets, claims, dilution changes and distress optionality. Terminal-heavy estimates are sensitive; no inputs or scenario probabilities have been independently validated. Negative residual is not a negative stock price. This is educational arithmetic, not a live valuation, price target, forecast or investment recommendation.
+Method reference: https://pages.stern.nyu.edu/adamodar/pdfiles/eqnotes/dcfallA.pdf

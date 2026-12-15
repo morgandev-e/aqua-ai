@@ -1,0 +1,16 @@
+{
+  "option": {
+    "currency": "USD",
+    "style": "European",
+    "spot": "100",
+    "strike": "100",
+    "years": "1",
+    "rate_pct": "5",
+    "dividend_pct": "0",
+    "volatility_pct": "20",
+    "quoted_call": null,
+    "quoted_put": null
+  },
+  "seed": 18018,
+  "paths": 100000
+}

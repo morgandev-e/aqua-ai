@@ -1,0 +1,9 @@
+test_denial (runtime_test.Pilot.test_denial) ... ok
+test_departments (runtime_test.Pilot.test_departments) ... ok
+test_http (runtime_test.Pilot.test_http) ... ok
+test_parallel_cancel_recover (runtime_test.Pilot.test_parallel_cancel_recover) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.710s
+
+OK

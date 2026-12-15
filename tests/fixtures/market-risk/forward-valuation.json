@@ -1,0 +1,9 @@
+{
+  "currency": "USD",
+  "spot": "100",
+  "delivery_price": "102",
+  "years": "1",
+  "rate_pct": "5",
+  "dividend_pct": "2",
+  "units": "100"
+}

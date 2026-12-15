@@ -1,0 +1,2 @@
+PASS: actual three-page synthetic PDF parsed independently with pypdf; 23/23 candidates, revenue page 2, investing cash page 3.
+Browser PDF.js and review rendering not verified by this check.

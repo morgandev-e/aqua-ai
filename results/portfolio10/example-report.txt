@@ -1,0 +1,50 @@
+Portfolio risk analysis · supplied data only
+3 assets · 12 monthly observations
+Input SHA-256: 0609e19bbe333b88455a313c4b26dae9172dbba29eec006d8cfd25661ffe05c2
+Independent arithmetic check: verified
+Weights: Growth 50%, Defensive 35%, Cash 15%
+
+Historical sample (constant-weight, rebalanced):
+Mean periodic return: 0.465417%
+Sample periodic volatility: 2.451054%
+Illustrative annualized volatility (square-root scaling): 8.490700%
+Compounded sample return: 5.379150%
+Maximum peak-to-trough drawdown: 6.080723%
+Hypothetical ending capital: USD 105379.150335
+Empirical worst-3 of 12 observations (20% requested tail, rounded up):
+Tail threshold signed loss: 1.820000%
+Worst-k mean signed loss: 3.036667%
+Losses are signed: negative loss means gain. This is a sample order statistic, not a future maximum-loss bound.
+
+Per-asset sample statistics (mean, volatility, share of portfolio variance):
+Growth: 0.666667%, 4.458563%, 89.254653%
+Defensive: 0.291667%, 1.437459%, 10.745347%
+Cash: 0.200000%, 0.000000%, 0.000000%
+Variance contributions may be negative with offsetting moves; rounded shares may not sum exactly to 100%. Displayed zero may represent a small nonzero value.
+
+Sample correlation (undefined for constant series):
+Asset order: Growth, Defensive, Cash
+Growth: 1.000000, 0.349887, undefined
+Defensive: 0.349887, 1.000000, undefined
+Cash: undefined, undefined, undefined
+
+Hypothetical simultaneous one-period shocks, not forecasts:
+Growth drawdown: return -14.250000% · P/L USD -14250.000000 · ending USD 85750.000000
+Broad shock: return -11.000000% · P/L USD -11000.000000 · ending USD 89000.000000
+Recovery: return 7.430000% · P/L USD 7430.000000 · ending USD 107430.000000
+
+Period-by-period evidence (wealth starts at 100; drawdown magnitude):
+1: return 2.380000% · wealth 102.380000 · drawdown 0.000000%
+2: return -2.270000% · wealth 100.055974 · drawdown 2.270000%
+3: return 1.180000% · wealth 101.236634 · drawdown 1.116786%
+4: return -5.020000% · wealth 96.154555 · drawdown 6.080723%
+5: return 3.230000% · wealth 99.260348 · drawdown 3.047131%
+6: return 1.205000% · wealth 100.456435 · drawdown 1.878849%
+7: return -0.620000% · wealth 99.833605 · drawdown 2.487200%
+8: return 2.855000% · wealth 102.683854 · drawdown 0.000000%
+9: return 0.880000% · wealth 103.587472 · drawdown 0.000000%
+10: return -1.820000% · wealth 101.702180 · drawdown 1.820000%
+11: return 1.380000% · wealth 103.105670 · drawdown 0.465116%
+12: return 2.205000% · wealth 105.379150 · drawdown 0.000000%
+
+Assumptions: equally spaced chronological simple total returns, long-only constant weights rebalanced before each period, no trading cost, taxes, cash flows, liquidity or slippage. Wealth remains zero after complete loss; subsequent period returns are hypothetical standalone weighted returns. Annualizing volatility by square-root scaling is illustrative and assumes uncorrelated equal-distribution periods. Small samples and rounded-up tails are unstable; do not use as risk guarantees. All inputs are user-supplied, not validated market prices; not investment advice, execution or forecasting. Two arithmetic implementations agree within 0.000001 displayed units.

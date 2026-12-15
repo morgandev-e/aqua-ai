@@ -1,0 +1,86 @@
+{
+  "currency": "USD",
+  "scale": "millions",
+  "opening_revenue": "100",
+  "opening_cash": "15",
+  "opening_debt": "30",
+  "opening_nwc": "15",
+  "minimum_cash": "5",
+  "scenarios": [
+    {
+      "name": "Bear",
+      "years": [
+        {
+          "growth_pct": "-10",
+          "ebitda_margin_pct": "8",
+          "depreciation_pct": "4",
+          "capex_pct": "6",
+          "nwc_pct": "15",
+          "tax_pct": "25",
+          "interest_pct": "6",
+          "principal": "5"
+        },
+        {
+          "growth_pct": "0",
+          "ebitda_margin_pct": "10",
+          "depreciation_pct": "4",
+          "capex_pct": "6",
+          "nwc_pct": "15",
+          "tax_pct": "25",
+          "interest_pct": "6",
+          "principal": "5"
+        }
+      ]
+    },
+    {
+      "name": "Base",
+      "years": [
+        {
+          "growth_pct": "10",
+          "ebitda_margin_pct": "20",
+          "depreciation_pct": "4",
+          "capex_pct": "6",
+          "nwc_pct": "15",
+          "tax_pct": "25",
+          "interest_pct": "6",
+          "principal": "5"
+        },
+        {
+          "growth_pct": "8",
+          "ebitda_margin_pct": "21",
+          "depreciation_pct": "4",
+          "capex_pct": "6",
+          "nwc_pct": "15",
+          "tax_pct": "25",
+          "interest_pct": "6",
+          "principal": "5"
+        }
+      ]
+    },
+    {
+      "name": "Bull",
+      "years": [
+        {
+          "growth_pct": "20",
+          "ebitda_margin_pct": "25",
+          "depreciation_pct": "4",
+          "capex_pct": "6",
+          "nwc_pct": "15",
+          "tax_pct": "25",
+          "interest_pct": "6",
+          "principal": "5"
+        },
+        {
+          "growth_pct": "15",
+          "ebitda_margin_pct": "27",
+          "depreciation_pct": "4",
+          "capex_pct": "6",
+          "nwc_pct": "15",
+          "tax_pct": "25",
+          "interest_pct": "6",
+          "principal": "5"
+        }
+      ]
+    }
+  ]
+}

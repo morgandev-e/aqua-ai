@@ -1,0 +1,44 @@
+Behavioral regression review · restricted local interpreters
+Candidate result: FAILS SUPPLIED CASES
+Evidence SHA-256: 2ff9688772fdd88caa20ed8e87636eaf1d99ac1be67dc1d4474c49f4fcacb6bb
+Before: 5 pass, 2 fail, 1 inconclusive
+After: 3 pass, 3 fail, 2 inconclusive
+Changes: 2 retained, 2 regressed, 1 improved, 1 still failing, 2 inconclusive
+
+calc.py :: add
+  [2,3] → expected 5 (int) · REGRESSED
+    Before: pass · 5 (int) (both interpreters)
+    After: fail · -1 (int) (both interpreters)
+  [4,0] → expected 4 (int) · RETAINED
+    Before: pass · 4 (int) (both interpreters)
+    After: pass · 4 (int) (both interpreters)
+
+fix.py :: double
+  [3] → expected 6 (int) · IMPROVED
+    Before: fail · 4 (int) (both interpreters)
+    After: pass · 6 (int) (both interpreters)
+
+truth.py :: positive
+  [1] → expected true (bool) · REGRESSED
+    Before: pass · true (bool) (both interpreters)
+    After: fail · 1 (int) (both interpreters)
+
+deleted.py :: f
+  [9] → expected 9 (int) · INCONCLUSIVE
+    Before: pass · 9 (int) (both interpreters)
+    After: inconclusive · unsupported missing_file (both interpreters)
+
+bad.py :: divide
+  [9] → expected 9 (int) · STILL FAILING
+    Before: fail · error zero_division (both interpreters)
+    After: fail · error zero_division (both interpreters)
+
+limit.py :: count
+  [100] → expected 100 (int) · INCONCLUSIVE
+    Before: inconclusive · budget bounded_evaluation_limit (both interpreters)
+    After: inconclusive · budget bounded_evaluation_limit (both interpreters)
+  [5] → expected 5 (int) · RETAINED
+    Before: pass · 5 (int) (both interpreters)
+    After: pass · 5 (int) (both interpreters)
+
+These are real restricted evaluations against user-supplied expected values. Passing cases do not prove general correctness. Unsupported source, missing targets, arity mismatch, budget exhaustion or evaluator disagreement are inconclusive. Both implementations share a restricted parser and numeric limits. No Python source, imports or external tools ran; no patch or deployment was performed.

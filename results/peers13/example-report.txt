@@ -1,0 +1,27 @@
+Company peer comparison · supplied figures only
+Example manufacturing · US GAAP · annual period 2025-12-31 · market date 2025-12-31 · USD millions
+Independent arithmetic check: verified
+Source digest: b65eda3810e5c6467d47d2d448518dc5197d3a45ff59c13be76a3a0e7aabbd3c
+Metric | Alpha | Beta | Gamma | Group median | Valid count
+Revenue growth (%) | 11.111111 | 33.333333 | -11.111111 | 11.111111 | 3
+Gross margin (%) | 40.000000 | 50.000000 | 25.000000 | 40.000000 | 3
+EBIT margin (%) | 15.000000 | 12.500000 | 18.750000 | 15.000000 | 3
+EBITDA margin (%) | 20.000000 | 16.666667 | 25.000000 | 20.000000 | 3
+Net margin (%) | 10.000000 | 11.666667 | -6.250000 | 10.000000 | 3
+Return on average assets (%) | 10.526316 | 14.736842 | -5.263158 | 10.526316 | 3
+Return on average equity (%) | 26.666667 | 37.333333 | -13.333333 | 26.666667 | 3
+Current ratio (x) | 2.000000 | 2.000000 | 2.000000 | 2.000000 | 3
+Interest-bearing debt / book equity (x) | 0.750000 | 0.750000 | 0.750000 | 0.750000 | 3
+EBIT / interest (x) | 5.000000 | 5.000000 | 5.000000 | 5.000000 | 3
+Operating cash margin (%) | 16.000000 | 13.333333 | 20.000000 | 16.000000 | 3
+CFO less capex margin (%) | 10.000000 | 8.333333 | 12.500000 | 10.000000 | 3
+Debt less unrestricted cash / EBITDA (x) | 1.000000 | 1.000000 | 1.000000 | 1.000000 | 3
+EV / revenue (x) | 1.400000 | 1.500000 | 1.375000 | 1.400000 | 3
+EV / EBITDA (x) | 7.000000 | 9.000000 | 5.500000 | 7.000000 | 3
+Market cap / net income (x) | 12.000000 | 11.428571 | N/M | 11.714286 | 2
+Market cap / book equity (x) | 3.000000 | 4.000000 | 2.250000 | 3.000000 | 3
+EV (supplied market bridge): Alpha: 140.000000 | Beta: 180.000000 | Gamma: 110.000000
+
+N/M = unavailable or not meaningful under this contract. Nonpositive denominators are excluded; P/E excludes nonpositive net income; EV multiples exclude negative EV; ROE excludes nonpositive opening or closing equity. Net debt/EBITDA may be negative for net cash. Negative EBIT coverage indicates an operating loss, not a payment capacity guarantee. A median with only one observation is that observation, not a robust benchmark.
+Group medians are unweighted, include every eligible supplied peer, and use unrounded values. Same metadata is user-attested; classification, accounting choices, one-off items, capital structures, size, risk and growth may differ. EV combines supplied valuation-date equity with period-end debt/cash; it excludes other claims and nonoperating items. CFO less capex is not FCFF. This is not a price target, ranking, audited statement or investing recommendation.
+Method reference: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/definitions.html

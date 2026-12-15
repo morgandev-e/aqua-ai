@@ -1,0 +1,109 @@
+{
+  "before": {
+    "files": {
+      "calc.py": "def add(a,b):\n    return a+b",
+      "fix.py": "def double(n):\n    return n+1",
+      "truth.py": "def positive(n):\n    return n>0",
+      "deleted.py": "def f(n):\n    return n",
+      "bad.py": "def divide(n):\n    return n//0",
+      "limit.py": "def count(n):\n    total=0\n    for i in range(n):\n        total += 1\n    return total"
+    }
+  },
+  "after": {
+    "files": {
+      "calc.py": "def add(a,b):\n    return a-b",
+      "fix.py": "def double(n):\n    return n*2",
+      "truth.py": "def positive(n):\n    return 1",
+      "bad.py": "def divide(n):\n    return n//0",
+      "limit.py": "def count(n):\n    total=0\n    for i in range(n):\n        total += 1\n    return total"
+    }
+  },
+  "contracts": [
+    {
+      "path": "calc.py",
+      "function": "add",
+      "cases": [
+        {
+          "args": [
+            2,
+            3
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            4,
+            0
+          ],
+          "expected": 4
+        }
+      ]
+    },
+    {
+      "path": "fix.py",
+      "function": "double",
+      "cases": [
+        {
+          "args": [
+            3
+          ],
+          "expected": 6
+        }
+      ]
+    },
+    {
+      "path": "truth.py",
+      "function": "positive",
+      "cases": [
+        {
+          "args": [
+            1
+          ],
+          "expected": true
+        }
+      ]
+    },
+    {
+      "path": "deleted.py",
+      "function": "f",
+      "cases": [
+        {
+          "args": [
+            9
+          ],
+          "expected": 9
+        }
+      ]
+    },
+    {
+      "path": "bad.py",
+      "function": "divide",
+      "cases": [
+        {
+          "args": [
+            9
+          ],
+          "expected": 9
+        }
+      ]
+    },
+    {
+      "path": "limit.py",
+      "function": "count",
+      "cases": [
+        {
+          "args": [
+            100
+          ],
+          "expected": 100
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 5
+        }
+      ]
+    }
+  ]
+}

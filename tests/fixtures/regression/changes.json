@@ -1,0 +1,24 @@
+{
+  "before": {
+    "files": {
+      "main.py": "from billing import total\nfrom legacy import rate\ndef run():\n    return total(10, rate())\n",
+      "billing.py": "def total(amount, tax=0):\n    return amount + tax\ndef obsolete(): return 1\n",
+      "legacy.py": "def rate(): return 2\n",
+      "util.py": "def shared(cache=[]):\n    return cache\n",
+      "bad.py": "def valid(): return 1\n",
+      "stable.py": "import main\n",
+      "unchanged.py": "def f(): return 1\n"
+    }
+  },
+  "after": {
+    "files": {
+      "main.py": "from billing import total\nfrom legacy import rate\ndef run():\n    return total(10, rate())\n",
+      "billing.py": "import main\ndef total(amount, *, tax):\n    return amount / 0\n",
+      "util.py": "# comment inserted\ndef shared(cache=[]):\n    return cache\n",
+      "bad.py": "def valid(:\n    pass\n",
+      "stable.py": "import main\n",
+      "unchanged.py": "def f(): return 1\n",
+      "added.py": "def f():\n    assert True\n    return 2\n"
+    }
+  }
+}

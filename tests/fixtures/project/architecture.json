@@ -1,0 +1,18 @@
+{
+  "files": {
+    "app.py": "from pkg import engine\nimport telemetry\nimport unknown\nimport pkg.missing\n",
+    "pkg/__init__.py": "from . import engine\n",
+    "pkg/engine.py": "from . import helper\nfrom .nested import service\ndef perform():\n    import app\n    return 1 / 0\n",
+    "pkg/helper.py": "from .engine import perform\n",
+    "pkg/nested/__init__.py": "# regular nested package\n",
+    "pkg/nested/service.py": "from .. import helper\nfrom ...bad import x\n",
+    "broken.py": "def broken(:\n    pass\n",
+    "isolated.py": "from __future__ import annotations\n"
+  },
+  "external": [
+    "telemetry"
+  ],
+  "changed": [
+    "pkg/helper.py"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "currency": "USD",
+  "scale": "millions",
+  "cash": "20",
+  "debt": "50",
+  "shares": "10",
+  "base": "Base",
+  "scenarios": [
+    {
+      "name": "Bear",
+      "fcff": [
+        "8",
+        "9",
+        "10"
+      ],
+      "wacc_pct": "12",
+      "growth_pct": "1"
+    },
+    {
+      "name": "Base",
+      "fcff": [
+        "10",
+        "12",
+        "14"
+      ],
+      "wacc_pct": "10",
+      "growth_pct": "2"
+    },
+    {
+      "name": "Bull",
+      "fcff": [
+        "12",
+        "15",
+        "18"
+      ],
+      "wacc_pct": "9",
+      "growth_pct": "3"
+    }
+  ],
+  "sensitivity": {
+    "wacc_pct": [
+      "8",
+      "10",
+      "12"
+    ],
+    "growth_pct": [
+      "1",
+      "2",
+      "3"
+    ]
+  }
+}

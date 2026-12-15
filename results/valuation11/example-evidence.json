@@ -1,0 +1,132 @@
+{
+  "assumptions": {
+    "source_sha256": "66de49dd8d015d66fad4a6628ec73f9a2cb8cb9740a24958a5276f20ac01b911",
+    "input": {
+      "currency": "USD",
+      "scale": "millions",
+      "cash": "20",
+      "debt": "50",
+      "shares": "10",
+      "base": "Base",
+      "scenarios": [
+        {
+          "name": "Bear",
+          "fcff": [
+            "8",
+            "9",
+            "10"
+          ],
+          "wacc_pct": "12",
+          "growth_pct": "1"
+        },
+        {
+          "name": "Base",
+          "fcff": [
+            "10",
+            "12",
+            "14"
+          ],
+          "wacc_pct": "10",
+          "growth_pct": "2"
+        },
+        {
+          "name": "Bull",
+          "fcff": [
+            "12",
+            "15",
+            "18"
+          ],
+          "wacc_pct": "9",
+          "growth_pct": "3"
+        }
+      ],
+      "sensitivity": {
+        "wacc_pct": [
+          "8",
+          "10",
+          "12"
+        ],
+        "growth_pct": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    "method": "annual end-of-year FCFF / Gordon growth"
+  },
+  "analysis": {
+    "scenarios": [
+      {
+        "name": "Bear",
+        "pv_fcff": [
+          "7.142857",
+          "7.174745",
+          "7.117802"
+        ],
+        "pv_explicit": "21.435405",
+        "terminal": "91.818182",
+        "pv_terminal": "65.354368",
+        "operating_value": "86.789773",
+        "equity_residual": "56.789773",
+        "per_share": "5.678977",
+        "terminal_share_pct": "75.301923"
+      },
+      {
+        "name": "Base",
+        "pv_fcff": [
+          "9.090909",
+          "9.917355",
+          "10.518407"
+        ],
+        "pv_explicit": "29.526672",
+        "terminal": "178.500000",
+        "pv_terminal": "134.109692",
+        "operating_value": "163.636364",
+        "equity_residual": "133.636364",
+        "per_share": "13.363636",
+        "terminal_share_pct": "81.955923"
+      },
+      {
+        "name": "Bull",
+        "pv_fcff": [
+          "11.009174",
+          "12.625200",
+          "13.899303"
+        ],
+        "pv_explicit": "37.533677",
+        "terminal": "309.000000",
+        "pv_terminal": "238.604695",
+        "operating_value": "276.138372",
+        "equity_residual": "246.138372",
+        "per_share": "24.613837",
+        "terminal_share_pct": "86.407656"
+      }
+    ],
+    "sensitivity_equity": [
+      [
+        "161.015089",
+        "189.593050",
+        "229.602195"
+      ],
+      [
+        "117.566575",
+        "133.636364",
+        "154.297521"
+      ],
+      [
+        "89.955937",
+        "100.102041",
+        "112.502834"
+      ]
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "source_sha256": "66de49dd8d015d66fad4a6628ec73f9a2cb8cb9740a24958a5276f20ac01b911",
+    "analysis_sha256": "ae1b8eb90046aec816aaab915a521763e420cd076d2c01653ef2d2f288cd9a59",
+    "verification_sha256": "3e29d6f12949fbceb2e2ac776a20d58da96ad56b457552700c6d96d98925922e",
+    "precision": "0.000001 displayed units",
+    "method_reference": "https://pages.stern.nyu.edu/adamodar/pdfiles/eqnotes/dcfallA.pdf"
+  }
+}

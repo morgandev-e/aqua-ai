@@ -1,0 +1,1 @@
+{"before":{"files":{"billing.py":"def price(qty, tax=0): return qty+tax","main.py":"from billing import price as p\nimport billing as b\nx=p(3)\ny=b.price(3, 1)\nz=p(3, tax=1)"}},"after":{"files":{"billing.py":"def price(qty, *, tax): return qty+tax","main.py":"from billing import price as p\nimport billing as b\nx=p(3)\ny=b.price(3, 1)\nz=p(3, tax=1)"}}}

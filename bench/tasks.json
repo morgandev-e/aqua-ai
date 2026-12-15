@@ -1,0 +1,433 @@
+[
+ {
+  "id": "code-fizzbuzz",
+  "category": "coding",
+  "prompt": "Write a Python function fizzbuzz(n) that returns a list of strings for the numbers 1..n: 'Fizz' for multiples of 3, 'Buzz' for multiples of 5, 'FizzBuzz' for multiples of both, otherwise the number as a string. Reply with the code.",
+  "checks": [
+   {
+    "type": "python_tests",
+    "tests": "assert fizzbuzz(5)==['1','2','Fizz','4','Buzz']\nassert fizzbuzz(15)[-1]=='FizzBuzz'\nassert len(fizzbuzz(30))==30"
+   }
+  ]
+ },
+ {
+  "id": "code-palindrome",
+  "category": "coding",
+  "prompt": "Write a Python function is_palindrome(s) that returns True if s reads the same forwards and backwards, ignoring case and any non-alphanumeric characters. Reply with the code.",
+  "checks": [
+   {
+    "type": "python_tests",
+    "tests": "assert is_palindrome('A man, a plan, a canal: Panama')\nassert not is_palindrome('hello')\nassert is_palindrome('')"
+   }
+  ]
+ },
+ {
+  "id": "code-fix-avg",
+  "category": "coding",
+  "prompt": "Fix this Python function so it returns the average of a list of numbers and returns 0 for an empty list instead of crashing: def avg(xs): return sum(xs)/len(xs)",
+  "checks": [
+   {
+    "type": "python_tests",
+    "tests": "assert avg([1,2,3])==2\nassert avg([])==0\nassert abs(avg([1.5,2.5])-2.0)<1e-9"
+   }
+  ]
+ },
+ {
+  "id": "code-wordcount",
+  "category": "coding",
+  "prompt": "Write a Python function word_count(text) that returns a dict mapping each lowercase word to how many times it appears. Split on whitespace and strip the punctuation characters .,!? from each word. Reply with the code.",
+  "checks": [
+   {
+    "type": "python_tests",
+    "tests": "assert word_count('Hi hi, there!')=={'hi':2,'there':1}\nassert word_count('')=={}"
+   }
+  ]
+ },
+ {
+  "id": "code-formula",
+  "category": "coding",
+  "prompt": "Write a function that converts Fahrenheit x to Celsius. Examples: 32 -> 0, 212 -> 100, 50 -> 10",
+  "checks": [
+   {
+    "type": "python_tests",
+    "tests": "import re\nf=[v for k,v in dict(globals()).items() if callable(v) and not k.startswith('_') and k not in ('re',)][-1]\nassert abs(f(32)-0)<1e-9 and abs(f(212)-100)<1e-9 and abs(f(50)-10)<1e-9"
+   }
+  ]
+ },
+ {
+  "id": "code-flatten",
+  "category": "coding",
+  "prompt": "Write a Python function flatten(lst) that flattens an arbitrarily nested list of lists into a single flat list, keeping order. Reply with the code.",
+  "checks": [
+   {
+    "type": "python_tests",
+    "tests": "assert flatten([1,[2,[3,[4]]],5])==[1,2,3,4,5]\nassert flatten([])==[]\nassert flatten([[[]]])==[]"
+   }
+  ]
+ },
+ {
+  "id": "res-apollo",
+  "category": "research",
+  "prompt": "In what year did Apollo 11 land on the Moon? Cite a source.",
+  "checks": [
+   {
+    "type": "contains_any",
+    "values": [
+     "1969"
+    ]
+   },
+   {
+    "type": "cites"
+   }
+  ]
+ },
+ {
+  "id": "res-tungsten",
+  "category": "research",
+  "prompt": "What is the chemical symbol for tungsten? Cite a source.",
+  "checks": [
+   {
+    "type": "regex",
+    "pattern": "\\bW\\b"
+   },
+   {
+    "type": "cites"
+   }
+  ]
+ },
+ {
+  "id": "res-novel",
+  "category": "research",
+  "prompt": "Who wrote the novel One Hundred Years of Solitude? Cite a source.",
+  "checks": [
+   {
+    "type": "contains_any",
+    "values": [
+     "García Márquez",
+     "Garcia Marquez",
+     "Gabriel García",
+     "Gabriel Garcia"
+    ]
+   },
+   {
+    "type": "cites"
+   }
+  ]
+ },
+ {
+  "id": "res-canberra",
+  "category": "research",
+  "prompt": "What is the capital city of Australia? Cite a source.",
+  "checks": [
+   {
+    "type": "contains_any",
+    "values": [
+     "Canberra"
+    ]
+   },
+   {
+    "type": "cites"
+   }
+  ]
+ },
+ {
+  "id": "res-bones",
+  "category": "research",
+  "prompt": "How many bones are in the typical adult human body? Cite a source.",
+  "checks": [
+   {
+    "type": "number",
+    "value": 206,
+    "tol": 0
+   },
+   {
+    "type": "cites"
+   }
+  ]
+ },
+ {
+  "id": "res-light",
+  "category": "research",
+  "prompt": "What is the speed of light in a vacuum in kilometres per second? Cite a source.",
+  "checks": [
+   {
+    "type": "number",
+    "value": 299792,
+    "tol": 600
+   },
+   {
+    "type": "cites"
+   }
+  ]
+ },
+ {
+  "id": "fin-compound",
+  "category": "finance",
+  "prompt": "If I invest $10,000 at 5% annual interest compounded annually, what is the value after 10 years? Give the amount rounded to cents.",
+  "checks": [
+   {
+    "type": "number",
+    "value": 16288.95,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "fin-gain",
+  "category": "finance",
+  "prompt": "A stock bought at $40 is sold at $52. What is the percentage gain?",
+  "checks": [
+   {
+    "type": "number",
+    "value": 30,
+    "tol": 0.01
+   }
+  ]
+ },
+ {
+  "id": "fin-mortgage",
+  "category": "finance",
+  "prompt": "What is the monthly payment on a $200,000 loan at 6% annual interest over 30 years with monthly payments? Round to cents.",
+  "checks": [
+   {
+    "type": "number",
+    "value": 1199.1,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "fin-pv",
+  "category": "finance",
+  "prompt": "What is the present value of $1,000 received in 5 years at an 8% annual discount rate? Round to cents.",
+  "checks": [
+   {
+    "type": "number",
+    "value": 680.58,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "fin-margin",
+  "category": "finance",
+  "prompt": "A company has revenue of $500,000 and net income of $75,000. What is its net profit margin in percent?",
+  "checks": [
+   {
+    "type": "number",
+    "value": 15,
+    "tol": 0.01
+   }
+  ]
+ },
+ {
+  "id": "fin-cagr",
+  "category": "finance",
+  "prompt": "An investment grew from $5,000 to $8,000 over 4 years. What is the compound annual growth rate in percent, rounded to two decimals?",
+  "checks": [
+   {
+    "type": "number",
+    "value": 12.47,
+    "tol": 0.02
+   }
+  ]
+ },
+ {
+  "id": "fin-live-aapl",
+  "category": "finance",
+  "scored": false,
+  "prompt": "What is the latest stock price of Apple (AAPL)?",
+  "checks": [
+   {
+    "type": "live_quote",
+    "symbol": "AAPL",
+    "tol_pct": 2
+   }
+  ]
+ },
+ {
+  "id": "wr-bullets",
+  "category": "writing",
+  "prompt": "Write exactly 3 bullet points listing benefits of regular exercise. Output only the bullets.",
+  "checks": [
+   {
+    "type": "bullets",
+    "count": 3
+   }
+  ]
+ },
+ {
+  "id": "wr-product",
+  "category": "writing",
+  "prompt": "Write a product description for a reusable water bottle in 50 to 80 words. It must mention 'BPA-free' and 'insulated'.",
+  "checks": [
+   {
+    "type": "words",
+    "min": 50,
+    "max": 80
+   },
+   {
+    "type": "must_include",
+    "values": [
+     "BPA-free",
+     "insulated"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wr-email",
+  "category": "writing",
+  "prompt": "Write a short formal email declining a meeting invitation. Start with a line 'Subject: ...', include a greeting starting with 'Dear', and keep it under 120 words.",
+  "checks": [
+   {
+    "type": "regex",
+    "pattern": "(?im)^\\W*subject:"
+   },
+   {
+    "type": "contains_any",
+    "values": [
+     "Dear"
+    ]
+   },
+   {
+    "type": "words",
+    "min": 25,
+    "max": 120
+   }
+  ]
+ },
+ {
+  "id": "wr-two-sentences",
+  "category": "writing",
+  "prompt": "Summarize the main benefits of solar energy in exactly two sentences.",
+  "checks": [
+   {
+    "type": "sentences",
+    "count": 2
+   }
+  ]
+ },
+ {
+  "id": "wr-story",
+  "category": "writing",
+  "prompt": "Write a short story of 150 to 250 words that includes the words 'lantern', 'river' and 'promise'.",
+  "checks": [
+   {
+    "type": "words",
+    "min": 150,
+    "max": 250
+   },
+   {
+    "type": "must_include",
+    "values": [
+     "lantern",
+     "river",
+     "promise"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wr-explain",
+  "category": "writing",
+  "prompt": "Explain how vaccines train the immune system, in 120 to 200 words, for a 12-year-old reader.",
+  "checks": [
+   {
+    "type": "words",
+    "min": 120,
+    "max": 200
+   },
+   {
+    "type": "must_include",
+    "values": [
+     "immune"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "math-percent",
+  "category": "math",
+  "prompt": "What is 17% of 2,340?",
+  "checks": [
+   {
+    "type": "number",
+    "value": 397.8,
+    "tol": 0.001
+   }
+  ]
+ },
+ {
+  "id": "math-linear",
+  "category": "math",
+  "prompt": "Solve for x: 3x + 7 = 31",
+  "checks": [
+   {
+    "type": "number",
+    "value": 8,
+    "tol": 0
+   }
+  ]
+ },
+ {
+  "id": "math-sum",
+  "category": "math",
+  "prompt": "What is the sum of all integers from 1 to 250?",
+  "checks": [
+   {
+    "type": "number",
+    "value": 31375,
+    "tol": 0
+   }
+  ]
+ },
+ {
+  "id": "math-pow",
+  "category": "math",
+  "prompt": "What is 2 to the power of 20?",
+  "checks": [
+   {
+    "type": "number",
+    "value": 1048576,
+    "tol": 0
+   }
+  ]
+ },
+ {
+  "id": "math-rect",
+  "category": "math",
+  "prompt": "A rectangle has a perimeter of 54 and a length of 15. What is its area?",
+  "checks": [
+   {
+    "type": "number",
+    "value": 180,
+    "tol": 0
+   }
+  ]
+ },
+ {
+  "id": "math-gcd",
+  "category": "math",
+  "prompt": "What is the greatest common divisor of 462 and 1071?",
+  "checks": [
+   {
+    "type": "number",
+    "value": 21,
+    "tol": 0
+   }
+  ]
+ },
+ {
+  "id": "math-tool",
+  "category": "math",
+  "prompt": "calculate: (3+2)*4 - 7/2",
+  "checks": [
+   {
+    "type": "number",
+    "value": 16.5,
+    "tol": 0.0001
+   }
+  ]
+ }
+]

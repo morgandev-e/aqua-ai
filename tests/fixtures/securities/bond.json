@@ -1,0 +1,9 @@
+{
+  "currency": "USD",
+  "face": "1000",
+  "coupon_pct": "5",
+  "yield_pct": "4",
+  "periods": 10,
+  "payments_per_year": 2,
+  "market_price": "1044.912925"
+}

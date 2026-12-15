@@ -1,0 +1,62 @@
+{
+  "inputs": {
+    "factors": [
+      "Market",
+      "Size"
+    ],
+    "factor_returns_pct": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "-1",
+        "2"
+      ],
+      [
+        "2",
+        "-1"
+      ],
+      [
+        "3",
+        "1"
+      ],
+      [
+        "-2",
+        "-2"
+      ]
+    ],
+    "asset_excess_pct": [
+      "2.5",
+      "0.5",
+      "-1.5",
+      "4.5",
+      "4.5",
+      "-1.5"
+    ]
+  },
+  "analysis": {
+    "intercept_pct": 0.8272727272727273,
+    "loadings": {
+      "Market": 1.490909090909091,
+      "Size": -0.43636363636363634
+    },
+    "r_squared": 0.9923444976076555,
+    "residual_std_error_pct": 0.3113995776646092,
+    "observations": 6,
+    "normal_equation_residual": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "input_sha256": "271a85b20233cdc593ef859b05db48680198ce6d301b54cbb1764e6d338867bb",
+    "analysis_sha256": "cbe065c2b057d90297c08ff5cc4c983830d5b0ee5329882b038159d4a1035457"
+  }
+}

@@ -1,0 +1,50 @@
+Python regression review · static comparison, local only
+Before SHA-256 140dd19625ab3c4ebbd2f86f1997844d72e5bc237dbcd280dd4b7a41e47a6d48
+After SHA-256 7a9b4abd7d52a9c2f234bca3bb204a42c63b1e7ff5683df30d97d41e29db7ffe
+Added: added.py
+Removed: legacy.py
+Modified: bad.py, billing.py, util.py
+Unchanged: main.py, stable.py, unchanged.py
+
+Comparable-file unchanged-line matched findings: 1; unmatched after: 2; unmatched before: 0. Unmatched before does NOT mean repaired. Counts exclude removed or syntax-incomparable files.
+Incomplete syntax coverage: bad.py
+
+Triage signals (P0 before P1, then P2 and P3):
+P0 · bad.py · Newly observed syntax failure. · L1:11 syntax
+P1 · billing.py · Public top-level declaration no longer observed: obsolete · declaration L3
+P1 · billing.py · Public declaration shape changed: total · declaration L2
+P1 · billing.py · After finding lacks an exact unchanged-line match; may be moved, changed or new. · L3:21 literal_zero_divisor
+P1 · main.py · Previously mapped reference became unresolved or uncertain: legacy [module] · after L2 unclassified
+P2 · added.py · Finding in added source file. · L2:5 assert_check
+
+Added edges (observed graph): billing.py → main.py
+
+Removed edges (observed graph): main.py → legacy.py
+New or changed observed cyclic groups: billing.py, main.py
+Other potentially affected files (union of before and after importers): main.py, stable.py
+
+Proposed regression test plan (not executed):
+P0 · bad.py
+  - Compile changed source in isolation; reproduce syntax error before any runtime test.
+  - After compiler/import blockers are cleared, run focused tests and add cases from the changed requirements.
+P1 · billing.py
+  - Check callers/imports of the prior public name; use existing contract tests.
+  - Exercise callers using prior positional, keyword and default argument patterns.
+  - Reproduce the specific line-level behavior with explicit expected results.
+  - After compiler/import blockers are cleared, run focused tests and add cases from the changed requirements.
+  - Test package import orders and deferred paths in isolation.
+P1 · main.py
+  - Verify target resolution in an isolated configured environment; test affected import paths.
+  - Test package import orders and deferred paths in isolation.
+  - After prerequisite blockers are cleared, run integration tests covering the dependency.
+P2 · added.py
+  - After compiler/import blockers are cleared, run focused tests and add cases from the changed requirements.
+  - Reproduce the specific line-level behavior with explicit expected results.
+P2 · legacy.py
+  - Check remaining references and replacement behavior; do not attempt to run the deleted file.
+P2 · util.py
+  - After compiler/import blockers are cleared, run focused tests and add cases from the changed requirements.
+P3 · stable.py
+  - After prerequisite blockers are cleared, run integration tests covering the dependency.
+
+Limits: complete submitted snapshots only. No general semantic equivalence or compatibility proof; public top-level declarations only, no runtime symbol resolution, default-value/annotation semantics, namespace packages or dynamic imports. Findings matched by exact unchanged lines and location; moved or repeated lines may be ambiguous. Priorities are triage suggestions, not test results. No source executed, edited, or read from disk.

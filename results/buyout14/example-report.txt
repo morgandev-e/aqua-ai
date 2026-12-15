@@ -1,0 +1,38 @@
+Leveraged buyout · supplied hypothetical assumptions
+USD millions · annual periods · minimum cash 5
+Independent arithmetic check: verified
+Source digest: e894f781bd485ffe459764e4291bdfd04f75f6b0da14da3030d48b53b489efce
+Uses: entry EV 100.000000 + fees 3.000000 + opening cash 5.000000 = 108.000000
+Sources: new debt 60.000000 + sponsor equity 48.000000 = 108.000000
+
+Bear · funding_shortfall
+Year | EBITDA | Interest | Tax | Cash before principal | Mandatory paid | Sweep | Ending debt | Ending cash | Buffer gap
+1 | 18.000000 | 4.800000 | 2.050000 | 2.150000 | 5.000000 | 0.000000 | 55.000000 | 2.150000 | 2.850000
+2 | 17.000000 | 4.400000 | 1.900000 | 1.700000 | 5.000000 | 0.000000 | 50.000000 | -1.150000 | 6.150000
+3 | 16.000000 | 4.000000 | 1.750000 | 1.250000 | 5.000000 | 0.000000 | 45.000000 | -4.900000 | 9.900000
+First buffer breach: 1 (0 = opening) · peak gap 9.900000
+Exit and sponsor returns withheld: unmet cash buffer or nonpositive exit EBITDA; no rescue financing assumed.
+
+Base · modeled
+Year | EBITDA | Interest | Tax | Cash before principal | Mandatory paid | Sweep | Ending debt | Ending cash | Buffer gap
+1 | 22.000000 | 4.800000 | 3.050000 | 5.150000 | 5.000000 | 0.150000 | 54.850000 | 5.000000 | 0.000000
+2 | 25.000000 | 4.388000 | 3.903000 | 7.709000 | 5.000000 | 2.709000 | 47.141000 | 5.000000 | 0.000000
+3 | 28.000000 | 3.771280 | 4.807180 | 10.421540 | 5.000000 | 5.421540 | 36.719460 | 5.000000 | 0.000000
+First buffer breach: none (0 = opening) · peak gap 0.000000
+Exit EV 196.000000 · exit fees 3.920000 · equity residual 160.360540 · sponsor proceeds 160.360540 · MOIC 3.340845x · annualized IRR 49.492277%
+
+Bull · modeled
+Year | EBITDA | Interest | Tax | Cash before principal | Mandatory paid | Sweep | Ending debt | Ending cash | Buffer gap
+1 | 26.000000 | 4.800000 | 4.050000 | 8.150000 | 5.000000 | 3.150000 | 51.850000 | 5.000000 | 0.000000
+2 | 31.000000 | 4.148000 | 5.463000 | 12.389000 | 5.000000 | 7.389000 | 39.461000 | 5.000000 | 0.000000
+3 | 36.000000 | 3.156880 | 6.960780 | 16.882340 | 5.000000 | 11.882340 | 22.578660 | 5.000000 | 0.000000
+First buffer breach: none (0 = opening) · peak gap 0.000000
+Exit EV 324.000000 · exit fees 6.480000 · equity residual 299.941340 · sponsor proceeds 299.941340 · MOIC 6.248778x · annualized IRR 84.189568%
+
+Base exit sensitivity · multiple | sponsor proceeds | MOIC | IRR
+5 | 105.480540 | 2.197511 | 30.010083
+7 | 160.360540 | 3.340845 | 49.492277
+9 | 215.240540 | 4.484178 | 64.902641
+
+Simplifications: annual endpoint cash only, one debt tranche, opening-debt interest, capped mandatory repayments, optional excess cash sweep, no interim shareholder cash flows, no new financing, no other claims, no tax loss carryforward or sponsor/fund compensation. Positive exit EBITDA required; a negative residual is floored at zero sponsor proceeds under the limited-liability assumption. Annualized IRR is the terminal multiple's annual root less one (zero proceeds imply total loss; conventional IRR is undefined and withheld). No lender covenant or intra-year liquidity check. Not an actual deal, recommendation, prediction or audit.
+Method reference: https://pages.stern.nyu.edu/~adamodar/pdfiles/country/LBO.pdf

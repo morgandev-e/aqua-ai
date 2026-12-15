@@ -1,0 +1,157 @@
+{
+  "inputs": {
+    "backtest": {
+      "frequency": "monthly",
+      "assets": [
+        "Growth",
+        "Defensive",
+        "Cash"
+      ],
+      "returns_pct": [
+        [
+          "4",
+          "1",
+          "0.2"
+        ],
+        [
+          "-6",
+          "2",
+          "0.2"
+        ],
+        [
+          "3",
+          "-1",
+          "0.2"
+        ],
+        [
+          "-8",
+          "-3",
+          "0.2"
+        ],
+        [
+          "5",
+          "2",
+          "0.2"
+        ],
+        [
+          "2",
+          "0.5",
+          "0.2"
+        ],
+        [
+          "-2",
+          "1",
+          "0.2"
+        ],
+        [
+          "6",
+          "-0.5",
+          "0.2"
+        ],
+        [
+          "1",
+          "1",
+          "0.2"
+        ],
+        [
+          "-3",
+          "-1",
+          "0.2"
+        ],
+        [
+          "2",
+          "1",
+          "0.2"
+        ],
+        [
+          "4",
+          "0.5",
+          "0.2"
+        ]
+      ],
+      "target_period_pct": "0.2",
+      "grid_pct": 10,
+      "lookback": 6,
+      "capital": "100000",
+      "currency": "USD",
+      "cost_bps": "10",
+      "benchmark_weights_pct": [
+        "50",
+        "35",
+        "15"
+      ]
+    },
+    "block_lengths": [
+      1,
+      2,
+      3
+    ],
+    "draws": 10000,
+    "seed": 22022,
+    "confidence_pct": "95"
+  },
+  "analysis": {
+    "observations": 6,
+    "draws": 10000,
+    "seed": 22022,
+    "confidence_pct": 95.0,
+    "blocks": [
+      {
+        "block_length": 1,
+        "strategies": {
+          "sharpe": {
+            "observed_pp": -2.3187887034899823,
+            "lower_pp": -9.252082074648893,
+            "upper_pp": 4.472818855256633,
+            "positive_fraction": 0.2637
+          },
+          "sortino": {
+            "observed_pp": -1.2486396261005117,
+            "lower_pp": -8.295233984379212,
+            "upper_pp": 5.119460755748695,
+            "positive_fraction": 0.3742
+          }
+        }
+      },
+      {
+        "block_length": 2,
+        "strategies": {
+          "sharpe": {
+            "observed_pp": -2.3187887034899823,
+            "lower_pp": -8.723451113483517,
+            "upper_pp": 2.8283654040968,
+            "positive_fraction": 0.221
+          },
+          "sortino": {
+            "observed_pp": -1.2486396261005117,
+            "lower_pp": -7.650730731862576,
+            "upper_pp": 3.88293779631248,
+            "positive_fraction": 0.3771
+          }
+        }
+      },
+      {
+        "block_length": 3,
+        "strategies": {
+          "sharpe": {
+            "observed_pp": -2.3187887034899823,
+            "lower_pp": -5.313151190811238,
+            "upper_pp": 0.5256282583543159,
+            "positive_fraction": 0.1135
+          },
+          "sortino": {
+            "observed_pp": -1.2486396261005117,
+            "lower_pp": -4.95865403076281,
+            "upper_pp": 2.4934919392059385,
+            "positive_fraction": 0.2478
+          }
+        }
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "input_sha256": "5fdbdb53a8d76faeaa109331f3dd11eab590b2712d3e0d12acc54a96c981737b",
+    "analysis_sha256": "7f94ecc72d99bd793beb7061358f42d44d02a8f7d43b6090b2927a296970ccab"
+  }
+}

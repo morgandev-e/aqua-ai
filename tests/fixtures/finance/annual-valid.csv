@@ -1,0 +1,27 @@
+metric,2024,2025
+currency,USD,USD
+scale,thousands,thousands
+entity,Aqua Synthetic Company,Aqua Synthetic Company
+assets,400,500
+liabilities,180,200
+equity,220,300
+current_assets,170,220
+current_liabilities,80,100
+cash_balance,70,90
+interest_bearing_debt,100,120
+revenue,500,600
+cogs,300,350
+gross_profit,200,250
+operating_expenses,100,120
+operating_income,100,130
+other_income_net,-5,0
+interest_expense,10,10
+income_tax,20,25
+net_income,65,95
+opening_cash,50,70
+cash_from_operations,90,120
+cash_from_investing,-60,-75
+cash_from_financing,-10,-25
+fx_effect,0,0
+closing_cash,70,90
+capex,60,70

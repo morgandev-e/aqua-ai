@@ -1,0 +1,183 @@
+name,repo_or_url,section,reason
+stable-diffusion-webui,https://github.com/AUTOMATIC1111/stable-diffusion-webui,creation,"No commit, release or PyPI upload since 2024-07-27 (older than 12 months)"
+ShortGPT,https://github.com/RayVentura/ShortGPT,creation,"No commit, release or PyPI upload since 2025-02-10 (older than 12 months)"
+videogrep,https://github.com/antiboredom/videogrep,creation,"No commit, release or PyPI upload since 2024-04-19 (older than 12 months)"
+srt,https://github.com/cdown/srt,creation,"No commit, release or PyPI upload since 2023-11-02 (older than 12 months)"
+sam2,https://github.com/facebookresearch/sam2,creation,"No commit, release or PyPI upload since 2024-12-21 (older than 12 months)"
+mochi-1-preview,https://huggingface.co/genmo/mochi-1-preview,creation,Could not verify model card via HF API (HTTP Error 401: Unauthorized)
+mesop,https://github.com/google/mesop,creation,Archived on GitHub
+stable-ts,https://github.com/jianfch/stable-ts,creation,Archived on GitHub
+ffmpeg-python,https://github.com/kkroening/ffmpeg-python,creation,"No commit, release or PyPI upload since 2022-07-11 (older than 12 months)"
+Fooocus,https://github.com/lllyasviel/Fooocus,creation,"No commit, release or PyPI upload since 2025-09-02 (older than 12 months)"
+editly,https://github.com/mifi/editly,creation,"No commit, release or PyPI upload since 2025-02-20 (older than 12 months)"
+python-docx,https://github.com/python-openxml/python-docx,creation,"No commit, release or PyPI upload since 2025-06-16 (older than 12 months)"
+python-pptx,https://github.com/scanny/python-pptx,creation,"No commit, release or PyPI upload since 2024-08-07 (older than 12 months)"
+TransNetV2,https://github.com/soCzech/TransNetV2,creation,"No commit, release or PyPI upload since 2021-07-28 (older than 12 months)"
+Real-ESRGAN,https://github.com/xinntao/Real-ESRGAN,creation,"No commit, release or PyPI upload since 2024-04-02 (older than 12 months)"
+auto-code-rover,https://github.com/AutoCodeRoverSG/auto-code-rover,debug,Repo licence not OSI/NOASSERTION; also see activity
+better-exceptions,https://github.com/Qix-/better-exceptions,debug,Archived on GitHub
+adtk,https://github.com/arundo/adtk,debug,"No commit, release or PyPI upload since 2020-04-17 (older than 12 months)"
+PySnooper,https://github.com/cool-RR/PySnooper,debug,Archived on GitHub
+glitchtip-backend,https://github.com/glitchtip/glitchtip-backend,debug,"Repo not found on GitHub (renamed, moved or deleted)"
+pytype,https://github.com/google/pytype,debug,Archived on GitHub
+python-hunter,https://github.com/ionelmc/python-hunter,debug,"No commit, release or PyPI upload since 2025-08-22 (older than 12 months)"
+snakeviz,https://github.com/jiffyclub/snakeviz,debug,"No commit, release or PyPI upload since 2024-11-09 (older than 12 months)"
+Drain3,https://github.com/logpai/Drain3,debug,"No commit, release or PyPI upload since 2025-02-04 (older than 12 months)"
+logparser,https://github.com/logpai/logparser,debug,"No commit, release or PyPI upload since 2025-06-10 (older than 12 months)"
+pympler,https://github.com/pympler/pympler,debug,"No commit, release or PyPI upload since 2025-06-07 (older than 12 months)"
+radon,https://github.com/rubik/radon,debug,"No commit, release or PyPI upload since 2024-10-20 (older than 12 months)"
+code-act,https://github.com/xingyaoww/code-act,debug,"No commit, release or PyPI upload since 2024-05-23 (older than 12 months)"
+Design2Code,https://github.com/SALT-NLP/Design2Code,design,"No commit, release or PyPI upload since 2024-03-06 (older than 12 months)"
+lottie-web,https://github.com/airbnb/lottie-web,design,"No commit, release or PyPI upload since 2024-11-19 (older than 12 months)"
+UI-TARS,https://github.com/bytedance/UI-TARS,design,Archived on GitHub
+color-thief-py,https://github.com/fengsp/color-thief-py,design,"No commit, release or PyPI upload since 2019-06-06 (older than 12 months)"
+material-color-utilities,https://github.com/google/material-color-utilities,design,"Repo not found on GitHub (renamed, moved or deleted)"
+fontbakery,https://github.com/googlefonts/fontbakery,design,"No commit, release or PyPI upload since 2025-11-04 (older than 12 months)"
+graphviz,https://github.com/graphviz/graphviz,design,Archived on GitHub
+python-webcolors,https://github.com/gsnedders/python-webcolors,design,"Repo not found on GitHub (renamed, moved or deleted)"
+wcag-contrast-ratio,https://github.com/gsnedders/wcag-contrast-ratio,design,Archived on GitHub
+inkscape,https://github.com/inkscape/inkscape,design,"No commit, release or PyPI upload since 2022-03-03 (older than 12 months)"
+star-vector,https://github.com/joanrod/star-vector,design,"No commit, release or PyPI upload since 2025-11-07 (older than 12 months)"
+python-lottie,https://github.com/mattbas/python-lottie,design,"Repo not found on GitHub (renamed, moved or deleted)"
+OmniParser,https://github.com/microsoft/OmniParser,design,Repo licence is CC-BY-4.0 (not a software licence) and detection weights are AGPL; excluded
+svgwrite,https://github.com/mozman/svgwrite,design,Archived on GitHub
+playwright,https://github.com/playwright-python/playwright,design,"Repo not found on GitHub (renamed, moved or deleted)"
+WrenAI,https://github.com/Canner/WrenAI,documents,Multi-licensed by directory (LICENSE says licence depends on path); not a single OSI licence
+GOT-OCR2.0,https://github.com/Ucas-HaoranWei/GOT-OCR2.0,documents,"No commit, release or PyPI upload since 2025-02-10 (older than 12 months)"
+donut,https://github.com/clovaai/donut,documents,"No commit, release or PyPI upload since 2023-07-31 (older than 12 months)"
+dedupe,https://github.com/dedupeio/dedupe,documents,"No commit, release or PyPI upload since 2025-07-29 (older than 12 months)"
+pytesseract,https://github.com/madmaze/pytesseract,documents,"No commit, release or PyPI upload since 2025-02-17 (older than 12 months)"
+table-transformer,https://github.com/microsoft/table-transformer,documents,Archived on GitHub
+MinerU,https://github.com/opendatalab/MinerU,documents,"Custom ""MinerU Open Source License"" adds terms on top of Apache-2.0; not plain OSI"
+pandas-ai,https://github.com/sinaptik-ai/pandas-ai,documents,"No commit, release or PyPI upload since 2025-10-28 (older than 12 months)"
+vanna,https://github.com/vanna-ai/vanna,documents,Archived on GitHub
+DeepSeek-Prover-V2-7B,https://huggingface.co/deepseek-ai/DeepSeek-Prover-V2-7B,education_math,Weights licence not OSI/redistributable or undeclared on HF: none declared
+gpt-engineer,https://github.com/AntonOsika/gpt-engineer,engineering,Archived on GitHub
+Agentless,https://github.com/OpenAutoCoder/Agentless,engineering,"No commit, release or PyPI upload since 2024-12-22 (older than 12 months)"
+tabby,https://github.com/TabbyML/tabby,engineering,Archived on GitHub
+mentat,https://github.com/abanteai/mentat,engineering,"Repo not found on GitHub (renamed, moved or deleted)"
+gitingest,https://github.com/cyclotruc/gitingest,engineering,"No commit, release or PyPI upload since 2025-08-16 (older than 12 months)"
+gpt-engineer,https://github.com/gpt-engineer-org/gpt-engineer,engineering,Archived on GitHub
+jinja,https://github.com/pallets/jinja,engineering,"No commit, release or PyPI upload since 2025-06-14 (older than 12 months)"
+plandex,https://github.com/plandex-ai/plandex,engineering,"No commit, release or PyPI upload since 2025-10-03 (older than 12 months)"
+files-to-prompt,https://github.com/simonw/files-to-prompt,engineering,"No commit, release or PyPI upload since 2025-02-19 (older than 12 months)"
+refact,https://github.com/smallcloudai/refact,engineering,Archived on GitHub
+finbert,https://huggingface.co/ProsusAI/finbert,finance,Weights licence not OSI/redistributable or undeclared on HF: cc-by-nc-sa-4.0
+pycoingecko,https://github.com/man-c/pycoingecko,finance,"No commit, release or PyPI upload since 2024-11-13 (older than 12 months)"
+mplfinance,https://github.com/matplotlib/mplfinance,finance,"No commit, release or PyPI upload since 2024-04-02 (older than 12 months)"
+backtrader,https://github.com/mementum/backtrader,finance,"No commit, release or PyPI upload since 2023-04-19 (older than 12 months)"
+lag-llama,https://github.com/time-series-foundation-models/lag-llama,finance,"No commit, release or PyPI upload since 2025-06-06 (older than 12 months)"
+pandas-ta,https://github.com/twopirllc/pandas-ta,finance,"Repo not found on GitHub (renamed, moved or deleted)"
+dexter,https://github.com/virattt/dexter,finance,No licence file
+python-fitparse,https://github.com/dtcooper/python-fitparse,health,"No commit, release or PyPI upload since 2025-01-28 (older than 12 months)"
+fitdecode,https://github.com/polyvertex/fitdecode,health,"No commit, release or PyPI upload since 2025-08-06 (older than 12 months)"
+home-llm,https://github.com/acon96/home-llm,home_iot,Licence file combines multiple licences including non-commercial terms
+python-matter-server,https://github.com/home-assistant-libs/python-matter-server,home_iot,Archived on GitHub
+Grounded-Segment-Anything,https://github.com/IDEA-Research/Grounded-Segment-Anything,images,"No commit, release or PyPI upload since 2024-09-05 (older than 12 months)"
+GroundingDINO,https://github.com/IDEA-Research/GroundingDINO,images,"No commit, release or PyPI upload since 2024-08-12 (older than 12 months)"
+GFPGAN,https://github.com/TencentARC/GFPGAN,images,"No commit, release or PyPI upload since 2024-04-02 (older than 12 months)"
+segment-anything,https://github.com/facebookresearch/segment-anything,images,"No commit, release or PyPI upload since 2024-09-18 (older than 12 months)"
+ControlNet,https://github.com/lllyasviel/ControlNet,images,"No commit, release or PyPI upload since 2023-09-09 (older than 12 months)"
+clip-vit-base-patch32,https://huggingface.co/openai/clip-vit-base-patch32,images,Weights licence not OSI/redistributable or undeclared on HF: none declared
+BLIP,https://github.com/salesforce/BLIP,images,Archived on GitHub
+NeMo-Agent-Toolkit,https://github.com/NVIDIA/NeMo-Agent-Toolkit,intelligence,Archived on GitHub
+AgentVerse,https://github.com/OpenBMB/AgentVerse,intelligence,"No commit, release or PyPI upload since 2025-04-13 (older than 12 months)"
+AutoGPT,https://github.com/Significant-Gravitas/AutoGPT,intelligence,"Platform under Polyform Shield (source-available), not OSI"
+SuperAGI,https://github.com/TransformerOptimus/SuperAGI,intelligence,"No commit, release or PyPI upload since 2025-01-22 (older than 12 months)"
+awesome-ai-agents,https://github.com/ai-boost/awesome-ai-agents,intelligence,"Curated list, not a runnable tool"
+fastText,https://github.com/facebookresearch/fastText,intelligence,Archived on GitHub
+langchain-mcp-adapters,https://github.com/langchain-ai/langchain-mcp-adapters,intelligence,Archived on GitHub
+langgraph-supervisor-py,https://github.com/langchain-ai/langgraph-supervisor-py,intelligence,Archived on GitHub
+langgraph-swarm-py,https://github.com/langchain-ai/langgraph-swarm-py,intelligence,Archived on GitHub
+RouteLLM,https://github.com/lm-sys/RouteLLM,intelligence,"No commit, release or PyPI upload since 2024-08-10 (older than 12 months)"
+TaskWeaver,https://github.com/microsoft/TaskWeaver,intelligence,Archived on GitHub
+autogen,https://github.com/microsoft/autogen,intelligence,Archived on GitHub
+transitions,https://github.com/pytransitions/transitions,intelligence,"No commit, release or PyPI upload since 2025-09-09 (older than 12 months)"
+OpenAgents,https://github.com/xlang-ai/OpenAgents,intelligence,"No commit, release or PyPI upload since 2024-11-18 (older than 12 months)"
+babyagi,https://github.com/yoheinakajima/babyagi,intelligence,No licence file
+RAGatouille,https://github.com/AnswerDotAI/RAGatouille,knowledge,"No commit, release or PyPI upload since 2025-05-19 (older than 12 months)"
+rank_bm25,https://github.com/dorianbrown/rank_bm25,knowledge,"No commit, release or PyPI upload since 2024-10-08 (older than 12 months)"
+clip-as-service,https://github.com/jina-ai/clip-as-service,knowledge,"No commit, release or PyPI upload since 2023-12-20 (older than 12 months)"
+kuzu,https://github.com/kuzudb/kuzu,knowledge,Archived on GitHub
+meilisearch,https://github.com/meilisearch/meilisearch,knowledge,Main LICENSE references the Business Source License (source-available)
+annoy,https://github.com/spotify/annoy,knowledge,"No commit, release or PyPI upload since 2025-10-29 (older than 12 months)"
+ColBERT,https://github.com/stanford-futuredata/ColBERT,knowledge,"No commit, release or PyPI upload since 2025-10-14 (older than 12 months)"
+lakeFS,https://github.com/treeverse/lakeFS,knowledge,"LICENSE text references Business Source License for some components; unclear, excluded"
+Verba,https://github.com/weaviate/Verba,knowledge,Archived on GitHub
+lexpredict-lexnlp,https://github.com/LexPredict/lexpredict-lexnlp,legal,"No commit, release or PyPI upload since 2023-03-07 (older than 12 months)"
+Overpass-API,https://github.com/drolbr/Overpass-API,maps,"No commit, release or PyPI upload since 2024-03-20 (older than 12 months)"
+madmom,https://github.com/CPJKU/madmom,music,"No commit, release or PyPI upload since 2024-08-25 (older than 12 months)"
+basic-pitch,https://github.com/spotify/basic-pitch,music,"No commit, release or PyPI upload since 2025-11-13 (older than 12 months)"
+gdelt-doc-api,https://github.com/alex9smith/gdelt-doc-api,news,"No commit, release or PyPI upload since 2025-04-22 (older than 12 months)"
+news-please,https://github.com/fhamborg/news-please,news,Archived on GitHub
+pegasus-cnn_dailymail,https://huggingface.co/google/pegasus-cnn_dailymail,news,Weights licence not OSI/redistributable or undeclared on HF: none declared
+gdeltPyR,https://github.com/linwoodc3/gdeltPyR,news,"No commit, release or PyPI upload since 2023-10-31 (older than 12 months)"
+tokencost,https://github.com/AgentOps-AI/tokencost,operations,"No commit, release or PyPI upload since 2025-09-05 (older than 12 months)"
+lunary,https://github.com/lunary-ai/lunary,operations,"Repo not found on GitHub (renamed, moved or deleted)"
+textgrad,https://github.com/zou-group/textgrad,operations,"No commit, release or PyPI upload since 2025-07-25 (older than 12 months)"
+LiveCodeBench,https://github.com/LiveCodeBench/LiveCodeBench,quality,"No commit, release or PyPI upload since 2025-07-16 (older than 12 months)"
+RAGChecker,https://github.com/amazon-science/RAGChecker,quality,"No commit, release or PyPI upload since 2024-12-13 (older than 12 months)"
+beir,https://github.com/beir-cellar/beir,quality,"No commit, release or PyPI upload since 2025-10-16 (older than 12 months)"
+bigcode-evaluation-harness,https://github.com/bigcode-project/bigcode-evaluation-harness,quality,"No commit, release or PyPI upload since 2025-07-22 (older than 12 months)"
+bigcodebench,https://github.com/bigcode-project/bigcodebench,quality,Archived on GitHub
+evalplus,https://github.com/evalplus/evalplus,quality,"No commit, release or PyPI upload since 2025-10-02 (older than 12 months)"
+lost-pixel,https://github.com/lost-pixel/lost-pixel,quality,Archived on GitHub
+prometheus-eval,https://github.com/prometheus-eval/prometheus-eval,quality,"No commit, release or PyPI upload since 2025-04-25 (older than 12 months)"
+soda-core,https://github.com/sodadata/soda-core,quality,Elastic License (source-available)
+freezegun,https://github.com/spulec/freezegun,quality,"No commit, release or PyPI upload since 2025-08-19 (older than 12 months)"
+TruthfulQA,https://github.com/sylinrl/TruthfulQA,quality,"No commit, release or PyPI upload since 2025-01-16 (older than 12 months)"
+alpaca_eval,https://github.com/tatsu-lab/alpaca_eval,quality,"No commit, release or PyPI upload since 2025-08-09 (older than 12 months)"
+webarena,https://github.com/web-arena-x/webarena,quality,"No commit, release or PyPI upload since 2025-11-26 (older than 12 months)"
+whylogs,https://github.com/whylabs/whylogs,quality,"No commit, release or PyPI upload since 2025-01-10 (older than 12 months)"
+recipes,https://github.com/TandoorRecipes/recipes,recipes,LICENSE text references Commons Clause; excluded as source-available
+MindSearch,https://github.com/InternLM/MindSearch,research,"No commit, release or PyPI upload since 2025-07-04 (older than 12 months)"
+OpenFactVerification,https://github.com/Libr-AI/OpenFactVerification,research,"No commit, release or PyPI upload since 2024-10-03 (older than 12 months)"
+sparqlwrapper,https://github.com/RDFLib/sparqlwrapper,research,W3C Software Notice and License; OSI status not confirmed in this run (rdflib covers SPARQL)
+waybackpy,https://github.com/akamhy/waybackpy,research,"No commit, release or PyPI upload since 2022-11-17 (older than 12 months)"
+s2orc-doc2json,https://github.com/allenai/s2orc-doc2json,research,"No commit, release or PyPI upload since 2023-08-22 (older than 12 months)"
+habanero,https://github.com/fxcoudert/habanero,research,"Repo not found on GitHub (renamed, moved or deleted)"
+long-form-factuality,https://github.com/google-deepmind/long-form-factuality,research,"No commit, release or PyPI upload since 2024-04-07 (older than 12 months)"
+internetarchive,https://github.com/internetarchive/internetarchive,research,"Repo not found on GitHub (renamed, moved or deleted)"
+local-deep-researcher,https://github.com/langchain-ai/local-deep-researcher,research,Archived on GitHub
+open_deep_research,https://github.com/langchain-ai/open_deep_research,research,Archived on GitHub
+farfalle,https://github.com/rashadphz/farfalle,research,"No commit, release or PyPI upload since 2024-09-27 (older than 12 months)"
+bibtexparser,https://github.com/sciencepal/bibtexparser,research,Repo not found
+storm,https://github.com/stanford-oval/storm,research,"No commit, release or PyPI upload since 2025-09-30 (older than 12 months)"
+scipdf_parser,https://github.com/titipata/scipdf_parser,research,"No commit, release or PyPI upload since 2024-03-19 (older than 12 months)"
+pyzotero,https://github.com/urschrei/pyzotero,research,Blue Oak Model License; OSI status not confirmed in this run
+AI-Scientist,https://github.com/SakanaAI/AI-Scientist,science,"Custom ""AI Scientist Source Code License"" (Responsible-AI style) is not OSI"
+AgentLaboratory,https://github.com/SamuelSchmidgall/AgentLaboratory,science,"No commit, release or PyPI upload since 2025-08-20 (older than 12 months)"
+PubChemPy,https://github.com/mcs07/PubChemPy,science,"No commit, release or PyPI upload since 2025-09-08 (older than 12 months)"
+chemcrow-public,https://github.com/ur-whitelab/chemcrow-public,science,"No commit, release or PyPI upload since 2024-12-19 (older than 12 months)"
+PyRIT,https://github.com/Azure/PyRIT,security,Archived on GitHub
+vigil-llm,https://github.com/deadbits/vigil-llm,security,"No commit, release or PyPI upload since 2024-01-31 (older than 12 months)"
+scrubadub,https://github.com/iterative/scrubadub,security,"Repo not found on GitHub (renamed, moved or deleted)"
+pint-benchmark,https://github.com/lakeraai/pint-benchmark,security,Archived on GitHub
+PurpleLlama,https://github.com/meta-llama/PurpleLlama,security,Repo licence is the Llama community licence (not OSI); components vary
+llm-guard,https://github.com/protectai/llm-guard,security,Archived on GitHub
+lightfm,https://github.com/lyst/lightfm,shopping,"No commit, release or PyPI upload since 2023-04-30 (older than 12 months)"
+openf1,https://github.com/br-g/openf1,sports,LICENSE contains non-commercial terms
+nfl_data_py,https://github.com/nflverse/nfl_data_py,sports,Archived on GitHub
+statsbombpy,https://github.com/statsbomb/statsbombpy,sports,No licence file found and none declared in PyPI metadata
+MLB-StatsAPI,https://github.com/toddrob99/MLB-StatsAPI,sports,"No commit, release or PyPI upload since 2025-04-04 (older than 12 months)"
+glTF,https://github.com/KhronosGroup/glTF,three_d,Specification repo
+TripoSG,https://github.com/VAST-AI-Research/TripoSG,three_d,"No commit, release or PyPI upload since 2025-04-18 (older than 12 months)"
+pyrender,https://github.com/mmatl/pyrender,three_d,"No commit, release or PyPI upload since 2022-04-30 (older than 12 months)"
+nerfstudio,https://github.com/nerfstudio-project/nerfstudio,three_d,"No commit, release or PyPI upload since 2025-07-29 (older than 12 months)"
+UI-TARS-desktop,https://github.com/bytedance/UI-TARS-desktop,tools,Archived on GitHub
+text-generation-inference,https://github.com/huggingface/text-generation-inference,tools,Archived on GitHub
+LaVague,https://github.com/lavague-ai/LaVague,tools,"No commit, release or PyPI upload since 2025-01-21 (older than 12 months)"
+gpt4all,https://github.com/nomic-ai/gpt4all,tools,"No commit, release or PyPI upload since 2025-05-27 (older than 12 months)"
+one-api,https://github.com/songquanpeng/one-api,tools,"No commit, release or PyPI upload since 2025-02-21 (older than 12 months)"
+fastapi_mcp,https://github.com/tadata-org/fastapi_mcp,tools,"No commit, release or PyPI upload since 2025-08-10 (older than 12 months)"
+langdetect,https://github.com/Mimino666/langdetect,translation,"No commit, release or PyPI upload since 2025-03-03 (older than 12 months)"
+marian,https://github.com/marian-nmt/marian,translation,"No commit, release or PyPI upload since 2023-02-21 (older than 12 months)"
+firefox-translations-models,https://github.com/mozilla/firefox-translations-models,translation,Archived on GitHub
+gtfs_kit,https://github.com/mrcagney/gtfs_kit,travel,"Repo not found on GitHub (renamed, moved or deleted)"
+partridge,https://github.com/remix/partridge,travel,"No commit, release or PyPI upload since 2023-12-03 (older than 12 months)"
+kokoro,https://github.com/hexgrad/kokoro,voice_audio,"No commit, release or PyPI upload since 2025-08-06 (older than 12 months)"
+distil-whisper,https://github.com/huggingface/distil-whisper,voice_audio,"No commit, release or PyPI upload since 2025-01-08 (older than 12 months)"
+OpenVoice,https://github.com/myshell-ai/OpenVoice,voice_audio,"No commit, release or PyPI upload since 2025-04-19 (older than 12 months)"
+dia,https://github.com/nari-labs/dia,voice_audio,"No commit, release or PyPI upload since 2025-11-19 (older than 12 months)"
+piper,https://github.com/rhasspy/piper,voice_audio,Archived on GitHub
+bark,https://github.com/suno-ai/bark,voice_audio,"No commit, release or PyPI upload since 2024-04-05 (older than 12 months)"

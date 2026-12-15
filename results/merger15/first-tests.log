@@ -1,0 +1,13 @@
+test_300_independent_cases (merger_test.MergerTests.test_300_independent_cases) ... ok
+test_currency_mismatch_no_calculation (merger_test.MergerTests.test_currency_mismatch_no_calculation) ... ok
+test_extreme_tamper (merger_test.MergerTests.test_extreme_tamper) ... ok
+test_golden_financing_and_eps (merger_test.MergerTests.test_golden_financing_and_eps) ... ok
+test_help (merger_test.MergerTests.test_help) ... ok
+test_http_preflight_and_valid_workflow (merger_test.MergerTests.test_http_preflight_and_valid_workflow) ... ok
+test_negative_zero_baseline_and_exact_neutral (merger_test.MergerTests.test_negative_zero_baseline_and_exact_neutral) ... ok
+test_reject_inconsistent_inputs (merger_test.MergerTests.test_reject_inconsistent_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.773s
+
+OK

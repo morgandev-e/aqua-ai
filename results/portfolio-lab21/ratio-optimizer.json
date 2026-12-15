@@ -1,0 +1,114 @@
+{
+  "input": {
+    "frequency": "monthly",
+    "assets": [
+      "Growth",
+      "Defensive",
+      "Cash"
+    ],
+    "returns_pct": [
+      [
+        "4",
+        "1",
+        "0.2"
+      ],
+      [
+        "-6",
+        "2",
+        "0.2"
+      ],
+      [
+        "3",
+        "-1",
+        "0.2"
+      ],
+      [
+        "-8",
+        "-3",
+        "0.2"
+      ],
+      [
+        "5",
+        "2",
+        "0.2"
+      ],
+      [
+        "2",
+        "0.5",
+        "0.2"
+      ],
+      [
+        "-2",
+        "1",
+        "0.2"
+      ],
+      [
+        "6",
+        "-0.5",
+        "0.2"
+      ],
+      [
+        "1",
+        "1",
+        "0.2"
+      ],
+      [
+        "-3",
+        "-1",
+        "0.2"
+      ],
+      [
+        "2",
+        "1",
+        "0.2"
+      ],
+      [
+        "4",
+        "0.5",
+        "0.2"
+      ]
+    ],
+    "target_period_pct": "0.2",
+    "grid_pct": 10
+  },
+  "analysis": {
+    "candidates": 66,
+    "valid": {
+      "sharpe": 65,
+      "sortino": 65
+    },
+    "sharpe": {
+      "weights_pct": [
+        10,
+        10,
+        80
+      ],
+      "metrics": {
+        "mean_period_pct": 0.25583333333333336,
+        "vol_period_pct": 0.5141004205641564,
+        "downside_period_pct": 0.3770941526992961,
+        "sharpe": 0.37621509814421183,
+        "sortino": 0.5129019869283317
+      }
+    },
+    "sortino": {
+      "weights_pct": [
+        20,
+        10,
+        70
+      ],
+      "metrics": {
+        "mean_period_pct": 0.3025,
+        "vol_period_pct": 0.9515836083268584,
+        "downside_period_pct": 0.6875318174455638,
+        "sharpe": 0.3731363302652193,
+        "sortino": 0.51644215808199
+      }
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "input_sha256": "f745b1ecc352a124a5f06018f28fe457c2fd277e556e3dd6bea25d930ecad7bc",
+    "analysis_sha256": "732ccfce58c587676a7c8bdd8659af721de136453e0597154c21b37943205c38"
+  }
+}

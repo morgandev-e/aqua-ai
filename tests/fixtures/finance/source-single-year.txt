@@ -1,0 +1,27 @@
+Synthetic educational financial statement extract
+Balance sheet
+Total assets: 500
+Total liabilities: 200
+Total equity: 300
+Total current assets: 220
+Total current liabilities: 100
+Cash and cash equivalents: 90
+Interest-bearing debt: 120
+Income statement
+Total revenue: 600
+Cost of sales: 350
+Gross profit: 250
+Operating expenses: 120
+Operating income: 130
+Other income, net: 0
+Interest expense: 10
+Income tax expense: 25
+Net income: 95
+Cash flow statement
+Cash at beginning of period: 70
+Net cash from operating activities: 120
+Net cash from investing activities: (75)
+Net cash from financing activities: (25)
+FX effect: 0
+Cash at end of period: 90
+Capital expenditures: 70

@@ -1,0 +1,191 @@
+{
+  "openstax": {
+    "name": "OpenStax textbook library",
+    "url": "https://openstax.org/higher-education",
+    "scope": "Broad textbook index; navigate to an exact chapter for more detail.",
+    "retrieval": "reference link only",
+    "reuse": "Check the license of each book and asset."
+  },
+  "mit": {
+    "name": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/course-lists/most-popular-courses/",
+    "scope": "University courses in finance, math, science, computing and engineering.",
+    "retrieval": "reference link only",
+    "reuse": "Check course-specific terms."
+  },
+  "investor": {
+    "name": "SEC Investor.gov",
+    "url": "https://www.investor.gov/introduction-investing",
+    "scope": "Investor education; not individual investment advice.",
+    "retrieval": "reference link only",
+    "reuse": "Review linked material terms."
+  },
+  "compound": {
+    "name": "Investor.gov compound interest calculator",
+    "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+    "scope": "Educational compound-growth scenarios.",
+    "retrieval": "reference link only",
+    "reuse": "Reference link; no remote calculation performed."
+  },
+  "sec": {
+    "name": "SEC EDGAR",
+    "url": "https://www.sec.gov/search-filings",
+    "scope": "Company filings and public disclosures; filings may be amended.",
+    "retrieval": "reference link only",
+    "reuse": "Check document-level rights; not all filing content is public domain."
+  },
+  "fred": {
+    "name": "Federal Reserve Economic Data",
+    "url": "https://fred.stlouisfed.org/",
+    "scope": "Economic series; record units, frequency, date and revisions.",
+    "retrieval": "reference link only",
+    "reuse": "Check each series' source and rights."
+  },
+  "worldbank": {
+    "name": "World Bank Open Data",
+    "url": "https://data.worldbank.org/",
+    "scope": "Cross-country development and economic indicators.",
+    "retrieval": "reference link only",
+    "reuse": "Check dataset license and coverage."
+  },
+  "cfpb": {
+    "name": "CFPB consumer resources",
+    "url": "https://www.consumerfinance.gov/consumer-tools/",
+    "scope": "U.S. consumer financial education and decision resources.",
+    "retrieval": "reference link only",
+    "reuse": "Check page-specific terms."
+  },
+  "loc": {
+    "name": "Library of Congress classroom materials",
+    "url": "https://www.loc.gov/programs/teachers/classroom-materials/",
+    "scope": "Primary sources and history teaching.",
+    "retrieval": "reference link only",
+    "reuse": "Check rights of each primary source."
+  },
+  "nasa": {
+    "name": "NASA Science learning resources",
+    "url": "https://science.nasa.gov/learn/resources/",
+    "scope": "Space, Earth and STEM educational resources.",
+    "retrieval": "reference link only",
+    "reuse": "Check third-party materials and media rights."
+  },
+  "medline": {
+    "name": "MedlinePlus",
+    "url": "https://medlineplus.gov/about/",
+    "scope": "Health literacy; current medical guidance requires verification.",
+    "retrieval": "reference link only",
+    "reuse": "Do not bulk copy third-party health content."
+  },
+  "mitfin": {
+    "name": "MIT Finance Theory I",
+    "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/syllabus/",
+    "scope": "Finance theory course outline: valuation, risk, portfolio theory and capital budgeting.",
+    "retrieval": "reference link only",
+    "reuse": "Review the specific material license; no copied source text."
+  },
+  "secstatements": {
+    "name": "SEC guide to financial statements",
+    "url": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "scope": "Introductory financial statement analysis.",
+    "retrieval": "reference link only",
+    "reuse": "Review the specific material license; no copied source text."
+  },
+  "secfees": {
+    "name": "SEC Investor.gov fees bulletin",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated",
+    "scope": "Illustrates effect of investment costs on hypothetical portfolios.",
+    "retrieval": "reference link only",
+    "reuse": "Review the specific material license; no copied source text."
+  },
+  "bls": {
+    "name": "BLS CPI inflation calculator",
+    "url": "https://www.bls.gov/data/inflation_calculator.htm",
+    "scope": "US consumer price index series and purchasing power.",
+    "retrieval": "reference link only",
+    "reuse": "Review the specific material license; no copied source text."
+  },
+  "sec10k": {
+    "name": "Investor.gov guide to reading a 10-K",
+    "url": "https://www.investor.gov/introduction-investing/getting-started/researching-investments/how-read-10-k",
+    "scope": "Orientation to annual report sections, risk disclosures, management discussion and financial statements.",
+    "retrieval": "reference link only",
+    "reuse": "Original notes; review source-specific rights."
+  },
+  "pythonast": {
+    "name": "Python documentation: abstract syntax trees",
+    "url": "https://docs.python.org/3.12/library/ast.html",
+    "scope": "AST parsing, compiler checks, and resource cautions.",
+    "retrieval": "reference link only",
+    "reuse": "Original notes; review source-specific terms."
+  },
+  "pythonflow": {
+    "name": "Python tutorial: control flow",
+    "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+    "scope": "Function arguments, loops and control flow.",
+    "retrieval": "reference link only",
+    "reuse": "Original notes; review source-specific terms."
+  },
+  "pythoncompound": {
+    "name": "Python language reference: compound statements",
+    "url": "https://docs.python.org/3.12/reference/compound_stmts.html",
+    "scope": "Exception handling and control-flow semantics.",
+    "retrieval": "reference link only",
+    "reuse": "Original notes; review source-specific terms."
+  },
+  "pythonimport": {
+    "name": "Python language reference: import system",
+    "url": "https://docs.python.org/3.12/reference/import.html",
+    "scope": "Regular packages, module and package names, explicit relative imports, dynamic import machinery.",
+    "retrieval": "reference link only",
+    "reuse": "Original notes; review source-specific terms."
+  },
+  "nistcorr": {
+    "name": "NIST Dataplot: correlation",
+    "url": "https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/correlat.htm",
+    "scope": "Reference definition of sample correlation from centered sums.",
+    "retrieval": "reference link only",
+    "reuse": "Original notes; review source terms."
+  },
+  "investorreb": {
+    "name": "SEC Investor.gov: Asset Allocation, Diversification, and Rebalancing",
+    "url": "https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset",
+    "scope": "Investor education on allocation, diversification and rebalancing.",
+    "retrieval": "reference link only",
+    "reuse": "Original notes; review source terms."
+  },
+  "nyudcf": {
+    "name": "NYU Stern: Aswath Damodaran, Valuing a Firm",
+    "url": "https://pages.stern.nyu.edu/adamodar/pdfiles/eqnotes/dcfallA.pdf",
+    "scope": "FCFF, discounting, terminal valuation and equity bridge",
+    "retrieval": "source checked via search",
+    "reuse": "Original notes; no copied text."
+  },
+  "nyufcff": {
+    "name": "NYU Stern: Aswath Damodaran, Cash Flows",
+    "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/littlebook/cashflows.htm",
+    "scope": "Cash flow available to the firm after tax and reinvestment",
+    "retrieval": "source checked via search",
+    "reuse": "Original notes; no copied text."
+  },
+  "nyuratios": {
+    "name": "NYU Stern: Aswath Damodaran, Financial Measures and Ratios",
+    "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/definitions.html",
+    "scope": "Standardized financial and valuation ratios",
+    "retrieval": "source checked via search",
+    "reuse": "Original notes; no copied text."
+  },
+  "nyulbo": {
+    "name": "NYU Stern: Aswath Damodaran, Leverage, Control and Private Company Valuation",
+    "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/country/LBO.pdf",
+    "scope": "Capital structure and leveraged buyout analysis",
+    "retrieval": "source checked via search",
+    "reuse": "Original notes; no copied text."
+  },
+  "nyusynergy": {
+    "name": "NYU Stern: Aswath Damodaran, The Value of Synergy",
+    "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/synergy.pdf",
+    "scope": "M&A synergy, accretion and dilution distinctions",
+    "retrieval": "source checked via search",
+    "reuse": "Original notes; no copied text."
+  }
+}

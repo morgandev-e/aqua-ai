@@ -1,0 +1,23 @@
+{
+  "bonds": [
+    {
+      "currency": "USD",
+      "face": "1000",
+      "coupon_pct": "5",
+      "yield_pct": "4",
+      "periods": 10,
+      "payments_per_year": 2,
+      "market_price": null
+    },
+    {
+      "currency": "USD",
+      "face": "1000",
+      "coupon_pct": "0",
+      "yield_pct": "4",
+      "periods": 4,
+      "payments_per_year": 2,
+      "market_price": null
+    }
+  ],
+  "shock_bps": "100"
+}

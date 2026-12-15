@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>Aqua</title><meta name="description" content="Aqua — a clean, thoughtful conversation experience."><link rel="icon" href="aqua.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="center.css"></head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="side" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+<symbol id="compose" viewBox="0 0 24 24"><path d="M13 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-7M12 13l1-4 6-6a2.1 2.1 0 0 1 3 3l-6 6-4 1Z"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="13" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-3 0h6"/></symbol>
+<symbol id="send-icon" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m14 5 5 5M5 19l2-6L17 3l4 4-10 10-6 2Z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-3-6-3-9-2v15c4-1 6-1 9 1 3-2 5-2 9-1V4c-3-1-6-1-9 2Zm0 0v14"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 16.2c0-1.5-1.1-2.6-2.2-3.9C5.6 10.9 5 9.5 5 8.1 5 4.3 8.1 1.6 12 1.6s7 2.7 7 6.5c0 1.4-.6 2.8-1.8 4.2-1.1 1.3-2.2 2.4-2.2 3.9H9ZM9.5 19h5M10.5 22h3"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 19h16M7 16v-6m5 6V5m5 11V8"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14a9 9 0 0 1-10.5-10.5A9 9 0 1 0 20.5 14Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6"/></symbol>
+<symbol id="surge" viewBox="0 0 24 24"><path d="m13.5 2-9 12h7l-1 8 9-12h-7l1-8Z"/></symbol>
+<symbol id="deep" viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-5.7-1.3A4 4 0 0 0 3.5 9a4 4 0 0 0-.3 6.5A4 4 0 0 0 7 20a3 3 0 0 0 5-2.3V5Zm0 0a3 3 0 0 1 5.7-1.3A4 4 0 0 1 20.5 9a4 4 0 0 1 .3 6.5A4 4 0 0 1 17 20a3 3 0 0 1-5-2.3M7.5 4.5v3M5 10h2.4M6.4 15.5H9m7.5-11v3M19 10h-2.4m1 5.5H15"/></symbol>
+<symbol id="aqua" viewBox="0 0 24 24"><path d="M10.1 4.8c1-1.9 2.8-1.9 3.8 0l7.1 13.1c1.2 2.3-1.2 3.3-3.1 2.2-3.6-2-5-3.7-8.1-2.1l-3.7 2.1C4 21.2 1.8 20.2 3 17.9Z"/><circle cx="12" cy="12.2" r="1.5" fill="currentColor" stroke="none"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M10 3h4l.6 2.5 2 .9 2.2-1.3 2.8 2.8-1.3 2.2.9 2 2.5.6v4l-2.5.6-.9 2 1.3 2.2-2.8 2.8-2.2-1.3-2 .9-.6 2.5h-4l-.6-2.5-2-.9-2.2 1.3L2.4 19l1.3-2.2-.9-2L.3 14.2v-4l2.5-.6.9-2-1.3-2.2L5.2 2.6l2.2 1.3 2-.9Z" transform="translate(1.5 0) scale(.88)"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="m15 3 6 6-4 1-4 4v3l-3 1-4-4 1-3h3l4-4 1-4ZM6 18l-3 3"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--surface)"/><circle cx="15" cy="17" r="2.5" fill="var(--surface)"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M5 17h14l-2-4V8a5 5 0 0 0-10 0v5l-2 4Zm5 4h4"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><path d="m12 12 9 9m-3-3 3-3m-6 0 3-3"/></symbol>
+<symbol id="arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/></symbol>
+<symbol id="unpin" viewBox="0 0 24 24"><path d="m3 3 18 18M15 3l6 6-4 1-2 2M12 14l-1 3-3 1-4-4 1-3h3l2-2M6 18l-3 3"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+<symbol id="office" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+</svg>
+<div id="app" class="app">
+<div id="scrim" class="scrim" hidden></div>
+<aside id="sidebar" class="sidebar" aria-label="Conversation history" inert>
+<div class="side-top"><div class="side-brand"><img src="aqua.svg" alt=""><span>Aqua</span></div><button class="icon-button" id="closeSidebar" aria-label="Close sidebar"><svg><use href="#side"/></svg></button><button class="icon-button" id="sideNew" aria-label="New chat"><svg><use href="#compose"/></svg></button></div>
+<button class="new-chat" id="newChat"><svg><use href="#plus"/></svg> New chat</button>
+<label class="history-search"><svg><use href="#search"/></svg><input id="historySearch" placeholder="Find a conversation" aria-label="Find a conversation"></label><div class="history-label">Conversations</div><div class="history" id="history"><p>No conversations yet</p></div>
+<div class="side-bottom"><button class="settings-entry" id="openSettings"><span class="settings-tile"><svg><use href="#settings"/></svg></span><span><strong>Settings</strong><small>Make Aqua yours</small></span><svg class="settings-arrow"><use href="#chevron"/></svg></button></div>
+</aside>
+<main class="main">
+<header><button id="openSidebar" class="icon-button" aria-label="Open sidebar" aria-expanded="false"><svg><use href="#side"/></svg></button><button id="openLab" hidden class="lab-entry"><svg aria-hidden="true"><use href="#office"/></svg>Control Center</button><button id="topNew" class="icon-button" aria-label="New chat"><svg><use href="#compose"/></svg></button></header>
+<section class="stream" id="stream" aria-label="Conversation">
+<div class="welcome" id="welcome"><img class="brand-mark" src="aqua.svg" alt="Aqua"><h1>How can I help you today?</h1></div>
+<div class="messages" id="messages" hidden></div>
+</section>
+<div class="bottom"><div class="composer-wrap">
+<div class="shortcuts" id="shortcuts">
+<button class="shortcut" data-prompt="Help me write "><svg><use href="#pen"/></svg><span>Write</span></button>
+<button class="shortcut" data-prompt="Teach me about "><svg><use href="#book"/></svg><span>Learn</span></button>
+<button class="shortcut" data-prompt="Brainstorm ideas for "><svg><use href="#bulb"/></svg><span>Ideas</span></button>
+<button class="shortcut" data-prompt="Analyze "><svg><use href="#chart"/></svg><span>Analyze</span></button>
+<button class="shortcut" id="searchBtn" aria-pressed="false"><svg><use href="#globe"/></svg><span>Search</span></button>
+</div>
+<div class="composer" id="composer">
+<div id="editingBar" class="editing-bar" hidden><span><svg><use href="#pen"/></svg><span><strong>Editing message</strong><small>Later replies will be replaced.</small></span></span><button id="cancelEdit" aria-label="Cancel editing"><svg><use href="#close"/></svg></button></div>
+<textarea id="prompt" placeholder="Ask Aqua anything..." rows="1" aria-label="Message"></textarea>
+<div class="attachment-list" id="attachments" hidden></div>
+<div class="tools">
+<div class="tool-group">
+<div class="popover-anchor"><button class="icon-button attachment-btn" aria-label="Add attachment" id="attachBtn" aria-expanded="false"><svg><use href="#plus"/></svg></button>
+<div class="menu attach-menu" id="attachMenu" hidden><button class="menu-item" id="chooseFile"><svg><use href="#file"/></svg> Add files</button></div>
+<input type="file" id="fileInput" accept="image/*,.pdf,.docx,.xlsx,.pptx,.txt,.md,.csv,.tsv,.json,.xml,.html,.css,.js,.ts,.py,.java,.c,.cpp,.cs,.go,.rs,.rb,.php,.sql,.yaml,.yml,.log,.ini,.toml,.rtf,.sh" multiple hidden>
+</div>
+<div class="popover-anchor"><button class="model-btn" id="modelBtn" aria-label="Choose intelligence mode" aria-haspopup="menu" aria-expanded="false"><svg class="model-icon"><use id="modelIcon" href="#surge"/></svg><span id="modelName">Surge</span><svg class="chevron"><use href="#chevron"/></svg></button>
+<div class="menu model-menu" id="modelMenu" role="menu" hidden><div class="menu-heading">Intelligence <span>Automatic routing</span></div>
+<button class="model-option" data-model="Surge" data-icon="surge" role="menuitemradio" aria-checked="true"><span class="option-icon-tile"><svg class="option-icon"><use href="#surge"/></svg></span><span class="option-copy"><strong>Surge</strong><small>Fast, capable everyday intelligence.</small><span class="mode-count"></span></span><svg class="selected-check"><use href="#check"/></svg></button>
+<button class="model-option" data-model="Deep" data-icon="deep" role="menuitemradio" aria-checked="false"><span class="option-icon-tile"><svg class="option-icon"><use href="#deep"/></svg></span><span class="option-copy"><strong>Deep</strong><small>Advanced reasoning for complex tasks.</small><span class="mode-count"></span></span><svg class="selected-check"><use href="#check"/></svg></button>
+<button class="model-option" data-model="Aqua" data-icon="aqua" role="menuitemradio" aria-checked="false"><span class="option-icon-tile"><svg class="option-icon"><use href="#aqua"/></svg></span><span class="option-copy"><strong>Aqua</strong><small>Our most powerful intelligence.</small><span class="mode-count"></span></span><svg class="selected-check"><use href="#check"/></svg></button>
+</div></div></div>
+<div class="tool-group"><button class="icon-button chat-search" id="chatSearch" aria-label="Web search (preview)" title="Web search preview" aria-pressed="false" hidden><svg><use href="#globe"/></svg></button><button class="icon-button mic-btn" aria-label="Voice input, coming later" title="Voice input is not enabled yet" disabled><svg><use href="#mic"/></svg></button><button id="send" class="send-button" aria-label="Send message" disabled><svg><use href="#send-icon"/></svg></button></div>
+</div></div>
+</div></div>
+</main>
+</div>
+<section id="lab" hidden aria-label="Control Center">
+  <nav class="lab-nav" aria-label="Control Center navigation">
+    <div class="lab-brand"><img src="aqua.svg" alt="">Aqua <span>Lab</span></div>
+    <h2>Control Center</h2>
+    <button data-section="core" data-icon="core">Aqua Core</button>
+    <button data-section="api" data-icon="api">API Network</button>
+    <button data-section="agents" data-icon="people">Agent Center</button>
+    <button data-section="library" data-icon="book">Libraries</button>
+    <button data-section="files" data-icon="file">Project files</button>
+    <details class="reserved"><summary>Reserved <span>06 – 10</span></summary><div id="labSlots"></div></details>
+    <h2>Departments</h2>
+    <div id="labDepartments"></div>
+    <button class="back-chat" data-icon="back">Back to Chat</button>
+  </nav>
+  <div class="lab-work">
+    <div class="lab-top">
+      <div class="lab-path" aria-label="Workspace location"></div>
+      <span class="offline">Runtime not connected</span>
+      <button data-action="theme" aria-label="Switch canvas theme" data-icon="sun"></button>
+      <button data-action="wide" aria-label="Expand workspace" aria-pressed="false" data-icon="fit"></button>
+      <button data-action="inspect" aria-label="Toggle inspector" data-icon="panel"></button>
+    </div>
+    <div class="lab-bar">
+      <div class="lab-views">
+        <button data-view="network" data-icon="network">Network</button>
+        <button data-view="execution" data-icon="execution">Execution</button>
+        <button data-view="flow" data-icon="flow">Information flow</button>
+      </div>
+      <div class="lab-tools"></div>
+    </div>
+    <div class="lab-body">
+      <main id="labStage" aria-label="Office workspace"></main>
+      <aside id="labInspector" aria-label="Inspector">
+        <div class="lab-heading">Inspector<button data-action="inspect" data-icon="close" aria-label="Close inspector"></button></div>
+        <div id="labDetail"></div>
+      </aside>
+    </div>
+    <div class="lab-console">
+      <button data-action="events" data-icon="terminal" aria-expanded="false">Event log <span>0</span></button>
+      <div id="labEvents" hidden>No events recorded</div>
+    </div>
+  </div>
+</section>
+<div id="settingsOverlay" class="settings-overlay" hidden inert>
+<div class="settings-backdrop" id="settingsBackdrop"></div>
+<section class="settings-window" role="dialog" aria-modal="true" aria-label="Aqua settings">
+  <div class="settings-top"><button id="settingsBack" class="icon-button" aria-label="Back to settings" hidden><svg><use href="#arrow-left"/></svg></button><div><span class="settings-kicker">AQUA / PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div><button id="settingsClose" class="icon-button" aria-label="Close settings"><svg><use href="#close"/></svg></button></div>
+  <div class="settings-body"><nav id="settingsNav" class="settings-nav" aria-label="Settings sections"></nav><div id="settingsPage" class="settings-page"></div></div>
+  <div class="settings-footer"><span class="save-dot"></span><span id="settingsStatus">Preferences saved on this device</span></div>
+</section>
+</div>
+<div id="contextMenu" class="context-menu" role="menu" aria-label="Actions" hidden inert></div>
+<div id="actionOverlay" class="action-overlay" hidden inert><div class="action-backdrop"></div><form id="actionForm" class="action-dialog" role="dialog" aria-modal="true" aria-labelledby="actionTitle"><h2 id="actionTitle"></h2><p id="actionDescription"></p><input id="actionInput" aria-label="Conversation name" maxlength="100" autocomplete="off"><div class="action-buttons"><button type="button" id="actionCancel">Cancel</button><button type="submit" id="actionConfirm">Save</button></div></form></div>
+<div id="toast" class="action-toast" role="status" hidden></div>
+<script src="attachments.js"></script><script src="providers.js"></script><script src="vendor/marked.min.js"></script><script src="markdown.js"></script><script src="app.js"></script><script src="settings.js"></script>
+<script src="office.js"></script><script src="network-flow.js"></script><script src="map.js"></script><script src="lab-source.js"></script><script src="catalog/entries.js"></script><script src="project-files.js"></script><script src="catalog/agency.js"></script><script src="center.js"></script><script src="chat-core.js"></script><script src="core-connection.js"></script><script src="local.js"></script><script src="lab.js"></script>
+</body></html>

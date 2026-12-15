@@ -1,0 +1,23 @@
+{
+  "claim": {
+    "entity": "Example Co",
+    "metric": "Revenue",
+    "date": "2025-12-31",
+    "unit": "USD",
+    "value": "125"
+  },
+  "sources": [
+    {
+      "id": "report-a",
+      "publisher": "Example publisher A",
+      "text": "Synthetic report\nExample Co | Revenue | 2025-12-31 | USD | 125",
+      "quote": "Example Co | Revenue | 2025-12-31 | USD | 125"
+    },
+    {
+      "id": "report-b",
+      "publisher": "Example publisher B",
+      "text": "Synthetic comparison\nExample Co | Revenue | 2025-12-31 | USD | 120",
+      "quote": "Example Co | Revenue | 2025-12-31 | USD | 120"
+    }
+  ]
+}

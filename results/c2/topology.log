@@ -1,0 +1,7 @@
+Verified all rooms, departments and IDs { integration: 69, tool: 207, specialist: 69, model: 7 }
+283 distinct Agency Agents profiles across 18 source divisions
+130 nodes 100 rooms 167 planned connections
+All branches and API topology validated at six sizes. Runtime disconnected.
+1000 synthetic leaves, projection only, p95 2.40 ms
+5000 synthetic leaves, projection only, p95 5.40 ms
+38 verified role references across 12 departments

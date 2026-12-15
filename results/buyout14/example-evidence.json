@@ -1,0 +1,308 @@
+{
+  "assumptions": {
+    "source_sha256": "e894f781bd485ffe459764e4291bdfd04f75f6b0da14da3030d48b53b489efce",
+    "input": {
+      "currency": "USD",
+      "scale": "millions",
+      "entry_ev": "100",
+      "entry_fees": "3",
+      "initial_cash": "5",
+      "minimum_cash": "5",
+      "initial_debt": "60",
+      "interest_pct": "8",
+      "tax_pct": "25",
+      "sweep_pct": "100",
+      "exit_fee_pct": "2",
+      "base": "Base",
+      "exit_multiples": [
+        "5",
+        "7",
+        "9"
+      ],
+      "scenarios": [
+        {
+          "name": "Bear",
+          "exit_multiple": "5",
+          "years": [
+            {
+              "ebitda": "18",
+              "depreciation": "5",
+              "capex": "7",
+              "change_nwc": "2",
+              "mandatory_principal": "5"
+            },
+            {
+              "ebitda": "17",
+              "depreciation": "5",
+              "capex": "7",
+              "change_nwc": "2",
+              "mandatory_principal": "5"
+            },
+            {
+              "ebitda": "16",
+              "depreciation": "5",
+              "capex": "7",
+              "change_nwc": "2",
+              "mandatory_principal": "5"
+            }
+          ]
+        },
+        {
+          "name": "Base",
+          "exit_multiple": "7",
+          "years": [
+            {
+              "ebitda": "22",
+              "depreciation": "5",
+              "capex": "7",
+              "change_nwc": "2",
+              "mandatory_principal": "5"
+            },
+            {
+              "ebitda": "25",
+              "depreciation": "5",
+              "capex": "7",
+              "change_nwc": "2",
+              "mandatory_principal": "5"
+            },
+            {
+              "ebitda": "28",
+              "depreciation": "5",
+              "capex": "7",
+              "change_nwc": "2",
+              "mandatory_principal": "5"
+            }
+          ]
+        },
+        {
+          "name": "Bull",
+          "exit_multiple": "9",
+          "years": [
+            {
+              "ebitda": "26",
+              "depreciation": "5",
+              "capex": "7",
+              "change_nwc": "2",
+              "mandatory_principal": "5"
+            },
+            {
+              "ebitda": "31",
+              "depreciation": "5",
+              "capex": "7",
+              "change_nwc": "2",
+              "mandatory_principal": "5"
+            },
+            {
+              "ebitda": "36",
+              "depreciation": "5",
+              "capex": "7",
+              "change_nwc": "2",
+              "mandatory_principal": "5"
+            }
+          ]
+        }
+      ]
+    },
+    "method": "cash-free debt-free LBO / annual cash sweep / no interim sponsor flows"
+  },
+  "analysis": {
+    "sources_uses": {
+      "entry_ev": "100.000000",
+      "entry_fees": "3.000000",
+      "opening_cash": "5.000000",
+      "total_uses": "108.000000",
+      "new_debt": "60.000000",
+      "sponsor_equity": "48.000000",
+      "total_sources": "108.000000"
+    },
+    "scenarios": [
+      {
+        "name": "Bear",
+        "status": "funding_shortfall",
+        "first_buffer_breach": 1,
+        "peak_buffer_shortfall": "9.900000",
+        "years": [
+          {
+            "year": 1,
+            "ebitda": "18.000000",
+            "interest": "4.800000",
+            "tax": "2.050000",
+            "cash_before_principal": "2.150000",
+            "mandatory_paid": "5.000000",
+            "sweep": "0.000000",
+            "closing_debt": "55.000000",
+            "closing_cash": "2.150000",
+            "buffer_shortfall": "2.850000"
+          },
+          {
+            "year": 2,
+            "ebitda": "17.000000",
+            "interest": "4.400000",
+            "tax": "1.900000",
+            "cash_before_principal": "1.700000",
+            "mandatory_paid": "5.000000",
+            "sweep": "0.000000",
+            "closing_debt": "50.000000",
+            "closing_cash": "-1.150000",
+            "buffer_shortfall": "6.150000"
+          },
+          {
+            "year": 3,
+            "ebitda": "16.000000",
+            "interest": "4.000000",
+            "tax": "1.750000",
+            "cash_before_principal": "1.250000",
+            "mandatory_paid": "5.000000",
+            "sweep": "0.000000",
+            "closing_debt": "45.000000",
+            "closing_cash": "-4.900000",
+            "buffer_shortfall": "9.900000"
+          }
+        ],
+        "exit_ev": null,
+        "exit_fees": null,
+        "exit_equity_residual": null,
+        "sponsor_proceeds": null,
+        "moic": null,
+        "irr_pct": null
+      },
+      {
+        "name": "Base",
+        "status": "modeled",
+        "first_buffer_breach": null,
+        "peak_buffer_shortfall": "0.000000",
+        "years": [
+          {
+            "year": 1,
+            "ebitda": "22.000000",
+            "interest": "4.800000",
+            "tax": "3.050000",
+            "cash_before_principal": "5.150000",
+            "mandatory_paid": "5.000000",
+            "sweep": "0.150000",
+            "closing_debt": "54.850000",
+            "closing_cash": "5.000000",
+            "buffer_shortfall": "0.000000"
+          },
+          {
+            "year": 2,
+            "ebitda": "25.000000",
+            "interest": "4.388000",
+            "tax": "3.903000",
+            "cash_before_principal": "7.709000",
+            "mandatory_paid": "5.000000",
+            "sweep": "2.709000",
+            "closing_debt": "47.141000",
+            "closing_cash": "5.000000",
+            "buffer_shortfall": "0.000000"
+          },
+          {
+            "year": 3,
+            "ebitda": "28.000000",
+            "interest": "3.771280",
+            "tax": "4.807180",
+            "cash_before_principal": "10.421540",
+            "mandatory_paid": "5.000000",
+            "sweep": "5.421540",
+            "closing_debt": "36.719460",
+            "closing_cash": "5.000000",
+            "buffer_shortfall": "0.000000"
+          }
+        ],
+        "exit_ev": "196.000000",
+        "exit_fees": "3.920000",
+        "exit_equity_residual": "160.360540",
+        "sponsor_proceeds": "160.360540",
+        "moic": "3.340845",
+        "irr_pct": "49.492277"
+      },
+      {
+        "name": "Bull",
+        "status": "modeled",
+        "first_buffer_breach": null,
+        "peak_buffer_shortfall": "0.000000",
+        "years": [
+          {
+            "year": 1,
+            "ebitda": "26.000000",
+            "interest": "4.800000",
+            "tax": "4.050000",
+            "cash_before_principal": "8.150000",
+            "mandatory_paid": "5.000000",
+            "sweep": "3.150000",
+            "closing_debt": "51.850000",
+            "closing_cash": "5.000000",
+            "buffer_shortfall": "0.000000"
+          },
+          {
+            "year": 2,
+            "ebitda": "31.000000",
+            "interest": "4.148000",
+            "tax": "5.463000",
+            "cash_before_principal": "12.389000",
+            "mandatory_paid": "5.000000",
+            "sweep": "7.389000",
+            "closing_debt": "39.461000",
+            "closing_cash": "5.000000",
+            "buffer_shortfall": "0.000000"
+          },
+          {
+            "year": 3,
+            "ebitda": "36.000000",
+            "interest": "3.156880",
+            "tax": "6.960780",
+            "cash_before_principal": "16.882340",
+            "mandatory_paid": "5.000000",
+            "sweep": "11.882340",
+            "closing_debt": "22.578660",
+            "closing_cash": "5.000000",
+            "buffer_shortfall": "0.000000"
+          }
+        ],
+        "exit_ev": "324.000000",
+        "exit_fees": "6.480000",
+        "exit_equity_residual": "299.941340",
+        "sponsor_proceeds": "299.941340",
+        "moic": "6.248778",
+        "irr_pct": "84.189568"
+      }
+    ],
+    "base_sensitivity": [
+      {
+        "exit_multiple": "5",
+        "exit_ev": "140.000000",
+        "exit_fees": "2.800000",
+        "exit_equity_residual": "105.480540",
+        "sponsor_proceeds": "105.480540",
+        "moic": "2.197511",
+        "irr_pct": "30.010083"
+      },
+      {
+        "exit_multiple": "7",
+        "exit_ev": "196.000000",
+        "exit_fees": "3.920000",
+        "exit_equity_residual": "160.360540",
+        "sponsor_proceeds": "160.360540",
+        "moic": "3.340845",
+        "irr_pct": "49.492277"
+      },
+      {
+        "exit_multiple": "9",
+        "exit_ev": "252.000000",
+        "exit_fees": "5.040000",
+        "exit_equity_residual": "215.240540",
+        "sponsor_proceeds": "215.240540",
+        "moic": "4.484178",
+        "irr_pct": "64.902641"
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "source_sha256": "e894f781bd485ffe459764e4291bdfd04f75f6b0da14da3030d48b53b489efce",
+    "analysis_sha256": "5db031001a80d24b310656d11e5782b189a677f842e1e52b4abe10caa70df7e0",
+    "verification_sha256": "935c68d5e9ceb2a55cef7f28d6e7e0b8656bd182fedff7781d60664bd1e04c39",
+    "precision": "0.000001 displayed units",
+    "method_reference": "https://pages.stern.nyu.edu/~adamodar/pdfiles/country/LBO.pdf"
+  }
+}

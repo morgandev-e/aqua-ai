@@ -1,0 +1,1 @@
+{"before":{"files":{"f.py":"def f(a,b): return a-b","util.py":"def g(a,b=1): return a+b","caller.py":"from util import g\ng(1,2)"}},"after":{"files":{"f.py":"def f(a,b): return a+b","util.py":"def g(a,*,b): return a+b","caller.py":"from util import g\ng(1,2)"}},"contracts":[{"path":"f.py","function":"f","cases":[{"args":[2,3],"expected":5},{"args":[4,0],"expected":4}]}]}

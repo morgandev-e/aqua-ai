@@ -1,0 +1,35 @@
+{
+  "model": {
+    "assets": [
+      "A",
+      "B"
+    ],
+    "mean_pct": [
+      "6",
+      "12"
+    ],
+    "vol_pct": [
+      "10",
+      "20"
+    ],
+    "correlation": [
+      [
+        "1",
+        "0.25"
+      ],
+      [
+        "0.25",
+        "1"
+      ]
+    ]
+  },
+  "initial_prices": [
+    "100",
+    "100"
+  ],
+  "currency": "USD",
+  "years": "1",
+  "steps": 12,
+  "paths": 10000,
+  "seed": 21021
+}
