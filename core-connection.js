@@ -1,8 +1,16 @@
 'use strict';
 // GitHub Pages build: config.js sets window.AQUA_CONFIG.apiBase (the Render API). Local launchers leave it unset.
-function aquaApi(path){
+const AQUA_NOT_LIVE="Aqua isn't live yet. Nothing was sent. Please check back soon.";
+function aquaPublic(){return typeof document!=='undefined'&&document.documentElement.dataset.public==='1'}
+function aquaConfigured(){
   const c=typeof window!=='undefined'&&window.AQUA_CONFIG;
-  return (c&&typeof c.apiBase==='string'?c.apiBase.replace(/\/+$/,''):'')+path;
+  return !!(c&&typeof c.apiBase==='string'&&/^https?:\/\/[A-Za-z0-9.-]+(:\d+)?\/?$/.test(c.apiBase));
+}
+// The public build talks to an API only when config.js names one; local launchers use their own origin.
+function aquaLive(){return !aquaPublic()||aquaConfigured()}
+function aquaApi(path){
+  if(aquaPublic()&&!aquaConfigured())throw Error(AQUA_NOT_LIVE);
+  return (aquaConfigured()?window.AQUA_CONFIG.apiBase.replace(/\/+$/,''):'')+path;
 }
 async function serverMessage(response){try{const d=await response.json();return typeof d?.error==='string'&&d.error.length<200?d.error:''}catch{return ''}}
 // Retry only non-mutating observations. Never retry a start, delete, approval,
@@ -11,6 +19,7 @@ function createCoreTransport({fetcher=fetch, getToken, onLocked, onStatus=()=>{}
     wait=ms=>new Promise(resolve=>setTimeout(resolve,ms)), timeout=8000,cookieAuth=false}){
   const reads=new Set(['health','list','get','vault_list','activity']);
   return async function call(op,extra={}){
+    if(!aquaLive())throw Error(AQUA_NOT_LIVE);
     const token=getToken();
     if(!token)throw Error('Unlock the local runtime first.');
     if(cookieAuth&&(!token.tag&&op!=='health'))throw Error('Reconnect to establish the current session.');
@@ -83,6 +92,7 @@ async function pairCoreDevice(code,{fetcher=fetch,timeout=8000,cookieAuth=false}
 }
 // Public site: trade an access code (admin or a friend's guest code) for a signed session token.
 async function exchangeAccessCode(code,{fetcher=fetch,timeout=15000}={}){
+  if(!aquaLive()||!aquaConfigured())throw Error(AQUA_NOT_LIVE);  // never send a code to an unset or relative address
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
   try{
     let response;
@@ -96,4 +106,4 @@ async function exchangeAccessCode(code,{fetcher=fetch,timeout=15000}={}){
     return {token:data.token,role:data.role,label:typeof data.label==='string'?data.label:''};
   }finally{clearTimeout(timer)}
 }
-if(typeof module!=='undefined')module.exports={createCoreTransport,pairCoreDevice,exchangeAccessCode,aquaApi};
+if(typeof module!=='undefined')module.exports={createCoreTransport,pairCoreDevice,exchangeAccessCode,aquaApi,aquaLive,AQUA_NOT_LIVE};

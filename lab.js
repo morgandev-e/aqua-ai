@@ -597,6 +597,10 @@
     prompt.placeholder='Ask Aqua · Local tools ready';
     find('.lab-top .offline').textContent='Local runtime locked';
   }
+  if(pilot.enabled && typeof aquaLive==='function' && !aquaLive()){
+    prompt.placeholder="Aqua isn't live yet · check back soon";
+    find('.lab-top .offline').textContent="Aqua isn't live yet";
+  }
   function renderWorkspace(parts) {
     if(view==='network' && graph && find('.map-viewport.network'))return openNetwork(parts);
     graph?.destroy();

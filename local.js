@@ -12,6 +12,7 @@ function localWorkspace({stage,text,button,go,allowed,refreshLog}){
   let role=pub?saved(ROLE):'';
   const forget=()=>{if(pub){keep(SESSION,'');keep(ROLE,'');role=''}};
   async function publicUnlock(code){
+    if(!aquaLive())throw Error(AQUA_NOT_LIVE);
     const s=await exchangeAccessCode(code);
     keep(SESSION,s.token);keep(ROLE,s.role);role=s.role;
     return s.token;
@@ -253,6 +254,11 @@ function localWorkspace({stage,text,button,go,allowed,refreshLog}){
       card.append(text('p','General questions require a local GGUF model. Deep and Aqua can add a critique and revision. The /local command does not call external providers.'));
       return card;
     };
+    if(pub&&!aquaLive()){
+      status.textContent="Aqua isn't live yet";
+      body.replaceChildren(text('p',"Aqua isn't live yet. Her server is still being set up; nothing is sent anywhere. Please check back soon.",'cc-info'));
+      return;
+    }
     if(!token){
       status.textContent='Local runtime locked';
       const field=text('input','','cc-input');

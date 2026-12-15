@@ -218,6 +218,20 @@ class HttpTests(unittest.TestCase):
 
 
 class StaticSiteTests(unittest.TestCase):
+    def test_not_live_build_and_js_guard(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+        import build_pages, shutil, subprocess
+        self.assertIn("apiBase: null", (Path(__file__).resolve().parents[1] / "config.js").read_text())  # not live until Render is
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(build_pages.build(Path(d) / "site"), "")
+            html = (Path(d) / "site/index.html").read_text()
+            self.assertIn("connect-src 'self';", html)
+            self.assertNotIn("onrender.com", html + (Path(d) / "site/config.js").read_text())
+        node = shutil.which("node")
+        if node:
+            out = subprocess.run([node, str(Path(__file__).with_name("public_notlive_test.cjs"))], capture_output=True, text=True, timeout=60)
+            self.assertEqual(out.returncode, 0, out.stderr[-500:])
+
     def test_pages_build_has_config_csp_and_no_secrets(self):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
         import build_pages

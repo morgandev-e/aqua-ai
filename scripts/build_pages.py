@@ -15,10 +15,14 @@ SECRET = re.compile(r"AIza[0-9A-Za-z_\-]{30,}|gsk_[0-9A-Za-z]{20,}|sk-or-[0-9A-Z
 
 
 def api_base(text):
-    m = re.search(r"apiBase\s*:\s*\"([^\"]+)\"", text)
-    if not m or not re.fullmatch(r"https?://[A-Za-z0-9.\-]+(:\d+)?", m.group(1).rstrip("/")):
-        sys.exit("config.js must set apiBase to an origin like https://aqua-ai.onrender.com")
-    return m.group(1).rstrip("/")
+    """'' means not live: apiBase is null/empty, the page makes no API calls and CSP allows only 'self'."""
+    m = re.search(r"apiBase\s*:\s*(null|\"([^\"]*)\")", text)
+    if not m:
+        sys.exit("config.js must set apiBase to null (not live) or an origin like https://aqua-ai.onrender.com")
+    value = (m.group(2) or "").rstrip("/")
+    if value and not re.fullmatch(r"https?://[A-Za-z0-9.\-]+(:\d+)?", value):
+        sys.exit("config.js apiBase must be null or a bare origin like https://aqua-ai.onrender.com")
+    return value
 
 
 def build(out, api=None):
@@ -28,7 +32,7 @@ def build(out, api=None):
     out.mkdir(parents=True)
     config = (ROOT / "config.js").read_text()
     if api:
-        config = re.sub(r"apiBase\s*:\s*\"[^\"]*\"", 'apiBase: ' + json.dumps(api), config)
+        config = re.sub(r"apiBase\s*:\s*(null|\"[^\"]*\")", 'apiBase: ' + json.dumps(api), config)
     base = api_base(config)
     for name in PUBLIC:
         src = ROOT / name
@@ -38,7 +42,7 @@ def build(out, api=None):
     (out / "config.js").write_text(config)
     html = (out / "index.html").read_text()
     csp = ("default-src 'self'; img-src 'self' data: blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; "
-           "connect-src 'self' %s; object-src 'none'; base-uri 'none'; form-action 'none'" % base)
+           "connect-src 'self'%s; object-src 'none'; base-uri 'none'; form-action 'none'" % (" " + base if base else ""))
     html = html.replace("<html ", '<html data-local="1" data-public="1" ', 1)
     html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="%s"><meta name="referrer" content="no-referrer">' % csp, 1)
     if '<script src="core-connection.js"></script>' not in html:
@@ -49,7 +53,7 @@ def build(out, api=None):
     for f in out.rglob("*"):
         if f.is_file() and f.suffix in (".js", ".mjs", ".html", ".css", ".json", ".svg") and SECRET.search(f.read_text(errors="ignore")):
             sys.exit("Refusing to publish: something that looks like a secret is in " + str(f.relative_to(out)))
-    print("Built %d files into %s (API: %s)" % (sum(1 for f in out.rglob("*") if f.is_file()), out, base))
+    print("Built %d files into %s (API: %s)" % (sum(1 for f in out.rglob("*") if f.is_file()), out, base or "not set -> site shows 'Aqua isn't live yet'"))
     return base
 
 

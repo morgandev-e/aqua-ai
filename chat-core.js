@@ -41,6 +41,11 @@ function installCoreChat({call,unlocked,unlock,reconnect,record,inspect,allowed,
     return pendingConnection;
   }
   async function connectOnce(){
+    if(pub&&typeof aquaLive==='function'&&!aquaLive()){
+      // Not live yet: a calm notice instead of an unlock prompt. No code field, no request.
+      await ask("Aqua isn't live yet","Aqua's server is still being set up, so she can't answer yet. Nothing you type here is sent anywhere. Please check back soon.","OK");
+      return false;
+    }
     if(unlocked())return true;
     if(reconnect&&await reconnect())return true;
     const code=await ask(remote?'Pair this device':'Unlock Aqua Core',sync?'Enter a code from your computer. All paired owner devices can read and delete encrypted-at-rest shared saved runs. Temporary chats are unavailable. Use synthetic data only.':remote?'Enter a fresh one-time code from the computer. This private Wi-Fi pilot keeps separate temporary server runs and supports local tasks only. Reloading requires a new pairing. Use synthetic data.':pub?'Enter your access code. Aqua is invite-only: ask Morgan for a code. After 10 wrong tries, unlocking pauses for 15 minutes.':'Use the code printed by the launcher. Normal Chat saves runs and checkpoints on this computer separately from chat history. Delete saved runs in Execution. Temporary chats use memory only.',remote?'Pair device':'Unlock','',true);
