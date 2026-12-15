@@ -66,3 +66,17 @@ docs/research/ (from /workspace/aqua-reports/open-source-agents/): catalog.csv w
 - Client rules deny ALL reads and writes (firebase/firestore.rules). Only Aqua's server touches Firestore, via the Admin SDK, using env FIREBASE_SERVICE_ACCOUNT_JSON from a dedicated aqua-server service account with only the Cloud Datastore User role. Never commit or log it.
 - Env var names (values live only in Morgan's vault/env): GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, TAVILY_API_KEY, FINNHUB_API_KEY, ALPHAVANTAGE_API_KEY, ODDS_API_KEY, FIREBASE_SERVICE_ACCOUNT_JSON, optional BRAVE_API_KEY. Aqua reads model keys as AQUA_GEMINI_KEY, AQUA_GROQ_KEY, AQUA_OPENROUTER_KEY and Brave as AQUA_BRAVE_KEY (with --web); scripts/run.sh maps them inside its own process.
 - The unlock code is random per server start and printed only to the server's own log. Never paste it into chat, docs or the repo.
+
+## Brand and logo
+Aqua's official identity. Use this to answer "describe your logo", brand questions, and to check UI against the brand. Colors below are read from aqua.svg (the source of truth; `core/brand.py` parses them live).
+- The mark: ONE continuous folded ribbon shaped like a rounded "A". It starts at the bottom-left foot, rises as the left leg to a rounded apex, folds over (the inside of the fold shows as the darkest teal) and comes down as the right leg. A smooth wave-shaped crossbar sweeps across the bottom from the left foot to the right foot. A solid bright-cyan core dot floats inside the A's opening, above the wave.
+- Left leg: light aqua, a gradient from top to bottom-left: #a2edf9 (top highlight), #72dff2 (mid), #38b5d4 (bottom-left foot).
+- Right leg: deep teal to bright cyan, top to lower right: #006780 (deep teal at the fold near the apex), #00a0b6 (mid teal), #28d5e3 (bright cyan), #6cebf3 (lightest cyan at the lower-right foot).
+- Wave crossbar: teal to bright cyan and back, left to right: #009ab1 (left end), #14dce5 and #14d7df (bright cyan crest), #008da3 (right end).
+- Core dot: #00f0f3 (top-left) to #00d6e3 (bottom-right). It looks "glowing" because it is the brightest cyan on near-black; the files contain no blur or halo effect.
+- Wordmark: white (#ffffff) lowercase "aqua" in a rounded geometric sans (single-storey round "a" and "q"), centered below the mark, about 90% of the mark's width.
+- Background: near-black navy, about #010819 (measured from the official PNG; aqua.svg itself is transparent).
+- Usage rules: use on dark backgrounds only (or inside a dark tile on light pages); keep clear space around the mark of at least one wordmark "a" width (about 20% of the mark's width); never recolor, stretch, rotate, outline, or add shadows/glows to it.
+- Files: assets/brand/aqua-logo-official.png (full lockup, reference for vision checks), assets/brand/aqua.svg and aqua.svg (mark only; also the favicon), assets/brand/favicon-32.png, favicon-192.png and apple-touch-icon.png (generated from the SVG), assets/brand/aqua-lockup-512.png (UI size).
+- Tools: `core/brand.py` gives the spec (`brand.spec()`), the reference path (`brand.reference_path()`) and a stdlib color check of a PNG screenshot against the palette (`brand.compare_image(path)`). Aqua has no general vision tool yet, so shape checks need a vision-capable model.
+- In the app: the lockup shows on the unlock (access-code) dialog and the About Aqua page; the favicon is the SVG with a PNG fallback.

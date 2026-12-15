@@ -2,6 +2,9 @@
 PUBLIC = [
     "app.js",
     "aqua.svg",
+    "assets/brand/apple-touch-icon.png",
+    "assets/brand/aqua-lockup-512.png",
+    "assets/brand/favicon-32.png",
     "attachments.js",
     "catalog/agency.js",
     "catalog/entries.js",

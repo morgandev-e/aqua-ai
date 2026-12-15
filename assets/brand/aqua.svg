@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="285 170 680 640">
+  <defs>
+    <linearGradient id="left-ribbon" gradientUnits="userSpaceOnUse" x1="580" y1="190" x2="360" y2="720">
+      <stop stop-color="#a2edf9"/><stop offset=".46" stop-color="#72dff2"/><stop offset="1" stop-color="#38b5d4"/>
+    </linearGradient>
+    <linearGradient id="right-ribbon" gradientUnits="userSpaceOnUse" x1="681" y1="301" x2="909" y2="768">
+      <stop stop-color="#006780"/><stop offset=".38" stop-color="#00a0b6"/><stop offset=".78" stop-color="#28d5e3"/><stop offset="1" stop-color="#6cebf3"/>
+    </linearGradient>
+    <linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="315" y1="696" x2="866" y2="750">
+      <stop stop-color="#009ab1"/><stop offset=".38" stop-color="#14dce5"/><stop offset=".61" stop-color="#14d7df"/><stop offset="1" stop-color="#008da3"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00f0f3"/><stop offset="1" stop-color="#00d6e3"/>
+    </linearGradient>
+  </defs>
+  <!-- A continuous folded ribbon: the front left stroke, rear right stroke, and wave crossbar. -->
+  <path fill="url(#left-ribbon)" d="M310 730 C294 695 303 665 326 619 L486 305 C526 232 568 185 626 185 C693 185 731 239 768 307 L795 354 C781 331 759 313 727 306 C681 294 626 330 587 373 C535 421 499 512 448 603 C389 618 336 665 310 730 Z"/>
+  <path fill="url(#right-ribbon)" d="M587 373 C626 330 681 294 727 306 C759 313 781 331 795 354 L923 605 C951 660 967 716 931 754 C909 778 877 792 847 792 C871 787 876 773 866 746 C861 732 853 714 843 692 L715 452 C672 373 632 350 587 373 Z"/>
+  <path fill="url(#wave)" d="M310 730 C333 659 415 594 493 597 C581 596 681 660 757 685 C796 699 824 701 843 692 C857 720 868 743 870 760 C875 787 859 798 831 791 C812 787 796 781 781 774 L678 720 C632 696 601 691 565 707 C517 726 466 768 424 782 C375 800 333 777 310 730 Z"/>
+  <circle cx="625" cy="513" r="45" fill="url(#core)"/>
+</svg>

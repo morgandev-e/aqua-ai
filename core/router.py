@@ -73,6 +73,11 @@ EXAMPLES = {
         "help me write",
         "why is",
         "how do i",
+        "describe your logo",
+        "what does your logo look like",
+        "what are the aqua brand colors",
+        "explain the aqua brand and wordmark",
+        "describe the aqua logo",
     ],
 }
 

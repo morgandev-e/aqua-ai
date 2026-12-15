@@ -15,6 +15,17 @@ TRIGGER = re.compile(
     r"preferences?|aqua core|project|working on|to-?do|what'?s left)\b",
     re.I,
 )
+BRAND = re.compile(
+    r"\b(logo|logos|brand\w*|wordmark|favicon|lockup|ribbon mark|visual identity|"
+    r"(?:your|aqua'?s?) colou?rs?|colou?r palette|what do you look like)\b",
+    re.I,
+)
+PLAN_INSTRUCTION = ("When asked about Morgan's plan, status or what's next, answer "
+                    "from this handoff in short plain language (at most 90 words). Do not invent progress.")
+BRAND_INSTRUCTION = ("The user is asking about Aqua's logo or brand. Answer from the brand section above in plain "
+                     "language (at most 120 words): name the parts (ribbon A, left leg, right leg, wave crossbar, "
+                     "core dot, wordmark), give the exact hex colors from it, and add the usage rules when asked. "
+                     "Do not invent details that are not in it.")
 STOP = {"a", "an", "the", "and", "or", "of", "to", "for", "is", "are", "what", "whats", "s", "my",
         "me", "i", "you", "your", "it", "in", "on", "do", "does", "how", "with", "about", "aqua"}
 
@@ -36,14 +47,30 @@ def load(path=PATH):
     return len(sections)
 
 
+def brand_section():
+    return next((b for t, b in SECTIONS if t.lower().startswith("brand")), "")
+
+
+def is_brand(question):
+    return bool(brand_section()) and bool(BRAND.search(question or ""))
+
+
 def relevant(question):
-    return bool(BRIEF) and bool(TRIGGER.search(question or ""))
+    return is_brand(question) or (bool(BRIEF) and bool(TRIGGER.search(question or "")))
+
+
+def instruction(question):
+    """The answering instruction that goes with context(question)."""
+    return BRAND_INSTRUCTION if is_brand(question) else PLAN_INSTRUCTION
 
 
 def context(question, limit=3200):
     """Handoff excerpt for a model role: the quick brief plus the best-matching section."""
     if not relevant(question):
         return ""
+    if is_brand(question):
+        return ("Aqua brand and logo (AQUA_HANDOFF.md 'Brand and logo' section, loaded at startup; "
+                "authoritative; reference image assets/brand/aqua-logo-official.png):\n" + brand_section())[:limit]
     terms = set(re.findall(r"[a-z0-9]+", question.lower())) - STOP
     best, score = None, 0
     for title, body in SECTIONS:

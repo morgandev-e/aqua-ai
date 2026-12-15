@@ -906,8 +906,7 @@ def work(name, kind, body, inputs, model, mode, stop):
     brief = handoff.context(body)
     if brief:
         # Morgan's plan/status questions are answered from the handoff loaded at startup.
-        role += ("\n\n" + brief + "\n\nWhen asked about Morgan's plan, status or what's next, answer "
-                 "from this handoff in short plain language (at most 90 words). Do not invent progress.")
+        role += "\n\n" + brief + "\n\n" + handoff.instruction(body)
     limit = {"Surge": 48, "Deep": 96, "Aqua": 128}[mode]
     if brief:
         limit = max(limit, 400)  # room for a grounded plan summary; general caps are fixed in step 2

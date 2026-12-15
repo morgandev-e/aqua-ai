@@ -13,7 +13,7 @@ function installCoreChat({call,unlocked,unlock,reconnect,record,inspect,allowed,
       dialog.setAttribute('aria-labelledby','coreTitle');
       const form=node('form'),heading=node('h2',title);
       heading.id='coreTitle';
-      const logo=node('img');logo.src='aqua.svg';logo.alt='';
+      const logo=node('img');logo.alt='';if(password){logo.src='assets/brand/aqua-lockup-512.png';logo.alt='Aqua';logo.className='brand-lockup'}else logo.src='aqua.svg';
       form.append(logo,heading,node('p',description));
       if(preview)form.append(node('pre',preview));
       const field=node('input');
