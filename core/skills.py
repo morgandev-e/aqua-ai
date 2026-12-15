@@ -37,6 +37,7 @@ import validation_lab
 import strategy_lab
 import capabilities
 import handoff
+import live_data
 import visuals
 from router import capability, classify, validate
 
@@ -908,7 +909,9 @@ def work(name, kind, body, inputs, model, mode, stop):
     # visual is returned as-is and review/revise must not rewrite it.
     if name in ("review", "revise") and visuals.is_visual(inputs.get("answer", "")):
         return visuals.passthrough(name, inputs)
-    if name == "answer" and kind == "answer" and not inputs and visuals.usable(model) and not handoff.context(body):
+    # Public deploy only (AQUA_LIVE_TOOLS=1): one live lookup (quote, odds or web search) grounds the answer.
+    live = live_data.context(body) if name == "answer" and kind == "answer" and not inputs else ""
+    if name == "answer" and kind == "answer" and not inputs and not live and visuals.usable(model) and not handoff.context(body):
         shown = visuals.maybe(body, model, stop)
         if shown:
             return shown
@@ -923,6 +926,8 @@ def work(name, kind, body, inputs, model, mode, stop):
         else body[:4000] + "\n" + "\n".join(k + ": " + v[:6000] for k, v in inputs.items())  # review/revise see the whole draft
     )
     role = roles[name]
+    if live:
+        role += "\n\n" + live + "\n\n" + live_data.INSTRUCTION
     brief = handoff.context(body)
     if brief:
         # Morgan's plan/status questions are answered from the handoff loaded at startup.

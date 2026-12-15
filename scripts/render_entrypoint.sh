@@ -17,7 +17,7 @@ if [ -n "${AQUA_GROQ_KEY:-}" ]; then
 fi
 if [ -n "${AQUA_OPENROUTER_KEY:-}" ]; then ARGS+=(--provider "openrouter,${AQUA_OPENROUTER_MODEL:-nvidia/nemotron-3.5-super-vl:free},text+reasoning+code"); fi
 present=""
-for v in AQUA_ADMIN_CODE FIREBASE_SERVICE_ACCOUNT_JSON AQUA_GEMINI_KEY AQUA_GROQ_KEY AQUA_OPENROUTER_KEY; do
+for v in AQUA_ADMIN_CODE FIREBASE_SERVICE_ACCOUNT_JSON AQUA_GEMINI_KEY AQUA_GROQ_KEY AQUA_OPENROUTER_KEY AQUA_TAVILY_KEY AQUA_FINNHUB_KEY AQUA_ALPHAVANTAGE_KEY AQUA_ODDS_KEY; do
   if [ -n "${!v:-}" ]; then present="$present $v"; fi
 done
 echo "Secrets present:$present"
