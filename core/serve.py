@@ -9,7 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from providers import configured
-from runtime import LocalModel, Runtime, Store
+from runtime import LocalModel, RunLimitError, Runtime, Store, storage
 from skills import plan
 
 from catalog import ROOT
@@ -136,18 +136,33 @@ class Handler(BaseHTTPRequestHandler):
                 result = rt.snapshot(key)
             else:
                 raise ValueError
+        except RunLimitError as error:
+            # a full store is never silent: the UI shows this exact, key-free message
+            return self.reply(409, json.dumps({"error": str(error), "code": "run_limit", "storage": storage(rt.store.count())}).encode())
         except (ValueError, KeyError, TypeError, RecursionError, OverflowError):
             return self.reply(400)
         self.reply(200, json.dumps(result).encode())
 
 
-def server(path, port, model=None, web=False, adapters=(), *, store=None, bind="127.0.0.1", token=None, host=None, origin=None, handler=Handler):
+KEY_NAMES = ("GEMINI", "GROQ", "OPENROUTER", "TAVILY", "FINNHUB", "ALPHAVANTAGE", "ODDS")
+
+
+def map_keys(env=os.environ):
+    """Use Morgan's <NAME>_API_KEY variables as Aqua's AQUA_<NAME>_KEY, in this process only.
+    Values are never printed, logged or written; returns the names that are available."""
+    for name in KEY_NAMES:
+        if not env.get("AQUA_" + name + "_KEY") and env.get(name + "_API_KEY"):
+            env["AQUA_" + name + "_KEY"] = env[name + "_API_KEY"]
+    return [n for n in KEY_NAMES if env.get("AQUA_" + n + "_KEY")]
+
+
+def server(path, port, model=None, web=False, adapters=(), fallback=False, retry=False, *, store=None, bind="127.0.0.1", token=None, host=None, origin=None, handler=Handler):
     """Defaults are the private local pilot. serve_space.py passes its own store, bind address, public host and admin code."""
     http = ThreadingHTTPServer((bind, port), handler)
     http.host = host or "127.0.0.1:" + str(http.server_port)
     http.origin = origin or "http://" + http.host
     http.token = token or secrets.token_urlsafe(32)
-    http.runtime = Runtime(store or Store(path), LocalModel(model), web=web, adapters=adapters)
+    http.runtime = Runtime(store or Store(path), LocalModel(model), web=web, adapters=adapters, fallback=fallback, retry=retry)
     return http
 
 
@@ -157,11 +172,14 @@ if __name__ == "__main__":
     parser.add_argument("--provider", action="append", default=[], metavar="NAME,MODEL,CAPS")
     parser.add_argument("--model")
     parser.add_argument("--port", type=int, default=3741)
+    parser.add_argument("--fallback", action="store_true", help="offer the other configured providers as approved fallbacks")
+    parser.add_argument("--retry", action="store_true", help="offer up to 2 approved retries on rate limits / 5xx / timeouts")
     args = parser.parse_args()
+    print("Keys available:", ", ".join(map_keys()) or "none", flush=True)
     os.umask(0o077)
     folder = Path.home() / ".aqua-core"
     folder.mkdir(mode=0o700, exist_ok=True)
-    http = server(folder / "runs.db", args.port, args.model, args.web, configured(args.provider))
+    http = server(folder / "runs.db", args.port, args.model, args.web, configured(args.provider), args.fallback, args.retry)
     print(
         "Open http://" + http.host + "/ and unlock with this temporary code:",
         http.token,

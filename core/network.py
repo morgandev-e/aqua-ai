@@ -21,13 +21,48 @@ class NoRedirect(http.HTTPRedirectHandler):
 meter = ContextVar("meter", default=None)
 
 
-def transfer(url, stop, payload=None, headers=None):
+class RemoteError(ValueError):
+    """A remote call failed. The message carries the real cause (HTTP status, provider reason,
+    timeout) with anything key-like redacted; never request headers or credentials."""
+
+    def __init__(self, message, status=None, retry_after=None):
+        super().__init__(message)
+        self.status, self.retry_after = status, retry_after
+
+
+KEYLIKE = re.compile(r"(AIza[0-9A-Za-z_\-]{8,}|gsk_[0-9A-Za-z]{8,}|sk-[0-9A-Za-z_\-]{8,}|Bearer\s+\S+|key=[^&\s]+|[A-Za-z0-9_\-]{32,})")
+
+
+def redact(text):
+    return KEYLIKE.sub("[redacted]", str(text))
+
+
+def _reason(err):
+    """Short provider reason from an HTTP error body (JSON error.message), redacted."""
+    try:
+        body = json.loads(err.read(20000) or b"{}")
+    except Exception:
+        return ""
+    e = body.get("error") if isinstance(body, dict) else None
+    msg = ""
+    if isinstance(e, dict):
+        msg = e.get("message") or e.get("status") or e.get("code") or ""
+        raw = (e.get("metadata") or {}).get("raw") if isinstance(e.get("metadata"), dict) else None
+        if isinstance(raw, str) and len(str(msg)) < 40:
+            msg = str(msg) + " (" + raw + ")"
+    elif isinstance(e, str):
+        msg = e
+    text = redact(" ".join(str(msg).split()))
+    return text if len(text) <= 220 else text[:220].rsplit(" ", 1)[0] + "…"
+
+
+def transfer(url, stop, payload=None, headers=None, budget=12):
     if stop():
         raise InterruptedError
     start = time.monotonic()
     sample = dict(host=urlsplit(url).hostname, started=time.time(), status="failed")
     try:
-        data = _send(url, stop, payload, headers)
+        data = _send(url, stop, payload, headers, **({"budget": budget} if budget != 12 else {}))
         sample["status"] = "received"
         if payload and isinstance(data, dict):
             metrics = data.get("usageMetadata") or data.get("usage") or {}
@@ -44,7 +79,7 @@ def transfer(url, stop, payload=None, headers=None):
             meter.get()(sample)
 
 
-def _send(url, stop, payload, headers):
+def _send(url, stop, payload, headers, budget=12):
     if stop():
         raise InterruptedError
     req = http.Request(
@@ -56,24 +91,38 @@ def _send(url, stop, payload, headers):
             **(headers or {}),
         },
     )
-    end = time.monotonic() + 12
+    # model calls get a longer budget (long answers); everything else keeps the 12 s cap
+    end = time.monotonic() + budget
     try:
-        with http.build_opener(NoRedirect()).open(req, timeout=8) as response:
+        with http.build_opener(NoRedirect()).open(req, timeout=8 if budget <= 12 else budget) as response:
             if response.status != 200 or response.url != url:
-                raise ValueError
+                raise RemoteError("unexpected HTTP %s or redirect" % response.status, response.status)
             data = bytearray()
             while True:
                 if stop():
                     raise InterruptedError
                 if time.monotonic() > end or len(data) > 600000:
-                    raise ValueError
+                    raise RemoteError("response exceeded the %g s / 600 KB limit" % budget)
                 chunk = response.read1(16384)
                 if not chunk:
                     break
                 data.extend(chunk)
             return json.loads(data)
-    except InterruptedError:
+    except (InterruptedError, RemoteError):
         raise
+    except http.HTTPError as err:
+        reason = _reason(err)
+        raise RemoteError("HTTP %s %s%s" % (err.code, err.reason or "", (": " + reason) if reason else ""),
+                          err.code, err.headers.get("Retry-After") if err.headers else None) from None
+    except TimeoutError:
+        raise RemoteError("timed out after %g s" % (8 if budget <= 12 else budget)) from None
+    except http.URLError as err:
+        reason = getattr(err, "reason", "")
+        if isinstance(reason, TimeoutError) or "timed out" in str(reason):
+            raise RemoteError("timed out after %g s" % (8 if budget <= 12 else budget)) from None
+        raise RemoteError("connection failed: " + redact(reason)[:80]) from None
+    except json.JSONDecodeError:
+        raise RemoteError("response was not valid JSON") from None
     except Exception:
         raise ValueError("Remote request failed or exceeded limits.") from None
 

@@ -91,7 +91,7 @@ const OfficeMap = (() => {
   // Radial tree for the network view: data-driven from the registry, any number of departments and any
   // depth (department -> sub-department -> ... -> rooms -> stations). Each subtree gets angular space in
   // proportion to its size, so siblings never overlap; deeper levels sit on outer rings.
-  function radialTree(rootId,kids,cx,cy,R1,{sx=1.25,gap=.45,decay=.58,start=-Math.PI/2,sort}={}){
+  function radialTree(rootId,kids,cx,cy,R1,{sx=1.25,gap=.32,decay=.5,start=-Math.PI/2,sort,even=.5}={}){
     const weight=new Map(),pos=new Map();
     const list=id=>{const k=kids(id).slice();return sort?k.sort(sort):k};
     const weigh=(id,d)=>{let s=0;const k=list(id);for(const c of k)s+=weigh(c.id,d+1);s=Math.max(k.length?s:1,d===1?2:1);weight.set(id,s);return s};
@@ -100,10 +100,15 @@ const OfficeMap = (() => {
     pos.set(rootId,{x:cx,y:cy,depth:0,angle:0});
     const place=(id,a0,a1,d)=>{
       const k=list(id);if(!k.length)return;
-      const total=k.reduce((sum,c)=>sum+weight.get(c.id),0);
+      // top level: blend equal and proportional shares so majors spread evenly around Aqua Core
+      const share=c=>d===0?(1-even)*weight.get(c.id)+even*avg:weight.get(c.id);
+      const avg=k.reduce((sum,c)=>sum+weight.get(c.id),0)/k.length;
+      const total=k.reduce((sum,c)=>sum+share(c),0);
+      // the first major sits centred on the start angle (top), so no two captions straddle it side by side
+      if(d===0){const f=(a1-a0)*share(k[0])/total/2;a0-=f;a1-=f}
       let a=a0;
       k.forEach((c,i)=>{
-        const span=(a1-a0)*weight.get(c.id)/total,mid=a+span/2;
+        const span=(a1-a0)*share(c)/total,mid=a+span/2;
         // stagger crowded sibling rows onto two sub-rings so their labels have room
         const r=radius(d+1)+(d>=1&&k.length>3&&!kids(c.id).length?(i%2)*R1*gap*Math.pow(decay,d)*.5:0);
         pos.set(c.id,{x:cx+Math.cos(mid)*r*sx,y:cy+Math.sin(mid)*r,depth:d+1,angle:mid});
@@ -120,8 +125,8 @@ const OfficeMap = (() => {
     if(mode==='network'){
       const ids=new Set(nodes.map(n=>n.id));
       const kids=id=>AquaOffice.children(id).filter(n=>ids.has(n.id));
-      const sx=1.25,R1=.27*Math.min(h,w/sx);
-      const pos=radialTree('core',kids,w/2,h/2,R1,{sx,start:-Math.PI/2+.13,sort:(a,b)=>a.parentId==='core'?rank(a.id)-rank(b.id):a.sortOrder-b.sortOrder});
+      const sx=1.25,R1=.33*Math.min(h,w/sx);
+      const pos=radialTree('core',kids,w/2,h/2,R1,{sx,start:-Math.PI/2,sort:(a,b)=>a.parentId==='core'?rank(a.id)-rank(b.id):a.sortOrder-b.sortOrder});
       for(const p of pos.values())if(!Number.isFinite(p.x+p.y))throw Error('Invalid map coordinates');
       return pos;
     }
@@ -259,7 +264,11 @@ const OfficeMap = (() => {
       }
       painted={x,y,scale};
       world.style.transform='translate3d(0,0,0)';
-      lines.setAttribute('viewBox',[-x/scale,-y/scale,w/scale,h/scale].join(' '));
+      // Network view: the SVG routes are faint hit targets under the canvas strings. Re-rasterising them on every
+      // frame of a zoom was the main cause of stutter, so they sit out while the camera moves and return when it settles.
+      const moving=mode==='network'&&(shown.x!==camera.x||shown.y!==camera.y||shown.scale!==camera.scale);
+      viewport.classList.toggle('cam-moving',moving);
+      if(!moving)lines.setAttribute('viewBox',[-x/scale,-y/scale,w/scale,h/scale].join(' '));
       const rs=scale/fit.scale; // zoom relative to the whole-map fit
       viewport.classList.toggle('rooms',rs>=2.55);
       viewport.classList.toggle('stations',rs>=8);
@@ -270,8 +279,9 @@ const OfficeMap = (() => {
         const outside=px<-130||px>w+130||py<-130||py>h+130;
         el.style.visibility=outside?'hidden':'';
         if(!outside){
-          el.style.left=px+'px';
-          el.style.top=py+'px';
+          // composited move (the CSS translate property) instead of left/top: no layout pass per frame while zooming
+          if(el.style.left!=='0px'){el.style.left='0px';el.style.top='0px'}
+          el.style.translate=px.toFixed(2)+'px '+py.toFixed(2)+'px';
         }
       }
       // Declutter neighboring labels while keeping the geometry visible.
@@ -324,7 +334,12 @@ const OfficeMap = (() => {
         const p=positions.get(node.id);
         el.style.left=p.x+'px';
         el.style.top=p.y+'px';
-        if(mode==='network'&&hubPoint)el.dataset.side=p.x<hubPoint.x-1?'left':'right';
+        if(mode==='network'&&hubPoint){
+          el.dataset.side=p.x<hubPoint.x-1?'left':'right';
+          // majors on the flanks put their caption outward, beside the node, so stacked neighbours never collide
+          const dx=p.x-hubPoint.x,dy=p.y-hubPoint.y;
+          el.dataset.flank=node.kind==='Department'&&Math.abs(dy)<Math.abs(dx)*.62?el.dataset.side:'';
+        }
 
       }
       const lanes=new Map();
@@ -386,7 +401,17 @@ const OfficeMap = (() => {
       let size=node.kind==='Core'?1:node.kind==='Department'?Math.max(3,(h-180)/(164*unit)):node.kind==='Station'||options.children(node.id).length?14:6;
       if(WORLD!==1){
         if(node.kind==='Core'){Object.assign(camera,fit);atFit=true;world.classList.add('easing');queue();return}
-        size*=unit/wide;atFit=false;
+        atFit=false;
+        // radial tree: frame the node together with its whole subtree (any depth)
+        let x0=p.x,y0=p.y,x1=p.x,y1=p.y,stack=[...options.children(node.id)];
+        while(stack.length){const n=stack.pop(),q=positions.get(n.id);if(q){x0=Math.min(x0,q.x);y0=Math.min(y0,q.y);x1=Math.max(x1,q.x);y1=Math.max(y1,q.y)}stack.push(...options.children(n.id))}
+        if(x1>x0||y1>y0){
+          size=Math.min(22*fit.scale,Math.max(fit.scale*1.3,Math.min((w-160)/(x1-x0+170),(h-190)/(y1-y0+120))));
+          world.classList.add('easing');
+          Object.assign(camera,{scale:size,x:w/2-(x0+x1)/2*size,y:h/2-(y0+y1)/2*size});
+          queue();return;
+        }
+        size*=unit/wide;
       }
       world.classList.add('easing');
       Object.assign(camera,{scale:size,x:w/2-p.x*size,y:h/2-p.y*size});

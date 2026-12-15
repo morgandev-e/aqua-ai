@@ -48,7 +48,7 @@ class HandoffTests(unittest.TestCase):
         m = Capture()
         skills.work("answer", "answer", "Explain compound interest simply", {}, m, "Surge", lambda: False)
         self.assertNotIn("AQUA_HANDOFF", m.roles[0])
-        self.assertEqual(m.limits[0], 48)
+        self.assertEqual(m.limits[0], 512)  # Surge answer cap (fixes phase)
         self.assertEqual(handoff.context("2+2"), "")
 
     def test_no_secret_values_in_handoff(self):

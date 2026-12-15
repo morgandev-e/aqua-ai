@@ -33,7 +33,13 @@ class DeviceTests(unittest.TestCase):
         self.assertEqual(status,200)
         return json.loads(body)["token"],code
     def test_tls_and_allowlist(self):
-        self.assertEqual(self.context.minimum_version,ssl.TLSVersion.TLSv1_2)
+        # The server's own context must require TLS 1.2+ (the client default context's minimum
+        # depends on the OS crypto policy, e.g. MINIMUM_SUPPORTED on OpenSSL 3.5, so check the server).
+        self.assertEqual(self.http.socket.context.minimum_version,ssl.TLSVersion.TLSv1_2)
+        import socket
+        with socket.create_connection(("127.0.0.1",self.http.server_port),timeout=5) as raw:
+            with self.context.wrap_socket(raw,server_hostname="127.0.0.1") as tls:
+                self.assertIn(tls.version(),("TLSv1.2","TLSv1.3"))
         self.assertIn(b'data-remote="1"',self.request("/")[1])
         self.assertEqual(self.request("/core/serve.py")[0],404)
         self.assertEqual(self.request("/",host="evil.example")[0],403)

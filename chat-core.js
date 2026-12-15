@@ -100,7 +100,8 @@ function installCoreChat({call,unlocked,unlock,reconnect,record,inspect,allowed,
       const web=plan.kind==='web', publicWeb=plan.kind==='public_web';
       const ok=await ask(publicWeb?'Search public web?':web?'Search Crossref?':'Send to '+plan.destination+'?',
         (publicWeb?'Send only this public query to Brave Search (api.search.brave.com). Search-index snippets only; charges may apply.':web?'Search publication metadata and check up to three DOI records at api.crossref.org.':
-        'Send this message and any generated drafts to the selected provider for '+plan.capability+'. Provider charges may apply.')+
+        'Send this message and any generated drafts to the selected provider for '+plan.capability+'. Provider charges may apply.'+(plan.visualTools&&plan.visualTools.length?' If a chart would help, Aqua may also use: '+plan.visualTools.join(', ')+' (only the data topic is sent), with up to 3 more requests to the same provider.':''))+
+        (plan.fallbacks&&plan.fallbacks.length?' If it fails, Aqua may instead send it to these free models only: '+plan.fallbacks.join(', ')+'.':'')+(plan.retries?' A rate-limited or failed request may be retried up to '+plan.retries+' times.':'')+
         ' Up to '+plan.calls+' requests. No previous messages or files. Approval expires in 90 seconds.',
         'Allow once',plan.payload);
       if(!ok)return null;
@@ -142,11 +143,12 @@ function installCoreChat({call,unlocked,unlock,reconnect,record,inspect,allowed,
         message.activity=run.events.map(e=>({kind:['web','public_web'].includes(run.kind)?'web':'tool',title:e.role,
           detail:[e.status,e.room,e.destination,e.ms!=null?e.ms+' ms':''].filter(Boolean).join(' · ')}));
         if(!job.temporary)message.coreRun=key;
+        if(run.answered_by&&run.answered_by.text)message.answeredBy={text:String(run.answered_by.text).slice(0,300)};
         if(run.state!=='complete')throw Error(run.error||'Run '+run.state+'.');
         if(run.kind==='project'){
           message.text='Your offline calculator is ready. It supports addition, subtraction, multiplication and division.';
           if(job.temporary)message.text+='\n\n'+String.fromCharCode(96).repeat(3)+'html\n'+run.result+'\n'+String.fromCharCode(96).repeat(3);
-        }else message.text=run.result;
+        }else{message.text=run.result;window.aquaVisuals?.attach(message)}
         message.coreKind=run.kind;
         message.literal=!['answer','web','public_web','syntax','coding','formula'].includes(run.kind);
       }catch(e){message.error=true;message.text=e.message||'Run unavailable.';if(key&&!job.temporary){message.coreRun=key;message.text+=sync?' Open Synced runs to check the saved run; do not submit it again automatically.':' Open Execution to check the saved run; do not submit it again automatically.'}}
@@ -237,6 +239,7 @@ function installCoreChat({call,unlocked,unlock,reconnect,record,inspect,allowed,
     };
   }
   function controls(message,el,index){
+    window.aquaVisuals?.mount(message,el);
     if(message.coreKind==='document'){
       const previous=chats.find(c=>c.id===active)?.messages[index-1];
       const file=previous?.files?.[0];

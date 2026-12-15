@@ -171,6 +171,7 @@ function messageElement(m,animate=false,index=-1){
  if(assistant){const meta=activityElement(m,codeBlocks);if(meta)el.append(meta)}
  if(m.files?.length){const stack=document.createElement('div');stack.className='message-attachments';for(const f of m.files)stack.append(attachmentTile(f));el.append(stack)}
  if(m.text)el.append(content);
+ if(assistant&&m.answeredBy&&m.answeredBy.text){const note=document.createElement('div');note.className='answered-by';note.textContent=String(m.answeredBy.text);el.append(note)}
  if(assistant)window.aquaCoreChat?.controls(m,el,index);
  if(index>=0){el.tabIndex=0;el.setAttribute('aria-haspopup','menu');const chatId=active;bindContext(el,()=>messageActions(chatId,index,m),assistant?'Response actions':'Message actions')}
  return el;

@@ -43,10 +43,11 @@
     file:'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6',
     layers:'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
     shield:'M12 2 3 6q0 12 9 16 9-4 9-16zM8 12l3 3 5-6',
-    ops:'M4 20V9m8 11V3m8 17v-6'
+    ops:'M4 20V9m8 11V3m8 17v-6',
+    research:'M15 15l6 6M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0'
   };
   function icon(key) {
-    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(icons[key]||icons.layers)+'"/></svg>';  // unknown glyph: generic icon, never d="undefined"
   }
   function button(label, action, glyph, compact=false) {
     const el = document.createElement('button');

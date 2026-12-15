@@ -347,6 +347,12 @@ body.dark .model-option[data-model=Aqua]{--mode-ink:#91d9ff;--mode-tile:#243f50;
 .sync-list{display:grid;gap:10px;margin:12px 0}
 .sync-run{border:1px solid var(--line);border-radius:12px;padding:12px;overflow-wrap:anywhere}
 .sync-run p{font-size:12px;margin:6px 0}.sync-run button{margin-right:8px}.sync-run pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.run-limit{margin:0 0 10px;padding:10px 14px;border:1px solid #d9a21b88;background:#d9a21b1f;color:var(--text);border-radius:12px;font-size:13.5px;line-height:1.45}
+.run-limit[hidden]{display:none}
+.run-limit.full{border-color:#e5484d88;background:#e5484d18}
 
 /* brand lockup: unlock dialog and About page (dark tile, official lockup, never recolored) */
 .core-dialog img.brand-lockup{width:148px;height:148px;border-radius:26px;object-fit:cover;justify-self:center;box-shadow:0 8px 28px #01081933}.about-aqua img.about-lockup{width:168px;height:168px;border-radius:28px;object-fit:cover;box-shadow:0 8px 28px #01081933}
+
+/* free-provider retry/switch note: small and quiet */
+.answered-by{margin:6px 0 0;font-size:11.5px;line-height:1.4;color:var(--muted,#7d8a99);opacity:.85;letter-spacing:.01em}

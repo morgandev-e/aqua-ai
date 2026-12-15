@@ -1,5 +1,6 @@
 """Provider protocol fixtures. Never call a real inference service."""
-import copy,json,unittest
+import copy,json,os,unittest
+os.environ.setdefault("AQUA_VISUALS","off")  # this file counts provider calls exactly; visuals add planning calls
 from unittest.mock import patch
 from providers import ExternalAdapter,ProviderResponseError
 from provider_probe import probe

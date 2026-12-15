@@ -8,7 +8,14 @@ function localWorkspace({stage,text,button,go,allowed,refreshLog}){
   let token=sync?{tag:''}:'',authenticated=false,selected='',timer,epoch=0,events=[],pending=null,latest=null;
   let changingSession=false;
   const ready=()=>enabled&&allowed();
-  const call=createCoreTransport({
+  // every health reply carries the saved-run storage level; refresh it after each saved start too
+  const call=async(op,extra)=>{
+    const data=await transport(op,extra);
+    if(op==='health'&&data&&data.storage&&typeof AquaRunLimit!=='undefined')AquaRunLimit.update(data.storage);
+    if(op==='start'&&!extra?.temporary&&typeof AquaRunLimit!=='undefined')transport('health').then(h=>h&&AquaRunLimit.update(h.storage)).catch(()=>{});
+    return data;
+  };
+  const transport=createCoreTransport({
     cookieAuth:sync,
     getToken:()=>enabled?token:'',
     onLocked:rejected=>{if(token===rejected){token='';authenticated=false;status.textContent='Local runtime locked'}},

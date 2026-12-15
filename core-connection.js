@@ -40,7 +40,13 @@ function createCoreTransport({fetcher=fetch, getToken, onLocked, onStatus=()=>{}
         throw Error(read?'Local Core temporarily unavailable. Check the launcher and reconnect; no command was replayed.':
           'Server unavailable; command outcome is unknown. Check saved runs before repeating it.');
       }
-      if(!response.ok)throw Error('Request rejected. Check the input, active jobs and 100-run limit.');
+      if(response.status===409){
+        // the saved-run store is full: show the launcher's exact message (never a silent or generic failure)
+        let detail=null;try{detail=await response.json()}catch{}
+        if(detail&&typeof detail.storage==='object'&&typeof AquaRunLimit!=='undefined')AquaRunLimit.update(detail.storage);
+        throw Error(typeof detail?.error==='string'&&detail.error.length<300?detail.error:'Saved-run limit reached. Delete old runs in Control Center → Execution to save new chats.');
+      }
+      if(!response.ok)throw Error('Request rejected. Check the input and active jobs.');
       if(cookieAuth&&op==='health'){
         if(typeof data?.sessionTag!=='string'||! /^[0-9a-f]{32}$/.test(data.sessionTag)|| (token.tag&&token.tag!==data.sessionTag)){
           onLocked(token);throw Error('Local session changed. Reconnect with the current terminal code.');

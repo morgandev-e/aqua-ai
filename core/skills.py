@@ -1,4 +1,5 @@
 import ast
+import os
 import collections
 import hashlib
 import json
@@ -36,6 +37,7 @@ import validation_lab
 import strategy_lab
 import capabilities
 import handoff
+import visuals
 from router import capability, classify, validate
 
 from catalog import AGENCY, RECORDS, ROOT
@@ -367,6 +369,16 @@ def plan(request, mode):
     def add(name, *deps):
         tasks[name] = list(deps)
 
+    if (
+        kind == "syntax"
+        and not re.match(r"^(?:python|debug|syntax):", request, re.I)
+        and not coding.requested(request)
+        and re.match(r"\s*(?:please\s+)?(?:write|create|implement|build|make|generate|fix|refactor|rewrite|improve)\b", request, re.I)
+        and re.search(r"\b(?:function|class|script|program|method)\b", request, re.I)
+        and not re.search(r"\b(?:syntax|indent\w*)\b", request, re.I)  # syntax repairs stay local
+    ):
+        # asking for new or fixed code is a model task, not the local syntax checker (fixes phase)
+        kind, body = "answer", request
     if (
         kind in ("syntax", "answer")
         and not re.match(r"^(?:python|debug|syntax):", request, re.I)
@@ -892,22 +904,31 @@ def work(name, kind, body, inputs, model, mode, stop):
             + "\n\nInput SHA-256 · "
             + hashlib.sha256(body.encode()).hexdigest()
         )
+    # Inline visuals (core/visuals.py): the model decides if a chart/table/timeline answers better; a validated
+    # visual is returned as-is and review/revise must not rewrite it.
+    if name in ("review", "revise") and visuals.is_visual(inputs.get("answer", "")):
+        return visuals.passthrough(name, inputs)
+    if name == "answer" and kind == "answer" and not inputs and visuals.usable(model) and not handoff.context(body):
+        shown = visuals.maybe(body, model, stop)
+        if shown:
+            return shown
     roles = {
-        "answer": "You are Aqua, a warm, professional feminine AI assistant. Give concise, honest help. Finance is a specialty; acknowledge uncertainty. For arithmetic return only the number.",
-        "review": "Identify one concrete error or omission in this draft. Do not invent evidence.",
-        "revise": "As Aqua, return a warm, professional, improved answer using the critique. Be explicit about uncertainty.",
+        "answer": "You are Aqua, a warm, professional feminine AI assistant. Give honest, complete help: short for simple questions, thorough for explanations, plans and code (finish every code block). Finance is a specialty; acknowledge uncertainty. When asked for a source or citation, name at least one specific real source with its URL (for example the relevant Wikipedia, encyclopedia, agency or publisher page) and never invent one. For arithmetic return only the number.",
+        "review": "You are Aqua's verifier. Check the draft against the question: list up to 5 concrete errors, omissions, unsupported claims or cut-off parts. If it is correct and complete, reply exactly: NO ISSUES. Do not invent evidence.",
+        "revise": "As Aqua, write the final answer to the question. Keep what is right in the draft, fix every issue in the critique (if it says NO ISSUES, return the draft as is), keep any sources it cites, and be explicit about uncertainty. Return only the final answer; for arithmetic return only the number.",
     }
     context = (
         body
         if not inputs
-        else body[:260] + "\n" + "\n".join(k + ": " + v[:175] for k, v in inputs.items())
+        else body[:4000] + "\n" + "\n".join(k + ": " + v[:6000] for k, v in inputs.items())  # review/revise see the whole draft
     )
     role = roles[name]
     brief = handoff.context(body)
     if brief:
         # Morgan's plan/status questions are answered from the handoff loaded at startup.
         role += "\n\n" + brief + "\n\n" + handoff.instruction(body)
-    limit = {"Surge": 48, "Deep": 96, "Aqua": 128}[mode]
+    # answer token caps per mode; override with AQUA_TOKENS_SURGE / _DEEP / _AQUA
+    limit = int(os.environ.get("AQUA_TOKENS_" + mode.upper(), {"Surge": 512, "Deep": 1024, "Aqua": 2048}[mode]))
     if brief:
-        limit = max(limit, 400)  # room for a grounded plan summary; general caps are fixed in step 2
+        limit = max(limit, 400)  # room for a grounded plan summary
     return model.generate(role, context, limit, stop)

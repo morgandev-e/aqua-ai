@@ -4,7 +4,7 @@ import argparse, json, os, sys, time, unittest, urllib.error, urllib.request, uu
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'core'))
 from firestore_store import FirestoreStore, make_client
-from runtime import Runtime, Store
+from runtime import RUN_LIMIT, Runtime, Store
 import serve_space
 
 CODE = 'test-admin-code-' + 'x' * 20
@@ -110,9 +110,9 @@ class StoreContract(unittest.TestCase):
         FirestoreStore(client).save(run(1))
         self.assertEqual(FirestoreStore(client, log=lambda m: None).count(), 1)
 
-    def test_hundred_run_limit_is_the_runtimes_and_still_applies(self):
+    def test_run_limit_is_the_runtimes_and_still_applies(self):
         client = FakeClient(); store = FirestoreStore(client)
-        for i in range(100): store.save(run(i + 1))
+        for i in range(RUN_LIMIT): store.save(run(i + 1))
         with self.assertRaises(ValueError): Runtime(store).start('calculate: 1+1')
 
     def test_real_runtime_persists_a_finished_run(self):

@@ -2,6 +2,8 @@
 
 from pathlib import Path
 import io, threading, sys, shutil, tempfile
+import os
+os.environ.setdefault("AQUA_VISUALS", "off")  # this file counts provider calls exactly; visuals add planning calls
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "core"))
 from serve import server

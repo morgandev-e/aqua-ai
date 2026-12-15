@@ -1,5 +1,7 @@
 """Offline acceptance cases. External protocols are exercised only through fakes."""
 
+import os
+os.environ.setdefault("AQUA_VISUALS", "off")  # these cases count provider calls; visuals add planning calls
 from runtime_test import finish
 from unittest.mock import patch
 import json, random, unittest

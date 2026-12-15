@@ -5,7 +5,7 @@
 const AquaFlow=(()=>{
   const TAU=Math.PI*2;
   const NEON={intelligence:'#00e5ff',research:'#4d7cff',design:'#b45cff',engineering:'#3dff8b',
-    quality:'#ffc23d',debug:'#ff3b5c',operations:'#ff8a2a',security:'#ff4fd8',tools:'#a6ff3d',
+    quality:'#ffc23d',debug:'#ff4d6d',operations:'#ff8a2a',security:'#ff4fd8',tools:'#a6ff3d',
     documents:'#5cf2d6',creation:'#ff6fa8',knowledge:'#9b8cff',core:'#3ff6ff'};
   function soften(hex){
     let r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;
@@ -17,10 +17,13 @@ const AquaFlow=(()=>{
     return '#'+f(h+1/3)+f(h)+f(h-1/3);
   }
   for(const k of Object.keys(NEON))NEON[k]=soften(NEON[k]);
-  const MAGENTA=soften('#d24fe0'),ORANGE=soften('#ff9a3d'),CYAN=NEON.core;
+  // v3 calm palette: monochrome silver structure, one muted aqua accent (Aqua Core + live work), muted sand for failures.
+  const SILVER='#b3bac2',AQUA='#4cbcc8',SAND='#c4a26b',PAPER='#dde1e5';
+  for(const k of Object.keys(NEON))NEON[k]=SILVER;NEON.core=AQUA;
+  const MAGENTA=SILVER,ORANGE=SILVER,CYAN=AQUA;
   function mix(a,b,t){const c=i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0');return '#'+c(1)+c(3)+c(5)}
   // Any department not in NEON (new ones from the registry, demo hierarchy) gets a stable neon hue from its id.
-  const EXTRA=['#38e8ff','#ff5ec4','#a57bff','#ffb53d','#7dff5a','#ff7a45','#4f8bff','#3dffc8','#ff4f7a','#d6ff3d','#c46bff','#5cd6ff'].map(soften);
+  const EXTRA=['#38e8ff','#ff5ec4','#a57bff','#ffb53d','#7dff5a','#ff7a45','#4f8bff','#3dffc8','#ff4f7a','#d6ff3d','#c46bff','#5cd6ff'].map(()=>SILVER);
   const hashed=new Map();
   function color(dept){
     if(NEON[dept])return NEON[dept];
@@ -36,19 +39,14 @@ const AquaFlow=(()=>{
   const pad=(n,l=2)=>String(n).padStart(l,'0');
   function clock(ms){const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+'.'+pad(d.getMilliseconds(),3)}
   function bytes(n){return n==null?'':n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'}
-  // Glow sprites, one per colour, drawn with additive blending.
+  // Dot sprites, one per colour: a crisp anti-aliased disc (no glow, no gradient, normal blending).
   const sprites=new Map();
   function sprite(hex,hot){
     const key=hex+(hot?'h':'');
     let c=sprites.get(key);
     if(c)return c;
     c=document.createElement('canvas');c.width=c.height=64;
-    const g=c.getContext('2d'),grad=g.createRadialGradient(32,32,0,32,32,32);
-    grad.addColorStop(0,hot?'rgba(255,255,255,1)':hex);
-    grad.addColorStop(hot?.16:.1,hex);
-    grad.addColorStop(.38,hex+'55');
-    grad.addColorStop(1,hex+'00');
-    g.fillStyle=grad;g.fillRect(0,0,64,64);
+    const g=c.getContext('2d');g.fillStyle=hex;g.beginPath();g.arc(32,32,9,0,Math.PI*2);g.fill();
     sprites.set(key,c);return c;
   }
   function cubic(p,t,out){
@@ -123,7 +121,7 @@ const AquaFlow=(()=>{
     const born=performance.now();
     function build(positions){
       const core=positions.get('core');
-      const R=62/(getView().fit||1); // Aqua Core is the big central hub
+      const R=56/(getView().fit||1); // Aqua Core is the big central hub
       const list=departments.filter(d=>positions.get(d.id)).map(d=>{const p=positions.get(d.id);return {d,ang:Math.atan2(p.y-core.y,p.x-core.x)}}).sort((a,b)=>a.ang-b.ang);
       const seg=new Map();
       list.forEach((item,i)=>{
@@ -280,6 +278,7 @@ const AquaFlow=(()=>{
     function nodesOf(id){const set=new Set();for(let n=office.get(resolve(id));n;n=office.get(n.parentId))set.add(n.id);return set}
     function name(id){const n=office.get(resolve(id));if(!n)return 'Aqua Core';if(n.id==='core')return 'Aqua Core';const p=office.get(n.parentId);return p&&p.id!=='core'?(p.kind==='Department'?p.label:p.name)+'/'+n.name:n.label}
     function spawn(kind,e,demoFlag){
+      if(paused)return; // another view is showing: it draws its own particles from the same events
       const from=resolve(e.from?.room||e.from?.dept),to=resolve(e.to?.room||e.to?.dept);
       if(from===to)return;
       const fromDept=topOf(from),toDept=topOf(to);
@@ -290,7 +289,7 @@ const AquaFlow=(()=>{
       const path=route(from,to,k);
       if(!path.length){if(laneDept)release(laneDept,k);return}
       const lens=[];let total=0;for(const s of path){total+=s.len;lens.push(total)}
-      const tone=color(kind==='agent'?agentDept:(to==='core'?fromDept:toDept));
+      const tone=kind==='agent'?AQUA:PAPER; // live work = the one aqua accent; files = plain light dots
       const dur=clamp(total*(kind==='agent'?5.2:4.2),900,kind==='agent'?3200:2600)*(0.85+Math.random()*.3);
       const nodes=nodesOf(from);for(const n of nodesOf(to))nodes.add(n);
       particles.push({kind,path,lens,total,t0:performance.now(),dur,tone,demo:demoFlag,agent:e.agent||'',file:e.file||'',status:e.status||'',
@@ -326,12 +325,15 @@ const AquaFlow=(()=>{
       else if(e.type==='step_end'){finished.add(e.agent);const r=residents.get(e.agent);if(r){r.status=e.status;r.ms=e.ms}}
       else if(e.type==='error'){
         // failures travel to the Debugging department as a red agent comet
-        if(e.live!==false){if(from!==to)spawn('agent',{...e,status:'complete'},demoFlag);burst(geo?.positions.get(to)||geo?.core,'#ff3b5c',1.4)}
+        if(e.live!==false){if(from!==to)spawn('agent',{...e,status:'complete'},demoFlag);burst(geo?.positions.get(to)||geo?.core,SAND,1.4)}
       }
       log(e,demoFlag,from,to);
+      recent.push({e,demoFlag,from,to});if(recent.length>800)recent.splice(0,recent.length-600);
+      for(const fn of listeners){try{fn(e,demoFlag,from,to)}catch(err){console.warn(err)}}
     }
+    const listeners=new Set(),recent=[];let paused=false,external=null;
     // ---- console ----
-    const queue=[];let dropped=0;
+    const queue=[];let dropped=0,lastFlush=0;
     function log(e,demoFlag,from,to){
       if(queue.length>400){dropped++;return}
       queue.push({e,demoFlag,from,to});
@@ -341,7 +343,7 @@ const AquaFlow=(()=>{
       const stick=lines.scrollHeight-lines.scrollTop-lines.clientHeight<24;
       const frag=document.createDocumentFragment();
       let n=0;
-      while(queue.length&&n<8){
+      while(queue.length&&n<24){
         const {e,demoFlag,from,to}=queue.shift();n++;
         const row=el('div','flow-line'+(demoFlag?' demo':''));
         const dept=topOf(e.type==='file_move'&&from!=='core'?from:to!=='core'?to:from);
@@ -426,8 +428,8 @@ const AquaFlow=(()=>{
       const core=live.get('core');let ry=1,rx=1;
       for(const p of live.values()){ry=Math.max(ry,Math.abs(p.y-core.y));rx=Math.max(rx,Math.abs(p.x-core.x))}
       // same footprint as the live map: outer ring (depth 4) lands on the live map's extent
-      const R1=Math.min(ry,rx/1.25)/1.9;
-      demoPos=OfficeMap.radialTree('core',id=>demoTree.children(id),core.x,core.y,R1,{sx:1.25,start:-Math.PI/2+.13});
+      const R1=Math.min(ry,rx/1.25)/1.62;
+      demoPos=OfficeMap.radialTree('core',id=>demoTree.children(id),core.x,core.y,R1,{sx:1.25,start:-Math.PI/2});
       demoFor=live;return demoPos;
     }
     function useTree(t){
@@ -558,8 +560,8 @@ const AquaFlow=(()=>{
     viewport.addEventListener('pointermove',e=>{const b=viewport.getBoundingClientRect();mx=((e.clientX-b.left)/b.width-.5)*2;my=((e.clientY-b.top)/b.height-.5)*2});
     viewport.addEventListener('pointerleave',()=>{mx=my=0});
     // ---- render ----
-    const GLOW=.5;let glowFrame=0;
-    let dpr=1,W=0,H=0,dirty=true,cacheKey='',frame=0,last=performance.now();
+    const GLOW=1;let glowFrame=0; // lit threads render at full resolution: crisp, never blurred
+    let dpr=1,W=0,H=0,dirty=true,cacheKey='',frame=0,last=performance.now(),cacheCam=null;const cssVars={};
     const frameTimes=new Float32Array(120);let fi=0,fcount=0,fps=0,quality=1;
     const tmp={x:0,y:0};
     const textWidths=new Map();
@@ -575,6 +577,7 @@ const AquaFlow=(()=>{
     }
     function tick(now){
       frame=requestAnimationFrame(tick);
+      if(paused){last=now;demoTick(now);if(now-lastHud>250)updateHud(now);glowFrame++;if(now-lastFlush>160){lastFlush=now;flushConsole()}return}
       const dt=Math.min(100,now-last);last=now;
       frameTimes[fi=(fi+1)%120]=dt;fcount=Math.min(120,fcount+1);
       const v=getView();
@@ -585,15 +588,17 @@ const AquaFlow=(()=>{
       demoTick(now);
       const still=reduced.matches;
       pmx+=(mx-pmx)*.08;pmy+=(my-pmy)*.08;
-      const par=still?0:6;
+      const par=0; // no parallax: canvas strings, the logo and the DOM nodes stay locked together (no drift)
       const ox=pmx*par,oy=pmy*par;
       const s=v.scale;
       const X=(x,z)=>v.x+x*s+ox*z,Y=(y,z)=>v.y+y*s+oy*z;
       // semantic zoom levels (fade, never hide)
       const rel=s/(v.fit||1); // zoom relative to "whole map" fit
       const L1=smooth(1.4,2.4,rel),L2=smooth(2.9,4.6,rel),L3=smooth(5,8,rel);
-      viewport.style.setProperty('--room-reveal',(.15+.85*L1).toFixed(3));
-      viewport.style.setProperty('--hub-size',Math.round(clamp(geo.R*2*s,96,380))+'px');
+      // only touch the CSS variables when they change: setting them every frame restyles the whole map subtree
+      const rr=(.15+.85*L1).toFixed(2),hs=Math.round(clamp(geo.R*2*s,96,380))+'px';
+      if(rr!==cssVars.rr){cssVars.rr=rr;viewport.style.setProperty('--room-reveal',rr)}
+      if(hs!==cssVars.hs){cssVars.hs=hs;viewport.style.setProperty('--hub-size',hs)}
       const intro=1,drawing=false;
       // drop idle dynamic fibres (they are recreated on demand; no cap)
       for(const [key,f] of fibers){if(!lanes.get(f.dept)?.has(f.k)&&now-f.lastUsed>8000){fibers.delete(key);geo.trunks.delete(key)}}
@@ -602,13 +607,26 @@ const AquaFlow=(()=>{
       if(now-lastStruct>(particles.length>150?(office.rooms.length>400?2000:1000):400))updateStruct(now);
       const key=[v.x.toFixed(1),v.y.toFixed(1),s.toFixed(4),W,H,dpr,focus,geo.version,threadVersion,ox.toFixed(1),oy.toFixed(1)].join('|');
       const t0=performance.now();
-      if(dirty||drawing||key!==cacheKey){cacheKey=key;dirty=false;paintStatic(cctx,v,X,Y,s,L1,L2,intro,now);perf.repaints++}
+      // While the camera moves, the cached structure layer is moved with a GPU transform (exactly the same world->screen
+      // mapping) and only re-rasterised every ~180 ms and once the camera settles; repainting thousands of strings every
+      // frame is what made zooming stutter at demo scale.
+      const sceneKey=[W,H,dpr,focus,geo.version,threadVersion].join('|');
+      if(dirty||drawing||key!==cacheKey){
+        const k=cacheCam?s/cacheCam.s:1;
+        if(!dirty&&cacheCam&&sceneKey===cacheCam.key&&now-cacheCam.t<(office.rooms.length>400?420:220)&&k>.55&&k<1.8){
+          const tx=v.x-cacheCam.x*k,ty=v.y-cacheCam.y*k;
+          cache.style.transform='translate3d('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px,0) scale('+k.toFixed(5)+')';perf.moved=(perf.moved||0)+1;
+        }else{
+          cacheKey=key;dirty=false;paintStatic(cctx,v,X,Y,s,L1,L2,intro,now);perf.repaints++;
+          cacheCam={x:v.x,y:v.y,s,key:sceneKey,t:now};if(cache.style.transform)cache.style.transform='';
+        }
+      }
       perf.static+=performance.now()-t0;
       ctx.setTransform(1,0,0,1,0,0);
       ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
       ctx.clearRect(0,0,canvas.width,canvas.height);
       ctx.setTransform(dpr,0,0,dpr,0,0);
-      ctx.globalCompositeOperation='lighter';
+      ctx.globalCompositeOperation='source-over';
       // lit-thread glow is soft and slow: repaint it every 2nd frame, every 4th under very heavy traffic
       const every=heat.size>500?4:2;
       const paintGlow=(glowFrame++%every)===0||still;
@@ -617,7 +635,7 @@ const AquaFlow=(()=>{
       if(paintGlow){
       const ctx=gctx;
       ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,glow.width,glow.height);
-      ctx.setTransform(dpr*GLOW,0,0,dpr*GLOW,0,0);ctx.globalCompositeOperation='lighter';
+      ctx.setTransform(dpr*GLOW,0,0,dpr*GLOW,0,0);ctx.globalCompositeOperation='source-over';
       // dynamic fibres Aqua Core opened for extra concurrent agents: they draw themselves outwards
       ctx.lineCap='round';ctx.lineWidth=1.2;
       for(const f of fibers.values()){
@@ -642,8 +660,7 @@ const AquaFlow=(()=>{
         ctx.strokeStyle=tone;
         ctx.beginPath();ctx.moveTo(X(p[0],h.seg.z0),Y(p[1],h.seg.z0));
         ctx.bezierCurveTo(X(p[2],h.seg.z0),Y(p[3],h.seg.z0),X(p[4],h.seg.z1),Y(p[5],h.seg.z1),X(p[6],h.seg.z1),Y(p[7],h.seg.z1));
-        if(heat.size<120){ctx.globalAlpha=.16*h.value*dim;ctx.lineWidth=5;ctx.stroke()}
-        ctx.globalAlpha=.85*h.value*dim*load;ctx.lineWidth=1.8;ctx.stroke();
+        ctx.strokeStyle=PAPER;ctx.globalAlpha=.7*h.value*dim*load;ctx.lineWidth=1.1;ctx.stroke();
         h.value*=decay;
       }
       }else active=heat.size;
@@ -668,7 +685,7 @@ const AquaFlow=(()=>{
           if(j===n)ctx.moveTo(x,y);else ctx.lineTo(x,y);
           if(!j){p.sx=x;p.sy=y}
         }
-        ctx.strokeStyle=p.tone;ctx.lineWidth=agent?2.4:1.4;ctx.globalAlpha=(agent?.55:.45)*dim;ctx.stroke();
+        ctx.strokeStyle=p.tone;ctx.lineWidth=agent?1.4:1;ctx.globalAlpha=(agent?.55:.45)*dim;ctx.stroke();
         const r=agent?10:5.5;
         ctx.globalAlpha=dim;
         ctx.drawImage(sprite(p.tone,true),p.sx-r,p.sy-r,r*2,r*2);
@@ -693,11 +710,12 @@ const AquaFlow=(()=>{
         if(t>=1){b.alive=false;continue}
         const x=X(b.x,.8),y=Y(b.y,.8),r=(4+15*easeOutExpo(t))*b.size;
         ctx.globalAlpha=(1-t)*(1-t)*.85;
-        ctx.drawImage(sprite(b.tone,true),x-r*.6,y-r*.6,r*1.2,r*1.2);
-        ctx.strokeStyle=b.tone;ctx.lineWidth=1.4;
+        ctx.globalAlpha*=.6;ctx.strokeStyle=b.tone;ctx.lineWidth=1;
         ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();
-        if(bursts.length<120||b.size>=1)for(let k=0;k<8;k++){const a=k*TAU/8+b.t0;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.55,y+Math.sin(a)*r*.55);ctx.lineTo(x+Math.cos(a)*r*1.15,y+Math.sin(a)*r*1.15);ctx.stroke()}
+        // (no rays, no sprite: a single fading hairline ring)
       }
+      // Aqua logo: native vector (AquaLogo/Path2D) in the same transform as the strings, pinned to the core point
+      if(typeof AquaLogo!=='undefined'&&geo){ctx.globalAlpha=1;AquaLogo.draw(ctx,X(geo.core.x,0),Y(geo.core.y,0),geo.R*s*1.18)}
       // labels (semantic zoom), collision-culled with a coarse screen grid
       const t1=performance.now();
       ctx.globalCompositeOperation='source-over';
@@ -709,7 +727,7 @@ const AquaFlow=(()=>{
       quality=fps<45?Math.max(.4,quality-.01):Math.min(1,quality+.005);
       hudCount=active;
       if(now-lastHud>100)updateHud(now);
-      if(glowFrame%3===0)flushConsole();
+      if(now-lastFlush>160){lastFlush=now;flushConsole()} // batched: ~6 console updates a second, not 20
       renderPanel(now);
     }
     let hudCount=0,lastHud=0;
@@ -724,8 +742,8 @@ const AquaFlow=(()=>{
       hud.samples.textContent=(demo?samples-realSamples:realSamples).toLocaleString()+(demo?' simulated':'');
       const total=struct.total+fibers.size;
       hud.threads.textContent=hudCount+' / '+total;
-      hud.fps.textContent=fps.toFixed(0);
-      hud.particles.textContent=particles.length+' · '+residents.size+' working';
+      hud.fps.textContent=(paused&&external?external.fps:fps).toFixed(0);
+      hud.particles.textContent=paused&&external?external.particles+' · '+external.view:particles.length+' · '+residents.size+' working';
     }
     function at(p,t,out){
       const d=t*p.total;let i=0;while(i<p.lens.length-1&&p.lens[i]<d)i++;
@@ -734,7 +752,7 @@ const AquaFlow=(()=>{
     }
     function arrive(p){
       const pos=geo.positions.get(p.to);
-      burst(pos,p.kind==='agent'?'#7ffcff':p.tone,p.kind==='agent'?1:.6);
+      burst(pos,p.kind==='agent'?AQUA:p.tone,p.kind==='agent'?1:.6);
       if(p.kind==='agent'){
         if(p.to==='core'||p.status==='complete'||(!p.demo&&finished.has(p.agent))){
           if(p.to==='core'||p.status==='complete')residents.delete(p.agent);
@@ -799,13 +817,13 @@ const AquaFlow=(()=>{
         const x=lastX(l.x,1),y=lastY(l.y,1);
         if(x<-120||x>W+10||y<-10||y>H+10)continue;
         const tone=C(l.room);
-        if(l.kind==='task')put(l.label+' · '+(l.sub?l.sub.slice(0,38)+' · ':'')+l.status,x+6,y,small,l.status==='failed'?'#ff6b80':tone,a);
-        else put(l.label+' '+l.sub,x+5,y,small,'#e9fbff',a*.9);
+        if(l.kind==='task')put(l.label+' · '+(l.sub?l.sub.slice(0,38)+' · ':'')+l.status,x+6,y,small,l.status==='failed'?SAND:tone,a);
+        else put(l.label+' '+l.sub,x+5,y,small,PAPER,a*.9);
       }
       // moving agents (task) and files (name + status) at the closest levels
       for(const p of moving){
         if(p.kind==='agent')put(p.agent+' · '+(p.detail||p.status),p.sx+8,p.sy-9,small,p.tone,L2);
-        else put(p.file+' · '+bytes(p.b)+' · '+p.status,p.sx+6,p.sy-8,small,'#e9fbff',L3);
+        else put(p.file+' · '+bytes(p.b)+' · '+p.status,p.sx+6,p.sy-8,small,PAPER,L3);
       }
     }
     let lastX=x=>x,lastY=y=>y;
@@ -822,20 +840,18 @@ const AquaFlow=(()=>{
     function paintStatic(g,v,X,Y,s,L1,L2,intro,now){
       lastX=X;lastY=Y;lastRel=s/(v.fit||1);
       g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;
-      g.fillStyle='#000';g.fillRect(0,0,cache.width,cache.height);
+      g.fillStyle='#0b0c0e';g.fillRect(0,0,cache.width,cache.height);
       g.setTransform(dpr,0,0,dpr,0,0);
       const cx=X(geo.core.x,0),cy=Y(geo.core.y,0);
       const vg=g.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.7);
       vg.addColorStop(0,'rgba(0,70,90,.22)');vg.addColorStop(.5,'rgba(0,20,40,.08)');vg.addColorStop(1,'rgba(0,0,0,0)');
-      g.fillStyle=vg;g.fillRect(0,0,W,H);
-      g.globalCompositeOperation='lighter';g.lineCap='round';
+      g.globalCompositeOperation='source-over';g.lineCap='round';
       const stroke=(seg,alpha,width,progress=1)=>{
         let p=seg.p;if(progress<1)p=split(p,Math.max(.001,progress));
         const x0=X(p[0],seg.z0),y0=Y(p[1],seg.z0),x3=X(p[6],seg.z1),y3=Y(p[7],seg.z1);
         if(Math.max(x0,x3)<-200&&Math.max(x0,x3)<0||Math.min(x0,x3)>W+200||Math.max(y0,y3)<-200||Math.min(y0,y3)>H+200)return;
         g.beginPath();g.moveTo(x0,y0);
         g.bezierCurveTo(X(p[2],seg.z0),Y(p[3],seg.z0),X(p[4],seg.z1),Y(p[5],seg.z1),x3,y3);
-        g.globalAlpha=alpha*.22;g.lineWidth=width*3.2;g.stroke();
         g.globalAlpha=alpha;g.lineWidth=width;g.stroke();
       };
       const dimOf=seg=>segRelated(seg)?1:.12;
@@ -918,29 +934,18 @@ const AquaFlow=(()=>{
         g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(mxp,myp,x3,y3);g.stroke();
         const rr=1.2+1.6*L2;
         if(l.kind==='file'){g.globalAlpha=.9*a*dim;g.drawImage(sprite(mix(tone,'#ffffff',.35),true),x3-rr*2,y3-rr*2,rr*4,rr*4)}
-        else{g.strokeStyle=l.status==='failed'?'#ff4d66':tone;g.globalAlpha=.85*a*dim;g.lineWidth=1;g.beginPath();g.arc(x3,y3,rr+.6,0,TAU);g.stroke();if(l.running){g.globalAlpha=.7*a*dim;g.drawImage(sprite(tone,false),x3-rr*2.5,y3-rr*2.5,rr*5,rr*5)}}
+        else{g.strokeStyle=l.status==='failed'?SAND:tone;g.globalAlpha=.85*a*dim;g.lineWidth=1;g.beginPath();g.arc(x3,y3,rr+.6,0,TAU);g.stroke();if(l.running){g.globalAlpha=.7*a*dim;g.drawImage(sprite(tone,false),x3-rr*2.5,y3-rr*2.5,rr*5,rr*5)}}
       }
       perfMark('pH');
       // department hubs
       for(const d of departments){
         const p=geo.positions.get(d.id);if(!p)continue;
         const x=X(p.x,.5),y=Y(p.y,.5),tone=color(d.id),dim=focus?(focus.startsWith('agent:')?.3:(nodesOf(focus).has(d.id)?1:.15)):1;
-        g.globalAlpha=.75*dim;g.drawImage(sprite(tone,false),x-30,y-30,60,60);
         if(demo){const r=Math.min(22,7*Math.sqrt(rel));g.strokeStyle=tone;g.globalAlpha=.9*dim;g.lineWidth=1.4;g.beginPath();g.arc(x,y,r,0,TAU);g.stroke();g.globalAlpha=.25*dim;g.fillStyle=tone;g.fill()}
         hit(d.id,x,y,14);
       }
-      // segmented ring core: one arc per department in its neon colour
-      const R=geo.R*s;
-      for(const d of departments){
-        const sg=geo.seg.get(d.id);if(!sg)continue;
-        const tone=color(d.id),dim=focus?(focus.startsWith('agent:')||nodesOf(focus).has(d.id)?1:.18):1;
-        const span=(sg.a1-sg.a0)*clamp(intro*1.1,0,1);
-        g.strokeStyle=tone;
-        g.globalAlpha=.25*dim;g.lineWidth=Math.max(7,R*.2);g.beginPath();g.arc(cx,cy,R,sg.mid-span/2,sg.mid+span/2);g.stroke();
-        g.globalAlpha=.95*dim;g.lineWidth=Math.max(2.5,R*.07);g.beginPath();g.arc(cx,cy,R,sg.mid-span/2,sg.mid+span/2);g.stroke();
-      }
-      g.globalAlpha=.5;g.strokeStyle=NEON.core;g.lineWidth=1;g.beginPath();g.arc(cx,cy,R*.78,0,TAU);g.stroke();
-      g.globalAlpha=.35;g.drawImage(sprite(NEON.core,false),cx-R*.9,cy-R*.9,R*1.8,R*1.8);
+      // Aqua Core: one thin hairline ring; the vector logo is drawn on the live layer exactly at the core point
+      const R=geo.R*s;g.globalAlpha=.32;g.strokeStyle=SILVER;g.lineWidth=1;g.beginPath();g.arc(cx,cy,R*.92,0,TAU);g.stroke();
       perfMark('');pmK='';
       g.globalAlpha=1;g.globalCompositeOperation='source-over';
     }
@@ -951,6 +956,9 @@ const AquaFlow=(()=>{
       for(const n of [canvas,badge,consoleBox,panel,...Object.values(corners)])n.remove();
     }
     const api={setDemo,focus:setFocus,destroy,
+      subscribe:fn=>{listeners.add(fn);return ()=>listeners.delete(fn)},recent:()=>recent.slice(),office:()=>office,
+      setPaused:on=>{on=!!on;if(on===paused)return;paused=on;if(on){for(const p of particles)if(p.laneDept)release(p.laneDept,p.k);particles.length=0;residents.clear()}else dirty=true},
+      get paused(){return paused},report:x=>{external=x},
       inflight:()=>particles.map(p=>({kind:p.kind,id:p.kind==='agent'?p.agent:p.file,from:name(p.from),to:name(p.to),demo:p.demo,run:p.run.slice(0,8)})),
       get demo(){return demo},
       stats:()=>({fps:Math.round(fps*10)/10,particles:particles.length,agents:particles.filter(p=>p.kind==='agent').length,
@@ -958,6 +966,10 @@ const AquaFlow=(()=>{
         threads:struct.total+fibers.size,dynamicThreads:fibers.size,leaves:struct.leaves.length,
         strings:{trunk:Object.fromEntries(struct.trunk),room:Object.fromEntries(struct.room)},
         litThreads:heat.size,perf:Object.fromEntries(Object.entries(perf).map(([k,v])=>[k,Math.round(v*10)/10])),focus,feed:feedState,demo,consoleLines:lines.childElementCount,quality})};
+    if(typeof AquaViews!=='undefined'){
+      const views=AquaViews.mount(viewport,api,{getView,layers:[canvas,cache,glow]});api.views=views;
+      const base=api.destroy;api.destroy=()=>{views.destroy();base()};
+    }
     return api;
   }
   return {mount,NEON,color};

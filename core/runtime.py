@@ -10,8 +10,8 @@ import time
 import uuid
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
-from network import meter, public_query, research
-from providers import LocalModel
+from network import RemoteError, meter, public_query, redact, research
+from providers import Approved, Chain, LocalModel, ProviderError, ProviderResponseError, is_free
 from router import capability, validate
 from skills import MODEL_STEPS, ROLES, plan, work
 import capabilities
@@ -27,6 +27,19 @@ import portfolio_lab
 import validation_lab
 import strategy_lab
 import claim_review
+import visuals
+
+
+RUN_LIMIT = 1000  # saved runs kept in runs.db; nothing is ever deleted automatically
+RUN_WARN = 900    # 90%: the chat and Control Center show a warning from here on
+
+
+class RunLimitError(ValueError):
+    """The saved-run store is full. The message is shown to the user as-is."""
+
+
+def storage(count):
+    return dict(saved=count, limit=RUN_LIMIT, warnAt=RUN_WARN, warning=count >= RUN_WARN, full=count >= RUN_LIMIT)
 
 
 class Store:
@@ -75,8 +88,9 @@ class Store:
 
 
 class Runtime:
-    def __init__(self, store, model=None, dispatch=work, web=False, adapters=()):
-        self.web, self.adapters = web, adapters
+    def __init__(self, store, model=None, dispatch=work, web=False, adapters=(), *, fallback=False, retry=False):
+        # fallback/retry are opt-in launcher flags; both are shown in the approval and bound to its ticket
+        self.web, self.adapters, self.fallback, self.retry = web, adapters, fallback, retry
         self.grants = {}
         self.source_grants = {}
         self.store, self.model, self.dispatch = store, model or LocalModel(), dispatch
@@ -154,6 +168,15 @@ class Runtime:
         elif kind in ("answer", "coding") and (not loaded or external):
             matches = [a for a in self.adapters if required in a.caps]
             if matches and external:
+                # FREE ONLY: retries and switching are offered only when the first provider is free,
+                # and only to free targets (providers.is_free). Anything else is sent once, as before.
+                first_free = is_free(matches[0].provider, matches[0].model)
+                free_others = [m for m in matches[1:] if is_free(m.provider, m.model)]
+                if self.fallback and first_free and free_others:
+                    # shown in the approval: these providers may answer if the first one fails
+                    info.update(fallbacks=[m.label for m in free_others])
+                if self.retry and first_free:
+                    info.update(retries=2)
                 info.update(
                     destination=matches[0].label,
                     payload=body,
@@ -163,6 +186,8 @@ class Runtime:
                 info.update(
                     blocked="No matching model. Load a local GGUF or explicitly configure a server provider."
                 )
+        if kind == "answer" and info["destination"]:
+            info["visualTools"] = visuals.status()  # what Aqua may contact if a chart helps
         if info["destination"]:
             with self.lock:
                 now = time.monotonic()
@@ -175,6 +200,8 @@ class Runtime:
                     hashlib.sha256(request.encode()).digest(),
                     mode,
                     info["destination"],
+                    tuple(info.get("fallbacks", ())),
+                    int(info.get("retries", 0)),
                 )
                 info["ticket"] = ticket
         return info
@@ -194,8 +221,11 @@ class Runtime:
                 ):
                     raise ValueError("Cannot resume this run.")
             else:
-                if not temporary and self.store.count() >= 100:
-                    raise ValueError("Remove an old run first.")
+                if not temporary and self.store.count() >= RUN_LIMIT:
+                    raise RunLimitError(
+                        f"Saved-run limit reached ({RUN_LIMIT} of {RUN_LIMIT}). Delete old runs in "
+                        "Control Center → Execution to save new chats. Nothing was deleted."
+                    )
                 if (
                     mode not in ("Surge", "Deep", "Aqua")
                     or not isinstance(request, str)
@@ -218,6 +248,13 @@ class Runtime:
                     dest = grant[3]
                     if kind in ("answer", "coding"):
                         engine = next(a for a in self.adapters if a.label == dest)
+                        tries = grant[5] if len(grant) > 5 else 0
+                        backups = [a for a in self.adapters if a.label in grant[4]] if len(grant) > 4 else []
+                        if (tries or backups) and is_free(engine.provider, engine.model):
+                            backups = [a for a in backups if is_free(a.provider, a.model)]
+                            if tries:
+                                engine, backups = Approved(engine, tries), [Approved(a, tries) for a in backups]
+                            engine = Chain(engine, backups)
                 if kind == "web" and (not self.web or dest != "api.crossref.org"):
                     raise ValueError("Approve research first.")
                 if kind == "public_web" and (not self.web or not os.getenv("AQUA_BRAVE_KEY") or dest != "api.search.brave.com"):
@@ -299,7 +336,9 @@ class Runtime:
 
     def run(self, r, signal, engine):
         start = time.monotonic()
-        stop = lambda: signal.is_set() or time.monotonic() - start > 60
+        # model answers get 3 minutes (long answers, retries with backoff); local tools keep 60 s
+        budget = 180 if r["kind"] in ("answer", "coding") else 60
+        stop = lambda: signal.is_set() or time.monotonic() - start > budget
         pending = {}
         outputs = r["outputs"]
 
@@ -394,7 +433,11 @@ class Runtime:
                     for name, (future, event) in list(pending.items()):
                         if future not in ready:
                             continue
-                        value = future.result()
+                        try:
+                            value = future.result()
+                        except Exception as exc:
+                            exc.aqua_step = name  # lets the error say which step failed
+                            raise
                         if len(value) > 15000:
                             raise ValueError("Output budget exceeded.")
                         # Expand only when the parser reports a fault.
@@ -433,7 +476,11 @@ class Runtime:
         except Exception as exc:
             state = "failed"
             r["error"] = (
-                str(exc)[:160]
+                # the real cause: provider/model, HTTP status and reason (key-like text is redacted)
+                ((exc.aqua_step.replace("_", " ").capitalize() + " step failed · ") if getattr(exc, "aqua_step", None) else "")
+                + redact(str(exc))[:400]
+                if isinstance(exc, (ProviderError, ProviderResponseError, RemoteError))
+                else str(exc)[:160]
                 if type(exc) == ValueError and not r["model_calls"]
                 else (
                     "The generated function did not pass verification."
@@ -450,6 +497,9 @@ class Runtime:
                     future.cancel()
                     event["status"] = state
                 r.update(state=state, ms=round(r["ms"] + (time.monotonic() - start) * 1000, 2))
+                note = engine.attribution() if hasattr(engine, "attribution") else None
+                if note:  # a retry or provider switch happened: keep it in the run record
+                    r["answered_by"] = note
                 for future, event in pending.values():
                     self.activity.emit("step_end", run=r["id"], agent=event["step"] + "@" + r["id"][:8], role=event["role"],
                                        source=event["room"], target=event["room"], status=state, detail=event["step"])
@@ -475,6 +525,7 @@ class Runtime:
                 providers=[m.label for m in self.adapters],
                 web=self.web,
                 publicWeb=self.web and bool(os.getenv("AQUA_BRAVE_KEY")),
+                storage=storage(self.store.count()),
             )
 
     def snapshot(self, key=None):
