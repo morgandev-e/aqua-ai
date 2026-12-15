@@ -31,8 +31,8 @@ def build(out, api=None):
         shutil.rmtree(out)
     out.mkdir(parents=True)
     config = (ROOT / "config.js").read_text()
-    if api:
-        config = re.sub(r"apiBase\s*:\s*(null|\"[^\"]*\")", 'apiBase: ' + json.dumps(api), config)
+    if api is not None:  # "" forces the not-live build
+        config = re.sub(r"apiBase\s*:\s*(null|\"[^\"]*\")", 'apiBase: ' + (json.dumps(api) if api else 'null'), config)
     base = api_base(config)
     for name in PUBLIC:
         src = ROOT / name

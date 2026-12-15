@@ -221,9 +221,9 @@ class StaticSiteTests(unittest.TestCase):
     def test_not_live_build_and_js_guard(self):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
         import build_pages, shutil, subprocess
-        self.assertIn("apiBase: null", (Path(__file__).resolve().parents[1] / "config.js").read_text())  # not live until Render is
+        self.assertRegex((Path(__file__).resolve().parents[1] / "config.js").read_text(), r'apiBase: (null|"https://[a-z0-9-]+\.onrender\.com")')  # null (not live) or the Render service
         with tempfile.TemporaryDirectory() as d:
-            self.assertEqual(build_pages.build(Path(d) / "site"), "")
+            self.assertEqual(build_pages.build(Path(d) / "site", ""), "")
             html = (Path(d) / "site/index.html").read_text()
             self.assertIn("connect-src 'self';", html)
             self.assertNotIn("onrender.com", html + (Path(d) / "site/config.js").read_text())
