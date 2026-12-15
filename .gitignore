@@ -77,3 +77,6 @@ device_test/*.png
 
 # --- GitHub Pages build output (made by scripts/build_pages.py in CI) ---
 _site/
+
+# --- Personal notes kept on this computer only (not in the public repo) ---
+handoff/ABOUT_ME.txt

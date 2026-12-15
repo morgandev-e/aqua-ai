@@ -1,6 +1,6 @@
 # Aqua: open-source agents, frameworks, models, tools and data APIs
 
-Generated 2026-12-15 (Africa/Nairobi). Full data: catalog.csv (1130 rows). Excluded items with reasons: excluded.csv (182 rows). Re-runnable scripts and raw API responses are in work/.
+Generated 2026-12-15 (UTC+3). Full data: catalog.csv (1130 rows). Excluded items with reasons: excluded.csv (182 rows). Re-runnable scripts and raw API responses are in work/.
 
 ## 1. Where the 12 departments came from
 
@@ -86,7 +86,7 @@ Fields already covered inside the 12 departments (not repeated above): documents
 
 1. **Finance & markets** (98 entries): Aqua's declared specialty. Covers market data, filings, portfolio and risk, forecasting, backtesting, accounting and business analysis. Hard rule: analysis and paper trading only; no auto-execution.
 2. **Life & World Services**: weather, sports and odds, news, travel, maps and places, shopping, recipes, home and IoT. Mostly free data APIs with small tool wrappers, so it is cheap to build.
-3. **Specialist Domains**: health and fitness, legal, education and math, science. Needs a shared "not professional advice" guardrail and source-citation rule. Education and math fits Morgan's stated goal of relearning math (sympy, Lean, Math-Verify, FSRS spaced repetition, math models).
+3. **Specialist Domains**: health and fitness, legal, education and math, science. Needs a shared "not professional advice" guardrail and source-citation rule. Education and math building blocks: sympy, Lean, Math-Verify, FSRS spaced repetition, math models.
 4. **Media & Language Studio**: images, 3D and CAD, voice and audio, music, translation. Optionally move Creation's "[video]" entries here, since Creation already has 60 rows. Remember Aqua's no-audio-models rule for hosted modes.
 
 ## 6. Notable exclusions (all in excluded.csv with reasons)
@@ -101,7 +101,7 @@ Fields already covered inside the 12 departments (not repeated above): documents
 ## 7. Ideas Morgan may not have considered
 
 - Finance & markets as its own department (Aqua's declared specialty). Prediction-market probabilities as an honest alternative to scraped betting odds.
-- On-device speech and models for the iPhone XS Max: sherpa-onnx and mlc-llm are the realistic starting points; Maestro can drive iOS UI tests.
+- On-device speech and models for older iPhones: sherpa-onnx and mlc-llm are the realistic starting points; Maestro can drive iOS UI tests.
 - DBOS or Temporal-style durable workflows instead of hand-rolled checkpoints; OpenTimelineIO for video edit lists; mteb to benchmark embedders before choosing one; FSRS spaced repetition plus Math-Verify and Lean for a math tutor; changedetection.io for price and restock alerts; A2A and MCP as the agent-to-agent standard so Aqua's departments can talk to outside agents later.
 
 ## 8. Methodology and limits

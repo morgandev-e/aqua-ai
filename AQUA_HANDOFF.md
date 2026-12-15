@@ -56,13 +56,12 @@ docs/research/ (from /workspace/aqua-reports/open-source-agents/): catalog.csv w
 
 ## Morgan's preferences
 - Short, plain replies. He doesn't code; explain results, not code.
-- American, temporarily in Kenya; not interested in Kenya-focused ideas.
 - Never fake anything: no invented results, no filler departments or agents, no "tested" without evidence.
 - Access is locked to Morgan plus maybe one friend: the unlock code, plus an optional, revocable second access code. No sign-up or account system.
 - No paid model calls, purchases, publishing or deleting his data without his OK. Stay on free tiers.
 
 ## Firebase and keys
-- Project aqua-core-mem-7x4k ("Aqua Core") on Morgan's main Google account, Spark (free) plan. Firestore (default) database in nam5. Config in firebase/.
+- Project aqua-core-mem-7x4k ("Aqua Core") on the owner's Google account, Spark (free) plan. Firestore (default) database in nam5. Config in firebase/.
 - Client rules deny ALL reads and writes (firebase/firestore.rules). Only Aqua's server touches Firestore, via the Admin SDK, using env FIREBASE_SERVICE_ACCOUNT_JSON from a dedicated aqua-server service account with only the Cloud Datastore User role. Never commit or log it.
 - Env var names (values live only in Morgan's vault/env): GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, TAVILY_API_KEY, FINNHUB_API_KEY, ALPHAVANTAGE_API_KEY, ODDS_API_KEY, FIREBASE_SERVICE_ACCOUNT_JSON, optional BRAVE_API_KEY. Aqua reads model keys as AQUA_GEMINI_KEY, AQUA_GROQ_KEY, AQUA_OPENROUTER_KEY and Brave as AQUA_BRAVE_KEY (with --web); scripts/run.sh maps them inside its own process.
 - The unlock code is random per server start and printed only to the server's own log. Never paste it into chat, docs or the repo.

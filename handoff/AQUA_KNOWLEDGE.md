@@ -58,13 +58,12 @@ docs/research/ (from /workspace/aqua-reports/open-source-agents/): catalog.csv w
 
 ## Morgan's preferences
 - Short, plain replies. He doesn't code; explain results, not code.
-- American, temporarily in Kenya; not interested in Kenya-focused ideas.
 - Never fake anything: no invented results, no filler departments or agents, no "tested" without evidence.
 - Access is locked to Morgan plus maybe one friend: the unlock code, plus an optional, revocable second access code. No sign-up or account system.
 - No paid model calls, purchases, publishing or deleting his data without his OK. Stay on free tiers.
 
 ## Firebase and keys
-- Project aqua-core-mem-7x4k ("Aqua Core") on Morgan's main Google account, Spark (free) plan. Firestore (default) database in nam5. Config in firebase/.
+- Project aqua-core-mem-7x4k ("Aqua Core") on the owner's Google account, Spark (free) plan. Firestore (default) database in nam5. Config in firebase/.
 - Client rules deny ALL reads and writes (firebase/firestore.rules). Only Aqua's server touches Firestore, via the Admin SDK, using env FIREBASE_SERVICE_ACCOUNT_JSON from a dedicated aqua-server service account with only the Cloud Datastore User role. Never commit or log it.
 - Env var names (values live only in Morgan's vault/env): GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, TAVILY_API_KEY, FINNHUB_API_KEY, ALPHAVANTAGE_API_KEY, ODDS_API_KEY, FIREBASE_SERVICE_ACCOUNT_JSON, optional BRAVE_API_KEY. Aqua reads model keys as AQUA_GEMINI_KEY, AQUA_GROQ_KEY, AQUA_OPENROUTER_KEY and Brave as AQUA_BRAVE_KEY (with --web); scripts/run.sh maps them inside its own process.
 - The unlock code is random per server start and printed only to the server's own log. Never paste it into chat, docs or the repo.
@@ -95,7 +94,7 @@ Honest pushback for Intelligence: Aqua already has a bounded coordinator with SQ
 
 1. **Finance & markets** (98 entries): Aqua's declared specialty. Covers market data, filings, portfolio and risk, forecasting, backtesting, accounting and business analysis. Hard rule: analysis and paper trading only; no auto-execution.
 2. **Life & World Services**: weather, sports and odds, news, travel, maps and places, shopping, recipes, home and IoT. Mostly free data APIs with small tool wrappers, so it is cheap to build.
-3. **Specialist Domains**: health and fitness, legal, education and math, science. Needs a shared "not professional advice" guardrail and source-citation rule. Education and math fits Morgan's stated goal of relearning math (sympy, Lean, Math-Verify, FSRS spaced repetition, math models).
+3. **Specialist Domains**: health and fitness, legal, education and math, science. Needs a shared "not professional advice" guardrail and source-citation rule. Education and math building blocks: sympy, Lean, Math-Verify, FSRS spaced repetition, math models.
 4. **Media & Language Studio**: images, 3D and CAD, voice and audio, music, translation. Optionally move Creation's "[video]" entries here, since Creation already has 60 rows. Remember Aqua's no-audio-models rule for hosted modes.
 
 ## Environment variable names

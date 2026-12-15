@@ -1,4 +1,4 @@
-# Aqua baseline health report — Tue 15 Dec 2026 (Africa/Nairobi)
+# Aqua baseline health report — Tue 15 Dec 2026 (UTC+3)
 
 ## What Aqua is
 A private, local single-user AI assistant app ("Aqua Core", checkpoint 51). Python stdlib HTTP server (core/serve.py) + plain JS web UI. 208 built-in deterministic operations (math, finance, document review, static code analysis, etc.) work with no AI model; general answers/coding need a local GGUF or a configured provider (Gemini / Groq / OpenRouter).
