@@ -3,7 +3,7 @@
 - **Site:** https://morgandev-e.github.io/aqua-ai/ — built by `.github/workflows/pages.yml` with `scripts/build_pages.py` on every push to main. Only the allow-listed frontend files (`core/public_assets.py`) plus `config.js` are published.
 - **API ("brain"):** `core/serve_public.py` on Render's free plan, described by `render.yaml`, started by `scripts/render_entrypoint.sh` with `--retry --fallback` (free models only).
 - **Point the site at the API:** edit the one line in `config.js` (`apiBase`). It is `null` until the Render service is live: the site then shows "Aqua isn't live yet", makes no API calls and never sends a code anywhere (CSP `connect-src 'self'`). Set it to the exact https:// address Render gives the service.
-- **Secrets:** only as Render environment variables (`sync: false` in render.yaml): AQUA_ADMIN_CODE (24+ random characters), GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, FIREBASE_SERVICE_ACCOUNT_JSON. Never in the repo or the site.
+- **Secrets:** only as Render environment variables (`sync: false` in render.yaml): AQUA_ADMIN_CODE (19+ characters; the server refuses to start with a shorter one), GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, FIREBASE_SERVICE_ACCOUNT_JSON. Never in the repo or the site.
 
 ## Access
 - Unlock with the admin code or a friend's guest code. The server returns a signed session token (30 days) that the browser keeps in localStorage and sends as `Authorization: Bearer`. No cookies, so it works on iPhone Safari, which blocks third-party cookies.

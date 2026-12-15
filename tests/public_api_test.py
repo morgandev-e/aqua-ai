@@ -124,6 +124,10 @@ class UnitTests(unittest.TestCase):
     def test_build_refuses_unsafe_config(self):
         with self.assertRaises(SystemExit):
             serve_public.build(args(), env={"AQUA_ADMIN_CODE": "short"}, store=Store(":memory:"), guests=GuestBook())
+        with self.assertRaises(SystemExit):  # 18 characters: below the minimum
+            serve_public.build(args(), env={"AQUA_ADMIN_CODE": "x" * 18}, store=Store(":memory:"), guests=GuestBook())
+        http, _ = serve_public.build(args(), env={"AQUA_ADMIN_CODE": "x" * 19}, store=Store(":memory:"), guests=GuestBook())  # 19 is accepted
+        http.server_close()
         with self.assertRaises(SystemExit):
             serve_public.build(args(), env={"AQUA_ADMIN_CODE": "x" * 30, "AQUA_ALLOWED_ORIGIN": "*"}, store=Store(":memory:"), guests=GuestBook())
 

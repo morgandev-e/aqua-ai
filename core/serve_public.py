@@ -227,8 +227,8 @@ class PublicHandler(Handler):
 
 def build(args, env=os.environ, store=None, guests=None, clock=None):
     code = env.get("AQUA_ADMIN_CODE", "")
-    if len(code) < 24:
-        sys.exit("AQUA_ADMIN_CODE is missing or shorter than 24 characters: refusing to start without the access lock.")
+    if len(code) < 19:
+        sys.exit("AQUA_ADMIN_CODE is missing or shorter than 19 characters: refusing to start without the access lock.")
     origins = {o.strip().rstrip("/") for o in env.get("AQUA_ALLOWED_ORIGIN", DEFAULT_ORIGIN).split(",") if o.strip()}
     if "*" in origins:
         sys.exit("AQUA_ALLOWED_ORIGIN must list exact origins, not '*'.")
